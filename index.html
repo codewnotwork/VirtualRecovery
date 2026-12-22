@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Bench v54</title>
+<title>Recovery Bench v11.55</title>
+<meta name="claude:search" content="A browser game for practicing refrigerant recovery on a virtual HVAC/R bench: hoses, manifold, recovery machine, cylinder, scale and nitrogen. Twelve levels, a study guide with A2L refrigerants, scoring and a debrief. A recovery simulator or trainer for desktop and phone.">
 <meta name="claude:search" content="A virtual refrigerant recovery bench for HVAC/R students. Students hook up hoses, a manifold, a recovery machine and a cylinder, purge, recover a system to 0 in. Hg, make the wait-and-watch call and shut down, then get a scored debrief. Includes levels, a bench tour, guided mode, nitrogen vacuum breaks and job codes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -297,7 +298,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 </head>
 <body>
 <header>
-<h1>Recovery Bench<small>v54</small></h1>
+<h1>Recovery Bench<small>v11.55</small></h1>
 <span id="sum"></span>
 <button id="lvb">Levels</button><button id="lbb" class="g" aria-label="Class board"><span class="wl">Board</span><span class="sl">🏆</span></button><button id="tourb" class="g"><span class="wl">How to use</span><span class="sl">Help</span></button><button id="sgb" class="g"><span class="wl">Study guide</span><span class="sl">Guide</span></button>
 <button id="setb"><span class="wl">Job setup</span><span class="sl">Setup</span></button>
@@ -335,7 +336,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <label id="sal">Start at<select id="sa"><option value="beg">The beginning</option><option value="purge">Hooked up, ready to purge</option><option value="shut">Recovered to 0 in. Hg, ready to wait, watch and shut down</option><option value="n2">Recovered and shut down, ready to break the vacuum with nitrogen (leak job)</option></select></label>
 <label id="tcl">Tool checks<select id="tc"><option value="off">Off</option><option value="on">On: check your tools first (1 job in 4 has a bad tool)</option></select></label>
 <label>Mode<select id="md"><option value="guided">Guided (highlights each step, Undo, pauses on big mistakes)</option><option value="practice" selected>Practice (checklist, labels and readouts)</option><option value="checkoff">Checkoff (no help)</option></select></label>
-<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="54-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
+<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="55-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
 <label>Your name (goes on the score report)<input id="nm" type="text" autocomplete="name"></label>
 <p id="sterr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p>
 <div class="row"><button id="newb">Start new job</button><button id="setx" class="g">Close</button></div>
@@ -378,7 +379,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li><b>Hoses:</b> tap a hose button, tap the port for its ball-valve end, then tap the port for its other end. ✕ takes a hose off. ⇄ swaps its ends. A hose that holds refrigerant vents when it comes off, just like in the lab.</li>
 <li><b>Tools:</b> tap Core tool, Pull core or Filter drier, then tap the spot on the bench. To purge, tap Crack fitting, then press and hold a hose end. Let go when the vapor jet is steady.</li>
 <li><b>Speed:</b> Auto runs the clock fast while you're only waiting and drops back to real time when you need to decide something. Tap it to switch to 1x or 5x. +3 min skips ahead.</li>
-<li><b>Wait, watch and make the call:</b> at 0 in. Hg, close the manifold valves and watch the gauges for a minute. Then decide: did it hold, or did it come back up? The graph in the side panel shows the whole job.</li>
+<li><b>Wait, watch and make the call:</b> at 0 in. Hg, close the manifold valves and watch the gauges for a minute. The job tag is a clue: a unit that has sat off and cold is the one to watch. Then decide: did it hold, or did it come back up? The graph in the side panel shows the whole job.</li>
 <li><b>After the call, read the job tag.</b> A leak job gets a dry nitrogen holding charge (level 9 teaches it). A component repair can come up to atmosphere.</li>
 <li><b>Less help as you go:</b> before each wait-and-watch you predict what the gauges will do, and the clock waits for you. From level 10, Guided gives a Hint button instead of the glow, and Practice folds the checklist behind Peek.</li>
 <li><b>On the Levels screen:</b> Find the fault is three faults in a row. Quick three is short mixed practice. My progress shows your goals and gives you a code to move your progress to another device.</li>
@@ -390,25 +391,38 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 
 <div class="dlg" id="guide" hidden><div role="dialog" aria-label="Recovery study guide" class="sg">
 <div class="row" style="justify-content:space-between"><h2>Recovery study guide</h2><button id="sgx" class="g">Close</button></div>
-<p class="small" style="margin:0">A short guide to the job this game practices. Your machine's manual and your instructor come first.</p>
+<p class="small" style="margin:0">A short guide to the job this game practices. Your machine's manual and your instructor come first. A2L refrigerants (R-454B and R-32) are in section 12.</p>
 
 <h3>1. Why we recover</h3>
 <ul>
 <li>It is illegal to knowingly vent refrigerant. Every ounce you vent is also refrigerant somebody pays to replace.</li>
 <li>Before you open a high-pressure system that holds less than 200 lb of refrigerant, it has to be pulled down to <b>0 in. Hg</b>, and you have to verify it got there.</li>
 <li>In this lab, shop-built trainers are treated as high-pressure equipment, not small appliances.</li>
+<li>Recovery takes a certified technician (Type II or Universal for this equipment) and a certified recovery machine with low-loss fittings on its hoses.</li>
+<li><b>Recover, recycle, reclaim.</b> Recover means getting the refrigerant out and into a cylinder. Recycle means cleaning it, such as through filter driers. Reclaim means a certified reclaimer brings it back to new-refrigerant purity and tests it. Recovered refrigerant can go back into equipment with the same owner. Before it can be sold to anyone else, it has to be reclaimed.</li>
 </ul>
 
-<h3>2. The recovery cylinder</h3>
+<h3>2. Protect yourself first</h3>
+<ul>
+<li><b>Safety glasses or goggles, and gloves</b>, every time a hose goes on or comes off. Liquid refrigerant causes frostbite in seconds and can blind you.</li>
+<li><b>Ventilate.</b> Refrigerant vapor is heavier than air, so it collects in low spots and pushes out the oxygen. If a lot of it gets loose, get out and air the space out.</li>
+<li><b>Power off and locked out</b> at the unit before you open anything. Keep power on only for something you need, and know what it is.</li>
+<li>Never use oxygen or compressed air to pressurize a system. Mixed with oil, oxygen can explode.</li>
+</ul>
+
+<h3>3. The recovery cylinder</h3>
 <ul>
 <li><b>Right kind.</b> A recovery cylinder has a gray body and a yellow top, and is a refillable DOT 4BA or 4BW cylinder. Never put refrigerant into a DOT-39 throwaway cylinder.</li>
+<li><b>Strong enough.</b> The last number in the spec is the pressure rating. <b>R-410A needs a 400 psi cylinder</b> (DOT-4BA400 or 4BW400). One marked 4BA350 isn't rated for it. Checking this is the job of the person filling the cylinder.</li>
+<li><b>In good shape.</b> Look for dents, rust, bulges and a damaged valve. If you wouldn't trust it, don't fill it.</li>
 <li><b>In date.</b> Refillable cylinders have to be retested every 5 years. Read the test date stamped on the collar.</li>
-<li><b>One refrigerant per cylinder.</b> Read the tag. Mixed refrigerant can't be reused.</li>
+<li><b>One refrigerant per cylinder.</b> Read the tag. Mixed refrigerant can't be reused, and it usually has to be destroyed at your cost.</li>
 <li><b>Check the pressure.</b> Compare the cylinder's pressure to the PT chart at room temperature. R-404A (refrigeration trainers) at 70°F is about 149 psig; R-410A (split A/C) is about 201 psig. A reading well above the chart means air in the cylinder. A reading that matches a different refrigerant means the tag is wrong.</li>
-<li><b>An empty cylinder</b> should be in a vacuum, not open to the room. Never open a cylinder valve with no hose on it.</li>
+<li><b>An empty cylinder</b> should be in a vacuum, not open to the room. New cylinders can ship with nitrogen in them. Pull a new or empty cylinder down with a vacuum pump before its first use (to about 500 microns). Never open a cylinder valve with no hose on it.</li>
+<li><b>Label it when you're done:</b> the refrigerant, how much went in, and the date. The next person has only your label to go by.</li>
 </ul>
 
-<h3>3. The 80% fill math</h3>
+<h3>4. The 80% fill math</h3>
 <p>Never fill a cylinder past 80% by weight.</p>
 <p class="math"><b>Max gross weight = tare weight + (water capacity × 0.8 × specific gravity)</b></p>
 <p>Refrigeration trainers run R-404A (specific gravity 1.04). Split A/C units run R-410A (specific gravity 1.06): the same cylinder holds 47.7 × 0.8 × 1.06 = 40.4 lb of R-410A, for a max gross of 68.4 lb.</p><p>Example for R-404A (specific gravity 1.04), a cylinder stamped WC 47.7 lb and TW 28.0 lb:</p>
@@ -417,9 +431,9 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li>28.0 lb + 39.7 lb = <b>67.7 lb max gross</b> on the scale.</li>
 <li>Room left = max gross minus what the scale reads now.</li>
 </ul>
-<p>The scale is your overfill protection. Once the hoses are purged, and before you open the cylinder valve, zero the scale so it reads only what you recover. Your max gross number is still a gross weight, so keep track of both. The game scores zeroing as a best practice.</p>
+<p>The scale is your overfill protection. Don't count on a float switch or the machine to stop at 80%. Once the hoses are purged, and before you open the cylinder valve, zero the scale so it reads only what you recover. Your max gross number is still a gross weight, so keep track of both. The game scores zeroing as a best practice.</p>
 
-<h3>4. Check your tools, then hook up</h3>
+<h3>5. Check your tools, then hook up</h3>
 <p>Before the first hose goes on, check your tools: the hose gaskets (torn or missing ones leak), each hose ball valve (close it and blow through it), the recovery machine's inlet screen, and the filter drier (new and sealed). A bad tool looks just like a bad system, and it's much cheaper to find now. When Tool checks are on in the game, 1 job in 4 has a bad tool.</p>
 <ol>
 <li>Put the cylinder on the scale. Compare the room left in the cylinder with the nameplate charge on the job tag.</li>
@@ -428,36 +442,40 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li>Red hose to the high side, blue hose to the low side, center hose to the machine IN, and the machine OUT hose to the cylinder. Most machines go to the cylinder's vapor valve. Follow your machine's manual.</li>
 <li>Lab rule for the hose ball valves: at the system for red and blue, at the machine inlet for the center hose, at the cylinder for the OUT hose.</li>
 </ol>
+<p><b>Faster hookups you'll see in the field.</b> The bench uses a manifold and standard hoses, the most familiar setup. Short 3/8 in. hoses flow much more than 1/4 in. ones. With some digital machines, techs skip the manifold and join the two system hoses at a tee ahead of the filter drier.</p>
 
-<h3>5. Purge the air</h3>
+<h3>6. Purge the air</h3>
 <ul>
 <li>Every hose, the manifold and the machine start out full of air. Air pumped into the cylinder raises its pressure, slows recovery and contaminates the refrigerant.</li>
 <li>Open the system through the hoses and the machine, up to the <b>closed</b> cylinder valve. The refrigerant pushes the air ahead of it to the far end.</li>
 <li>Loosen the hose fitting at the cylinder until you see and hear steady vapor, then snug it up. Air comes out first and you can't see it.</li>
-<li>A hose that dead-ends at a closed valve, like the blue hose at the manifold, keeps its air until you purge it there too.</li>
+<li>A hose that dead-ends at a closed valve, like the blue hose at the manifold, keeps its air until you purge it there too. On a real job, crack it at the manifold for a moment. The bench doesn't ask for it, because one hose holds only about 2 cubic inches of air.</li>
 <li>Stop as soon as the vapor is steady. Past that point you are venting refrigerant.</li>
 </ul>
 
-<h3>6. Recover</h3>
+<h3>7. Recover</h3>
 <ol>
 <li>Open the cylinder valve and the machine's valves, then start the machine. Never run it against a closed outlet: pressure climbs fast and trips the high-pressure cutout.</li>
-<li>Open the high side first. Liquid comes out much faster than vapor. Then open the low side.</li>
+<li>Open the high side first and pull the liquid out. That moves the most refrigerant with the least work for the machine. Then open the low side. Many techs open both sides at once on small systems, and it can finish sooner, but machine manuals call for liquid first and the game scores it.</li>
 <li>Watch the scale against your max gross weight the whole time.</li>
+<li>If the cylinder gets hot and the outlet pressure climbs, cool the cylinder in a tub of cold water or ice. A cooler cylinder has a lower pressure and fills faster. Check for air in the cylinder and a closed valve too.</li>
 <li>Recover until the gauges read 0 in. Hg.</li>
 </ol>
+<p><b>A system that's leaking:</b> don't pull it into a deep vacuum. That draws air and moisture in through the leak and into your cylinder. Stop at 0 in. Hg. If the leak keeps you from getting there cleanly, EPA lets you stop at the lowest level you can reach without contaminating the refrigerant, but never above 0 psig.</p>
 
-<h3>7. Wait and watch</h3>
+<h3>8. Wait and watch</h3>
 <ul>
 <li>Close the manifold valves and leave the core tools open, so your gauges still read the system.</li>
-<li>Watch the gauges for a minute. Then make the call.</li>
+<li>Watch the gauges for a minute. Then make the call. The bench keeps the wait short. On a real job, give it a few minutes.</li>
 <li><b>It held</b> at or below 0 in. Hg: recovery is done. Shut down.</li>
-<li><b>It came back up</b> above 0 psig: refrigerant was still boiling out of the oil or a cold spot. Open the manifold valves, recover again, then wait and watch again. A compressor that ran right before the job holds more refrigerant in its oil.</li>
+<li><b>It came back up</b> above 0 psig: refrigerant was still boiling out of the oil or a cold spot. Open the manifold valves, recover again, then wait and watch again.</li>
+<li><b>Which units come back up?</b> The ones that sat off and cold. While a unit sits, refrigerant migrates to the compressor and soaks into the oil, and the longer and colder it sits, the more the oil takes in. During recovery the cold oil gives it up slowly, so the pressure climbs after you stop. A compressor that just ran has hot oil with little refrigerant left in it, so it usually holds. Read the job tag, then watch the gauges either way.</li>
 <li>A rise above 0 psig is never a leak. With the system in a vacuum, air leaking in can only bring it back up to 0 psig.</li>
 <li>The leak sign is a slow, steady climb that stays below 0 psig while everything is closed off, often from a bad hose gasket. That's when the answer is "It's leaking": find it, fix it, and recover again.</li>
 <li>If you close the core tools first, your gauges can't see the system, and you learn nothing.</li>
 </ul>
 
-<h3>8. Shut down</h3>
+<h3>9. Shut down</h3>
 <p><b>Machine without self-purge (Appion's order):</b></p>
 <ol>
 <li>Close both core tool ball valves with the machine still running, and let it pull the hoses down.</li>
@@ -466,23 +484,46 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 </ol>
 <p><b>Machine with self-purge:</b> switch it to purge while it runs so it empties itself into the cylinder, let it stop, and only then close the cylinder valve. The exact knob order depends on the machine.</p>
 <p>Before the OUT hose comes off the cylinder, close its ball valve at the cylinder so the hose keeps its refrigerant. The game scores this as a best practice.</p>
-<h3>9. After recovery: leak or component repair?</h3>
+<h3>10. After recovery: leak or component repair?</h3>
 <p>Read the job tag. What goes back into the system depends on the job.</p>
 <ul>
-<li><b>Leak job</b> (a leaking braze joint or coil): never let room air in. Break the vacuum with <b>dry nitrogen</b> and leave a holding charge of about 2 psig (1 to 3 is fine). Put the spare hose from the nitrogen regulator to a system port, set the regulator to about 2 psig, purge the hose by cracking its system end for a couple of seconds, then open the core tool (or service valve) and let it come up. Close it off so the nitrogen stays in, then close the nitrogen cylinder. The game scores this.</li>
+<li><b>Leak job</b> (a leaking braze joint or coil): never let room air in. Break the vacuum with <b>dry nitrogen</b> and leave a holding charge of about 2 psig (1 to 3 is fine). Put the spare hose from the nitrogen regulator to a system port, set the regulator to about 2 psig, purge the hose by cracking its system end for a couple of seconds, then open the core tool (or service valve) and let it come up. Close it off so the nitrogen stays in, then close the nitrogen cylinder. The game scores this. On a real cart, use a regulator with a relief valve after it.</li>
 <li><b>Component repair</b> (TXV, drier, compressor, metering device): once recovery is done and the call is made, the system can come up to atmosphere. Pulling a core tool or opening a port then isn't scored as a mistake. Before the call it still is.</li>
+<li><b>Once a system is open,</b> keep it open as short a time as you can. The POE oil used with R-410A and R-404A pulls moisture out of the air quickly. Cap open lines, flow dry nitrogen through the tubing while you braze, and put in a new liquid line drier every time.</li>
 <li>Put the cores back in and take the core tools off when the job calls for it. The Put core back in button does it on the bench.</li>
 </ul>
 
-<h3>10. Common mistakes</h3>
+<h3>11. Common mistakes</h3>
 <ul>
 <li>Picking a cylinder without reading the tag, the test date and the pressure.</li>
 <li>Skipping the purge, or holding the fitting open long after vapor shows.</li>
 <li>Leaving a core in, or a hose ball valve closed.</li>
 <li>Starting the machine with the cylinder valve or OUT valve closed.</li>
+<li>Using a 350 psi cylinder for R-410A.</li>
 <li>Not watching the scale.</li>
+<li>Walking away from a full cylinder without a label.</li>
 <li>Pulling a hose off while it still holds refrigerant.</li>
 <li>Calling it done at 0 in. Hg without watching for a rise.</li>
+</ul>
+
+<h3>12. A2L refrigerants: R-454B and R-32</h3>
+<p>Most new home A/C units now ship with R-454B or R-32 in place of R-410A. Both are class <b>A2L</b>: low toxicity, and they can burn. They're hard to light and burn slowly, but a leak near a flame or a spark is a real hazard. The bench doesn't run an A2L job, so learn these differences here.</p>
+<p><b>What stays the same</b></p>
+<ul>
+<li>Venting is illegal, and you recover to <b>0 in. Hg</b>, wait, watch and verify.</li>
+<li>Pressures are close to R-410A. At 70°F, R-454B is about 190 psig and R-32 is about 206 psig. Both need a 400 psi cylinder.</li>
+<li>Cores out, filter drier, purge, scale, 80% fill, and shut down in order.</li>
+</ul>
+<p><b>What changes</b></p>
+<ul>
+<li><b>The machine.</b> Use a recovery machine marked for A2L refrigerants. A standard machine can spark. The vacuum pump and leak detector have to be rated for A2L too.</li>
+<li><b>The cylinder.</b> Look for red: a red band on a gray cylinder, or a red body. The valve has <b>left-hand threads</b>, so you need a left-hand hose end or adapter. Never recover an A2L into your R-410A cylinder.</li>
+<li><b>The work area.</b> Keep flames, sparks, hot surfaces and smoking at least 10 ft away, and keep other people out. Plug the machine in outside that zone. Keep a dry powder or CO2 fire extinguisher within reach.</li>
+<li><b>Ventilation.</b> Open the space up or move air through it the whole time. Fieldpiece calls for at least 5 air changes an hour.</li>
+<li><b>Leak detection.</b> Check the area with an A2L-rated detector before you start, and leave it running while you work. Unit instructions call for an alarm at 25% or less of the lower flammable limit, the least that will burn in air. Never use a halide torch or any open flame.</li>
+<li><b>Purging the hoses</b> matters more. Air pumped into the cylinder puts oxygen in with a flammable refrigerant.</li>
+<li><b>Before you open the system or light a torch,</b> recover, purge with dry (oxygen-free) nitrogen, and check with the detector again. Some vapor and some refrigerant in the oil are still there at 0 in. Hg. Never purge with air or oxygen. The exact steps are in the unit's instructions.</li>
+<li><b>Never put R-454B or R-32 in a unit built for R-410A.</b> They're allowed only in new equipment designed for them. Red marks at the service ports tell you a unit holds a flammable refrigerant.</li>
 </ul>
 
 <h3>Sources</h3><ul id="srcs2" class="small"></ul>
@@ -531,7 +572,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
    <li>v33 adds tap-a-part menus: tapping a system port, manifold port, machine fitting or cylinder valve opens a short menu of what fits there (core tool on or off, pull the core, put the shaft back, drier, valves, connect either end of any free hose, swap or remove a hose, pick up Crack fitting). Everything in the menus does exactly what the tray buttons do, so scoring is the same. The tray still works.</li>
    <li>v32 additions. <b>Levels</b> (header button): 11 levels (bench tour, hook-up drill, cylinder and math, purge and zero, beginner job, Stage 1, Stage 2, wait-watch-shutdown, find the fault, full job, checkoff). Passing one opens the next. Stars: 1 for a pass, 2 for every item right, 3 for every item right with no Guided help, hints (Check my math) or undos. The bench tour gives 3 stars at 3 wrong taps or fewer and 2 at 8 or fewer. Progress is saved in that browser only. Adding #instructor to the link opens every level. Levels 1 to 5 run in Guided by default; the Levels window has a setting to change that.</li>
    <li><b>Guided mode</b>: the part to tap next glows yellow, and a serious mistake (venting, opening an evacuated cylinder or a system in a vacuum to the room, a cutout trip, overfill) pauses the job with Undo or Keep going. Undo takes back the last move, clock included. The score report lists the help level, hints and undos.</li>
-   <li><b>Make the call</b>: when the wait-and-watch minute is up, the student picks "It held: done", "It came back up: recover again" or "It's leaking". It counts as came back up when the system ends the minute above 0 psig. The call is a Procedure item. About 4 jobs in 10 have refrigerant held in warm compressor oil (the job tag says the unit ran recently), which comes back out below 2 psig and brings the system back above 0 psig during the first wait. A second pull clears it. A cold system can also rebound a little on its own as it warms.</li>
+   <li><b>Make the call</b>: when the wait-and-watch minute is up, the student picks "It held: done", "It came back up: recover again" or "It's leaking". It counts as came back up when the system ends the minute above 0 psig. The call is a Procedure item. On about half of the jobs the unit has sat off cold (the job tag says so) and refrigerant has soaked into the compressor oil. It comes back out during the first wait and brings the system up to about 1 to 2 psig. A second pull almost always clears it. A unit that ran recently has hot oil with little refrigerant in it, and it holds.</li>
    <li><b>Tool checks</b> (Job setup, and levels 10 and 11): four checks in the Job tab. 1 job in 4 has one bad tool: a torn hose gasket (leaks at that fitting, and lets air in under vacuum), a ball valve that passes when closed, a clogged inlet screen (about a third of normal speed), or a saturated drier (slow). Scored: checked before the first hose went on, and found and fixed the bad tool.</li>
    <li><b>Auto speed</b> (default): about 20 times faster while the student is only waiting (machine pumping, wait-and-watch, self-purge), back to real time at each decision point: 0 in. Hg, the end of the wait, a cutout, half a pound from max gross, self-purge done, inlet pulled down. Checkoff runs 10 times faster while waiting and never slows down. The speed button switches to 1x or 5x.</li>
    <li><b>Job tag, graph and debrief</b>: each Full job and Find the fault job opens with a job tag (system, nameplate charge 5 to 35% above the real charge, and a short history). The side panel graphs system pressure (log scale, so the last few psi near 0 in. Hg show clearly) and refrigerant in the cylinder. The debrief opens with the two most important misses, then the whole-job graph. Try again, same job rebuilds the identical job from its random seed.</li>
@@ -546,6 +587,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
    <li>v43: skipping nitrogen on a leak job costs three items (the Procedure item and both nitrogen Best practice items) but can't fail the job by itself. New level 9, Break the vacuum with nitrogen (starts recovered and shut down on a leak job; old levels 9 to 11 are now 10 to 12 and saved stars carry over), and levels 5 to 8 never draw a leak job. First-time students open on Levels. From level 3 up, Guided waits about 5 seconds before it shows the glow and the step, and the debrief says how many steps were done before the hint. The debrief adds personal bests and a clean streak, a targeted practice retry (from the purge, the wait-and-watch or the nitrogen steps, with no stars or report), one ungraded "why" question, and an x-ray replay of the purge built from the job's own data. The Levels screen shows lifetime ounces recovered and vented and up to two "Work on this" items from the last 10 jobs (#instructor can reset them). Job codes in Job setup rebuild the same job on any device, and the score report carries the code. Undo works in Practice for the last move and costs the third star. Cores left in under a core tool now slow recovery about threefold, and a clogged screen or used drier about double; the debrief names the cause. The cylinder picker opens as a wide side-by-side view on a laptop.</li>
    <li>v42: the 0 in. Hg item is judged when the student makes the call (after that, leak jobs get a nitrogen holding charge and component repairs may come up to atmosphere), and a gauge that shows 0 psig counts as 0 in. Hg; the Job setup button opens again, Guided runs leak jobs to the end, a plain line of text under the bench shows warnings and feedback in every mode and the next step in Guided (the checklist is the reminder in Practice and Checkoff), the wait-and-watch uses the same rounding as the call dialog, air creeping in during the wait makes "It's leaking" the right call, a bad gasket no longer stops the wait, and setup C scores a frontseated valve during recovery and the refrigerant trapped behind it. Port setup B no longer warns that both sides opened at once, since both of its ports are vapor.</li>
    <li>v41: open-port warnings fire on the amount through a spot (0.05 oz of refrigerant, or about 9 cubic inches of air), so the puff from a fitting as a hose comes off no longer counts, and a quiet spot can warn again after 10 seconds. A hose taken off with its ball valve closed keeps its refrigerant. After the call, the job decides what goes into the system: leak jobs (leaking braze joint or coil) break the vacuum with dry nitrogen from the cart beside the scale (spare hose, purge it with Crack fitting, about 2 psig, close it off), scored as a Critical (no room air after recovery), a Procedure item and two Best practice items. On component repairs (TXV, drier, compressor, metering device), room air after the call is fine and isn't scored.</li>
+   <li>v11.55 (iteration 55; versions now read MAJOR.ITERATION, and file names and job codes use the iteration number). Changes from the Field Fidelity report. The rebound cue is corrected in the text, the job tag and the bench: a unit that sat off cold comes back up, a unit that just ran holds. Recovery rates and machine numbers are the same. The study guide adds safety gear, the 400 psi rating, cylinder inspection, evacuation and labels, cooling a hot cylinder, leaking systems, POE oil care, recover/recycle/reclaim, faster hookups, and an A2L section (R-454B, R-32). A2L is taught in the guide and the quick questions only: the bench still runs R-410A on A/C jobs and R-404A on trainers. A/C jobs can now draw a trap cylinder rated 350 psi. Eight new quick questions come up after clean jobs. Level 9 starts at about 2 in. Hg instead of 20, because EPA doesn't want a leaking system pulled deep. "High side first" is still scored, but the text no longer says it's faster: opening both sides at once finishes sooner on this bench. The minute-long wait is short on purpose; EPA's test topics say a few minutes.</li>
    <li>v40: liquid line red on trainer setup A, new system filter drier and Schrader port art (red and blue caps), no NEXT card (Guided keeps the yellow glow, the bench tour prompt sits in the bottom bar, serious warnings flash the bench edge red), a Debugging button at the top (valves, the whole job log with times, the full bench state, Copy all), the machine labors for 2 to 5 seconds against a blocked outlet before the cutout trips, TRIP on the machine resets it, hose flow shows on every hose refrigerant is moving through, a Put core back in tool, and a parked shaft keeps its core when the core tool comes off.</li>
    <li>v39: the hose purge has no random factor. A cracked fitting is the same size opening on every job, so how long it takes for vapor to show depends only on the pressure pushing behind the air and how much air is in the path (hoses, manifold, filter drier and machine).</li>
    <li>Pressures and times come from a simplified model. They act like the real thing but won't match a real system number for number. Rebound and wait times are kept short on purpose.</li>
@@ -563,10 +605,10 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 const SRC={
  epa:['EPA, 40 CFR 82.156 Table 1 (0 in. Hg for high-pressure equipment under 200 lb)','https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.156'],
  vent:['EPA, 40 CFR 82.154(a) (no knowingly venting refrigerant)','https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.154'],
- esco:['ESCO Institute, Section 608 Preparatory Manual (wait and watch for pressure rise)','https://www.escogroup.org/documents/608pm/files/assets/basic-html/page15.html'],
+ esco:['ESCO Institute, Section 608 Preparatory Manual (wait and watch for pressure rise). Its evacuation table on that page is older than the current EPA rule: use 0 in. Hg','https://www.escogroup.org/documents/608pm/files/assets/basic-html/page15.html'],
  ark:['Arkema Forane, cylinder information (max fill = WC × SG × 0.8; R-404A SG 1.04, R-410A SG 1.06)','https://forane.arkema.com/en/forane-refrigerants/reclaim-programs/cylinder-information'],
  pt:['Arkema Forane PT chart (R-404A 149.3 psig, R-410A 201.1 psig, R-22 121.4 psig at 70°F)','https://forane.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/Forane%20Ref%20PT%20Regular%20Chart%20EN'],
- k:['AHRI Guideline K (recovery cylinders: gray body, yellow top)','https://www.ahrinet.org/system/files/2024-04/AHRI%20Guideline%20K-2024%20%28I-P%29.pdf'],
+ k:['AHRI Guideline K (recovery cylinders: colors, 80% fill, pressure rating for each refrigerant, red marking and left-hand threads for flammables)','https://www.ahrinet.org/system/files/2024-04/AHRI%20Guideline%20K-2024%20%28I-P%29.pdf'],
  dot:['DOT, 49 CFR 180.209 (requalify 4BA/4BW cylinders every 5 years)','https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-180/subpart-C/section-180.209'],
  dot39:['DOT, 49 CFR 178.65 (Spec 39 cylinders are non-reusable)','https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-178/subpart-C/section-178.65'],
  app:['Appion recovery machine operation manual (cores out, liquid first, shutdown order, filter drier)','https://siglers.com/mwdownloads/download/link/id/11597'],
@@ -575,6 +617,15 @@ const SRC={
  fp:['Fieldpiece MR45 operator\'s manual (crack fitting at cylinder to purge, self purge)','https://resources.fieldpiece.com/wp-content/uploads/2025/10/Opman-MR45-v39.pdf'],
  sv:['ACHR News, Working With Compressor Service Valves (back, mid, front seated)','https://www.achrnews.com/articles/91003-working-with-compressor-service-valves'],
  chem:['HVAC School / Chemours, Vacuum: Moisture vs. System Leak (nitrogen at the core tool, 1 to 3 psig; never open a system in a vacuum to the room)','https://hvacrschool.com/vacuum-moisture-vs-system-leak/'],
+ epa608:['EPA, Section 608 certification test topics (safety gear, cylinders, recover/recycle/reclaim, wait a few minutes after recovery)','https://www.epa.gov/section608/test-topics'],
+ equip:['EPA, 40 CFR 82.158 (certified recovery equipment, low-loss fittings)','https://www.law.cornell.edu/cfr/text/40/82.158'],
+ mig:['ACHR News, Crankcase Heaters Can Help to Prevent Refrigerant Migration (refrigerant moves into cold oil during long shutdowns)','https://www.achrnews.com/articles/136837-crankcase-heaters-can-help-to-prevent-refrigerant-migration'],
+ fpb:['Fieldpiece, Refrigerant Recovery Best Practices','https://www.fieldpiece.com/news-articles/mr45-refrigerant-best-practices/'],
+ hs:['HVAC School, How to Recover Refrigerant Quickly and Properly (short 3/8 in. hoses, cooling the cylinder)','https://hvacrschool.com/how-to-recover-refrigerant-quickly-and-properly'],
+ a2l:['AHRI, A2L Refrigerants Best Practices','https://www.ahrinet.org/system/files/2023-06/A2L%20Refrigerants%20Best%20Practices.pdf'],
+ a2lm:['ACHR News, When Recovering A2L Refrigerants, Using the Right Machine Is Critical','https://www.achrnews.com/articles/141331-when-recovering-a2l-refrigerants-using-the-right-machine-is-critical'],
+ snap:['EPA, SNAP Rule 23 (R-32 and R-454B: new equipment only, UL 60335-2-40, red service port marking, no venting)','https://www.govinfo.gov/content/pkg/FR-2021-05-06/html/2021-08968.htm'],
+ lnx:['Lennox A2L unit instructions (ventilate, leak detector at 25% of LFL or less, purge with oxygen-free nitrogen)','https://www.lennox.com/dA/d46bc11335/508937L-01.pdf'],
  reg:['Uniweld RHP800 nitrogen regulator (brass body, T-handle, two gauges, 1/4" flare outlet), the pattern the bench regulator is drawn from','https://www.testequity.com/product/10184874-RHP800']
 };
 // v53: two refrigerants. Refrigeration trainer jobs run R-404A, split A/C (comfort cooling) jobs run R-410A.
@@ -609,7 +660,10 @@ const FWHERE={cyl:'Watch the machine\'s outlet gauge and the scale.',outbv:'Watc
 const FSHORT={cyl:'Closed cylinder valve',outbv:'Closed OUT hose ball valve',inv:'Closed machine IN valve',core:'Core left in on the low side',red:'Closed red hose ball valve',air:'Air in the cylinder',full:'Cylinder already full'};
 const FAULTS={cyl:'The cylinder valve is closed, so the machine is pumping against nothing.',core:'The low side can barely flow: a core is still in (or the service valve is still backseated).',air:'The cylinder already has air in it. Its pressure is well above the PT chart for 70°F.',red:'The red hose ball valve is closed, so the high side can\'t feed the machine.',full:'The cylinder is already close to 80%. This job will overfill it.',outbv:'The OUT hose ball valve at the cylinder is closed, so the machine is pumping into a dead end.',inv:'The machine IN valve is closed, so nothing reaches the recovery compressor.'};
 let G,last=performance.now(),speed=1,sound=true,auto=true;const SNAP=[];
-const OILF=.04,OILK=.05,OILP=4.5,OILP0=1.2; // refrigerant held in warm compressor oil (share of charge) and how fast it comes back out below 2 psig
+// v11.55: a unit that sat off cold has refrigerant soaked into its compressor oil. Cold oil gives it up slowly while the machine pulls
+// (OILK*OILPULL per second), then catches up while the system sits closed off. OILV: psi the oil could add to the system's volume.
+// OILP, OILP0: the oil stops giving up refrigerant at OILP*(share left)-OILP0 psig. HID: share of the charge held in a cold spot.
+const OILV=6,OILK=.05,OILPULL=.15,OILP=8,OILP0=4,HID={ac:.012,trainer:.0012};
 
 /* ================= scenario ================= */
 function cyl(kind){
@@ -621,6 +675,7 @@ function cyl(kind){
  if(kind==='air')c.airPsi=rnd(25,40);
  if(kind==='full')c.net=r1(maxNet-rnd(.15,.5));
  if(kind==='expired')c.test=`${String(Math.ceil(rnd(1,12))).padStart(2,'0')}/${Math.floor(rnd(yr-8,yr-5.5))}`;
+ if(kind==='lowp')c.spec=pick(['DOT-4BA350','DOT-4BW350']);// v11.55: R-410A needs a 400 psi cylinder (A/C jobs only)
  if(kind==='virgin'){c.spec='DOT-39 (non-refillable)';c.paint='Light green-gray, no yellow top';c.contents=REF+', new';c.net=r1(rnd(1,4));c.tw=r1(rnd(6.5,7.5));c.wc=26.2}
  c.max=r1(c.tw+c.wc*.8*SG);c.V=c.wc/62.4;
  const p0=kind==='empty'?-29.9:(kind==='r22'?psat22(70):psat(70))+c.airPsi;c.gauge=kind==='empty'?'In vacuum, 500 microns':`${r1(p0)} psig`;
@@ -638,10 +693,10 @@ function newJob(o={}){if(!o.frNext)try{lbQuit()}catch(e){}EC=null;
  setRef(sk);
  const charge=sk==='trainer'?r2(rnd(16,24)/16):r1(rnd(3,5));
  const name=sk==='trainer'?'Refrigeration trainer':pick(['Split A/C, 3 ton','Split A/C, 2 ton','Package A/C, 2.5 ton']);
- const good=pick(['good','empty']),traps=shuf(['r22','air','full','expired','virgin']).slice(0,2);
+ const good=pick(['good','empty']),traps=shuf(['r22','air','full','expired','virgin',...(sk==='ac'?['lowp']:[])]).slice(0,2);
  const cyls=(st==='beg'?['empty']:shuf([good,...traps])).map(cyl);cyls.forEach((c,i)=>c.id='ABC'[i]);
- const full=jt==='full',sa=full?S.sa:jt==='tour'?'purge':'beg',cond=S.cond==='rnd'?(full&&RNG()<.4?'oil':'dry'):S.cond,tc=full&&sa==='beg'&&S.tc==='on',tfr=RNG(),tfp=pick(['gasket','bv','screen','drier']),tf=tc&&tfr<.25?tfp:null,tfHose=pick(['R','B','Y1','Y2']);
- const plate=sk==='trainer'?r2(charge*rnd(1.05,1.35)):r1(charge*rnd(1.05,1.3)),task=lkFix(S,sk,pick(sk==='trainer'?['so the TXV can be replaced','so a leaking braze joint can be repaired','so the drier can be changed']:['so the compressor can be replaced','so a leaking coil can be replaced','so the metering device can be replaced'])),story=(cond==='oil'?pick(['It ran all morning until it was shut down for this repair.','It was running an hour ago. The compressor shell is still warm.','It ran until the repair call came in, about an hour ago.']):pick(['It has been off for three days, waiting for parts.','It was shut off last week and has sat since.','It has been off since yesterday morning.']))+` It needs to be recovered ${task}.`;
+ const full=jt==='full',sa=full?S.sa:jt==='tour'?'purge':'beg',cond=S.cond==='rnd'?(full&&RNG()<.5?'oil':'dry'):S.cond,tc=full&&sa==='beg'&&S.tc==='on',tfr=RNG(),tfp=pick(['gasket','bv','screen','drier']),tf=tc&&tfr<.25?tfp:null,tfHose=pick(['R','B','Y1','Y2']);
+ const plate=sk==='trainer'?r2(charge*rnd(1.05,1.35)):r1(charge*rnd(1.05,1.3)),task=lkFix(S,sk,pick(sk==='trainer'?['so the TXV can be replaced','so a leaking braze joint can be repaired','so the drier can be changed']:['so the compressor can be replaced','so a leaking coil can be replaced','so the metering device can be replaced'])),story=(cond!=='oil'?pick(['It ran all morning until it was shut down for this repair.','It was running an hour ago. The compressor shell is still warm.','It ran until the repair call came in, about an hour ago.']):pick(['It has been off for three days, waiting for parts.','It was shut off last week and has sat since.','It has been off since yesterday morning.']))+` It needs to be recovered ${task}.`;
  G={st,ps,sk,jt,mode:S.md,retry:!!o.retry,q3:!!o.q3,fr:0,prev:o.prev||null,code:jobCode(S,seed),charge,seed,level:o.level||null,cond,tc,tf,tfHose,tfFixed:false,tcDone:{},plate,story,hints:0,undos:0,hist:[],slow:false,paused:false,name,cyls,t:0,log:[],cyl:null,mg:'',room:'',roomAns:null,
   port:{H:{tool:false,core:true,tv:false,t:0},L:{tool:false,core:true,tv:false,t:0}},
   hoses:Object.fromEntries(Object.keys(HOSES).map(k=>[k,{a:null,b:null,bv:false}])),pending:null,cracks:{},
@@ -649,7 +704,7 @@ function newJob(o={}){if(!o.frNext)try{lbQuit()}catch(e){}EC=null;
   vent:0,ventP:0,ventBy:{},busted:null,f:{hp:0,first:null,overfill:false,rose:false,holdOk:false,iso:0,purged:false,cylClosedEarly:false,msg:{},snap:null,lowT:0,ventEvents:0,vapT:0,vapOz:0,off:null,outDelay:null,creep:0,calls:[],waits:0},
   fault:null,diag:null,done:false,T:70,Tc:70,purgeT:9,tool:null,acts:0,zoom:null,mathMsg:'',
   sa,sel:S};
- G.lv=G.level?LEVELS[G.level-1]:null;G.ovOpen=G.jt==='full'&&G.sa==='beg';
+ G.lv=G.level?LEVELS[G.level-1]:null;G.ovOpen=G.jt==='full'&&G.sa==='beg'&&!(G.tc&&!PHONE());// tools get checked first, and the picker would cover the checks
  G.crackC=CRACKC*8.5/G.purgeT;buildNodes();
  if(ps==='C'&&sySel==='ac')log('Port setup C uses a receiver with multi-position valves, so it runs on a refrigeration trainer.','w');
  EC=null;
@@ -661,7 +716,7 @@ function newJob(o={}){if(!o.frNext)try{lbQuit()}catch(e){}EC=null;
  $('res').hidden=true;$('pmenu').hidden=true;CARDSIG='~';G.toolUsed={};GD={k:'',t0:0,shown:true};render();G.goals0=goalsDone().map(g=>g.ok);const tg=!FAST()&&(G.jt==='full'||G.jt==='fault')&&!o.retry&&!o.same&&!o.frNext;if(PHONE())drawer(tg?false:G.ovOpen);if(tg)tagShow();
  if(o.q3&&Q3)log(`Quick three, round ${Q3.i+1} of 3: ${LEVELS[(o.level||1)-1].t}.`,'g',2);else if(o.frNext&&FR)log(`Fault ${FR.res.length+1} of 3. Same bench, a new problem. Run it and name the fault.`,'g',2);else if(o.same&&G.jt!=='drill')log('Same job again. The job tag is in the Job panel if you need it.','g',1)}
 function tagShow(){const c=$('tagcard');if(!G||!c)return;const fl=G.jt==='fault';
- c.innerHTML=`<div class="tagh">JOB TAG</div>${G.lv&&G.lv.goal?`<p class="tagl">Level ${G.level} goal</p><p class="tagb"><b>${esc(G.lv.goal)}</b></p>`:""}<p class="tagl">System</p><p class="tagb">${esc(G.name)}, ${REF}. ${G.sk==='trainer'?'Lab refrigeration trainer':'Customer unit'}, port setup ${G.ps} (${esc(SETUP[G.ps].H.toLowerCase())} and ${esc(SETUP[G.ps].L.toLowerCase())}).</p><p class="tagl">Nameplate charge</p><p class="tagb">${fmtC(G.plate)}. It may hold less if some leaked out. Make sure your cylinder has room for it.</p><p class="tagl">Before you got here</p><p class="tagb">${esc(G.story)}</p>${G.jt==='full'?`<p class="tagl">After recovery</p><p class="tagb"><b>${G.leakJob?'Leak job: break the vacuum with dry nitrogen and leave a holding charge of about 2 psig. No room air.':'Component repair: once recovery is done, the system can come up to atmosphere.'}</b></p>`:''}${G.tc?'<p class="tagn">Shop rule: check your tools before you hook up.</p>':''}${fl?'<p class="tagn">A classmate set this job up, and something in it is wrong.</p>':''}<div class="row"><button id="tagok">Got it</button></div>`;
+ c.innerHTML=`<div class="tagh">JOB TAG</div>${G.lv&&G.lv.goal?`<p class="tagl">Level ${G.level} goal</p><p class="tagb"><b>${esc(G.lv.goal)}</b></p>`:""}<p class="tagl">System</p><p class="tagb">${esc(G.name)}, ${REF}. ${G.sk==='trainer'?'Lab refrigeration trainer':'Customer unit'}, port setup ${G.ps} (${esc(SETUP[G.ps].H.toLowerCase())} and ${esc(SETUP[G.ps].L.toLowerCase())}).</p><p class="tagl">Nameplate charge</p><p class="tagb">${fmtC(G.plate)}. It may hold less if some leaked out. Make sure your cylinder has room for it.</p><p class="tagl">Before you got here</p><p class="tagb">${esc(G.story)}</p>${G.jt==='full'?`<p class="tagl">After recovery</p><p class="tagb"><b>${G.leakJob?'Leak job: break the vacuum with dry nitrogen and leave a holding charge of about 2 psig. No room air.':'Component repair: once recovery is done, the system can come up to atmosphere.'}</b></p>`:''}${G.jt==='full'||fl?'<p class="tagn">Every job: glasses and gloves on, power locked out, area ventilated.</p>':''}${G.tc?'<p class="tagn">Shop rule: check your tools before you hook up.</p>':''}${fl?'<p class="tagn">A classmate set this job up, and something in it is wrong.</p>':''}<div class="row"><button id="tagok">Got it</button></div>`;
  $('tagd').hidden=false;$('tagok').onclick=()=>{$('tagd').hidden=true;if(PHONE()&&G.ovOpen&&!G.t)drawer(true)};$('tagok').focus({preventScroll:true});c.scrollTop=0}
 
 /* ================= pressure network ================= */
@@ -670,7 +725,7 @@ const NC=5,HV=.001,HC=k=>Array.from({length:NC},(_,i)=>'H_'+k+i),NCD=12,COND=[..
 function node(V,air=true){return{V,nr:0,na:air?ATM*V:0,T:70}}
 function buildNodes(){
  const N={RG:node(.0002)},sysV=G.sk==='ac'?.25:.06;
- N.SYS=node(sysV,false);N.SYS.nr=G.charge/K;N.SYS.na=0;N.SYS.hid=G.charge/K*.012;N.SYS.oil=G.cond==='oil'?G.charge/K*OILF:0;N.SYS.oil0=N.SYS.oil;
+ N.SYS=node(sysV,false);N.SYS.nr=G.charge/K;N.SYS.na=0;N.SYS.hid=G.charge/K*HID[G.sk];N.SYS.oil=G.cond==='oil'?OILV*sysV*(SETUP[G.ps].sv?1.4:1):0;N.SYS.oil0=N.SYS.oil;
  if(SETUP[G.ps].sv){N.TRAP=node(sysV*.4,false);N.TRAP.nr=N.SYS.nr*.3;N.SYS.nr*=.7}
  ['P_H','P_L','F_H','F_L'].forEach(k=>N[k]=node(.0002));
  ['ML','MC','MH'].forEach(k=>N[k]=node(.0003));
@@ -752,7 +807,7 @@ function step(dt){
  G.T+=(70-G.T)*Math.min(1,.004*dt);
  if(Pg('SYS')<15&&S.hid>0){const r=S.hid*.12*dt;S.hid-=r;S.nr+=r}
  // v47: the less refrigerant left in the oil, the lower the pressure it can push the system back up to
- if(S.oil>0&&Pg('SYS')<OILP*(S.oil/(S.oil0||S.oil))-OILP0){const r=S.oil*OILK*dt;S.oil-=r;S.nr+=r}
+ if(S.oil>0&&Pg('SYS')<OILP*(S.oil/(S.oil0||S.oil))-OILP0){const r=S.oil*OILK*(G.f.iso>0?1:OILPULL)*dt;S.oil-=r;S.nr+=r}
  if(G.cyl){G.Tc=Math.min(105,G.Tc+st.cylIn*K*6);G.Tc+=(70-G.Tc)*Math.min(1,.002*dt)}
  if(!(m.on&&!m.trip)&&G.dh)G.dh*=Math.exp(-.5*dt);if(!(m.on&&!m.trip))G.strain=null;
  st.sysOut=0;st.cylIn=0;st.liqDraw=false}
@@ -835,7 +890,7 @@ function n2Purge(dt){const cn=G.stat.crN||0;G.stat.crN=0;if(cn<=0)return;Object.
 function watch(dt,pumped){
  const f=G.f,m=G.mac,c=G.cyl;
  if(!f.first&&pumped>0)f.pAcc=(f.pAcc||0)+pumped;if(f.pAcc>.5&&!f.first){const r=['H','L'].filter(s=>reach('P_'+s,['SYS','TRAP']).has('mIN'));f.first=r.length===2?'both':r[0]||null;
-  if(G.ps!=='B'&&f.first==='L')log('The low side opened to the machine first. Liquid comes out much faster through the high side.','w');if(G.ps!=='B'&&f.first==='both')log('Both sides opened at once. Pull the liquid out through the high side first, then open the low side.','w')}
+  if(G.ps!=='B'&&f.first==='L')log('The low side opened to the machine first. Pull the liquid out through the high side first.','w');if(G.ps!=='B'&&f.first==='both')log('Both sides opened at once. Pull the liquid out through the high side first, then open the low side.','w')}
  if(pumped>0&&!f.reached&&!f.post){f.recT=(f.recT||0)+dt;const sv2=SETUP[G.ps].sv,cH=!sv2&&G.port.H.core&&G.port.H.tool,cL=!sv2&&G.port.L.core&&G.port.L.tool;if(cH||cL)f.slowC=(f.slowC||0)+dt;if(cH&&cL)f.slowC2=(f.slowC2||0)+dt;if(tfBad('screen'))f.slowS=(f.slowS||0)+dt;if(tfBad('drier'))f.slowD=(f.slowD||0)+dt}
  if(G.jt==='full'){if(liq('SYS'))f.liqSeen=true;else if(f.liqSeen&&f.liqOutT==null&&m.on)f.liqOutT=G.t}
  if(c&&G.jt!=='fault'&&!f.msg.airCyl&&!f.post&&airIn()>=8){f.msg.airCyl=true;log(`Air is going into the cylinder: about ${airIn()} cubic inches so far. The hoses weren't purged before refrigerant reached the cylinder. Purge at the OUT hose's cylinder end until vapor shows.`,'w')}
@@ -847,7 +902,7 @@ function watch(dt,pumped){
  const sysSet=reach('SYS',['ATM']),iso=!sysSet.has('mIN')&&!atmOpen(sysSet),seen=sysSet.has('ML')||sysSet.has('MH'),p=Pg('SYS');
  if(iso&&f.reached&&!seen&&!f.holdOk&&!f.msg.blind){f.msg.blind=true;log(SETUP[G.ps].sv?'The service valves are backseated, so your gauges can\'t see the system anymore. To watch for a rise, leave the stems cracked off the backseat and close the manifold valves instead.':'The system is closed off at the core tools, so your gauges can\'t see it anymore. To watch for a rise, leave the core tools open and close the manifold valves instead.','w')}
  if(f.post){}else if(iso&&seen&&f.reached){if(!f.iso){f.isoP0=p;f.isoNa0=G.N.SYS.na;f.isoT0=G.t;if(G.jt==='full'&&helpOn()&&!f.calls.length&&!f.pred&&!f.predSkip&&!FAST()){G.predHold=true;render()}else waitMsg()}f.iso+=dt;if(p>=.5&&!f.roseNow){f.roseNow=true;f.rose=true;f.holdOk=false;if(G.mode==='guided')log(`The gauges are climbing. The system is back up to ${fmtP(p)}.`,'w')}
-  if(f.iso>=60&&!f.waitDone){const up=f.roseNow||p>=.5,lk=!up&&(G.N.SYS.na-(f.isoNa0??G.N.SYS.na))/ATM*1728>=.5;f.waitDone={rose:up,leak:lk,p,p0:f.isoP0,t0:f.isoT0??G.t-60,t1:G.t};f.waits++;if(!up&&!lk)f.holdOk=true;slowDown();if(f.pred&&!f.predSaid){f.predSaid=true;const got=lk?'leak':up?'rose':'held',PN={held:'they would stay put',rose:'they would climb back up',leak:'they would creep up but stay under 0 psig'};log(`You predicted ${PN[f.pred]}. ${f.pred===got?'That\'s what happened.':'Look again: '+(got==='held'?'they held':got==='rose'?'they climbed above 0 psig':'they crept up and stayed under 0 psig')+'.'}`,f.pred===got?'g':'')}log(`The wait-and-watch minute is up. The system reads ${fmtP(p)}. Make the call.`);render();callShow()}}
+  if(f.iso>=60&&!f.waitDone){const up=f.roseNow||p>=.5,lk=!up&&(G.N.SYS.na-(f.isoNa0??G.N.SYS.na))/ATM*1728>=.5;f.waitDone={rose:up,leak:lk,p,p0:f.isoP0,t0:f.isoT0??G.t-60,t1:G.t};f.waits++;if(!up&&!lk)f.holdOk=true;slowDown();if(f.pred&&!f.predSaid){f.predSaid=true;const got=lk?'leak':up?'rose':'held',PN={held:'they would stay put',rose:'they would climb back up',leak:'they would creep up but stay under 0 psig'};log(`You predicted ${PN[f.pred]}. ${f.pred===got?'That\'s what happened.':'Look again: '+(got==='held'?'they held':got==='rose'?'they climbed above 0 psig':'they crept up and stayed under 0 psig')+'.'}`,f.pred===got?'g':'')}log(`The wait-and-watch minute is up. The system reads ${fmtLow(p)}. Make the call.`);render();callShow()}}
  else{if(f.waitDone&&!f.waitDone.called)f.uncalled=true;if(f.waitDone&&f.waitDone.rose){f.reached=false;f.everR=false}f.iso=0;f.roseNow=false;f.waitDone=null}
  if(p<=0&&!iso&&m.on&&!f.reached){f.reached=true;f.everR=true;slowDown();log(`The system is at 0 in. Hg. Close both manifold valves now. Leave the ${SETUP[G.ps].sv?'service valves cracked off the backseat':'core tools open'} so your gauges still read the system, then wait and watch for a rise.`,'g');clrWhen(()=>!G.man.L&&!G.man.H)}
  // v46: closing the manifold one valve at a time at 0 in. Hg doesn't undo the 0 in. Hg (a few seconds, under 3 psig)
@@ -861,13 +916,13 @@ function watch(dt,pumped){
  G.f.ventMax=Math.max(G.f.ventMax||0,G.vent)}
 function snapshot(){G.f.snap=snapCalc()}
 const CALLS={done:'It held: recovery is done, shut down',again:'It came back up: recover again',leak:'It\'s leaking: stop and find the leak'};
-function callShow(){const W=G.f.waitDone;if(!W||W.called||FAST())return;$('callp').textContent=`The minute is up. The system reads ${fmtP(W.p)}${G.mode!=='checkoff'?` (it read ${fmtP(W.p0)} when you closed the manifold)`:''}. What do the gauges tell you?`;
+function callShow(){const W=G.f.waitDone;if(!W||W.called||FAST())return;$('callp').textContent=`The minute is up. The system reads ${fmtLow(W.p)}${G.mode!=='checkoff'?` (it read ${fmtP(W.p0)} when you closed the manifold)`:''}. What do the gauges tell you?`;
  $('callb').innerHTML=Object.entries(CALLS).map(([k,t])=>`<button class="g" data-call="${k}" style="text-align:left">${esc(t)}</button>`).join('')+'<button class="g" id="calllater" style="text-align:left">Let me look at the gauges first</button>';
  $('callb').querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>makeCall(b.dataset.call));$('calllater').onclick=()=>{$('calld').hidden=true};$('calld').hidden=false}
 function makeCall(k){const f=G.f,W=f.waitDone;$('calld').hidden=true;if(!W||W.called)return;if(G.mode!=='checkoff')snap();W.called=k;G.acts++;G.slow=false;const right=W.leak?k==='leak':W.rose?k==='again':k==='done';f.calls.push({k,right,rose:W.rose});if(!right)f.wrongMin={t0:W.t0,t1:W.t1,p0:W.p0,p:W.p,k,got:W.leak?'leak':W.rose?'again':'done'};if(k==='done'&&!f.post)f.post={t:G.t,na0:G.N.SYS.na,p:sysP()};
 if(W.leak){const wl='The pressure crept up toward 0 psig while the system sat closed off in a vacuum, and it stayed below 0. That\'s air leaking in, not refrigerant coming out of the oil. Find the leak (check your hose gaskets and fittings), fix it, then recover again and wait and watch again.';
   if(G.mode==='checkoff')log(`Your call: ${CALLS[k]}.`,'',1);else log(right?`Right call. ${wl}`:`Not the right call. ${wl}`,right?'g':'w',2);render();return}
- const nR=f.calls.filter(c=>c.rose).length,why=W.rose?(nR>=2?'Warm oil is still giving up refrigerant, but less each time, so each rise is smaller. ':'')+'The pressure came back up while the system sat closed off, so refrigerant is still coming out of the oil or a cold spot. Open the manifold valves, recover again, then wait and watch again.':'It held for the whole minute, so recovery is done. Shut down in order.';
+ const nR=f.calls.filter(c=>c.rose).length,why=W.rose?(nR>=2?'The oil is still giving up refrigerant, but less each time, so each rise is smaller. ':'')+'The pressure came back up while the system sat closed off, so refrigerant is still coming out of the oil or a cold spot. Open the manifold valves, recover again, then wait and watch again.':'It held for the whole minute, so recovery is done. Shut down in order.';
  const lk=W.rose?'A leak can\'t do that. With the system in a vacuum, air leaking in can only bring it up to 0 psig. Above that, it\'s refrigerant coming back out. ':'Nothing climbed, so there\'s no sign of a leak. ';
  if(G.mode==='checkoff')log(`Your call: ${CALLS[k]}.`,'',1);else log(right?`Right call. ${why}`:`Not the right call. ${k==='leak'?lk:''}${why}`,right?'g':'w',2);render()}
 function snapCalc(){const H=G.hoses,sv=SETUP[G.ps].sv;const sw=(p)=>hoseAt(p);
@@ -884,6 +939,8 @@ const HOSELOAD=.15,STIFF=.03;
 function scaleRaw(){const c=G.cyl;if(!c)return 0;let w=c.tw+G.N.CYL.nr*K;Object.keys(G.hoses).forEach(k=>{const h=G.hoses[k];if(h.a==='cylV'||h.a==='cylL'||h.b==='cylV'||h.b==='cylL'){w+=HOSELOAD+HC(k).reduce((a,c)=>a+G.N[c].nr,0)*K+STIFF*Math.max(0,Math.min(1.5,Pg('H_'+k+'0')/150))}});return w}
 const scaleShow=()=>scaleRaw()-(G.zero||0);
 const fmtP=v=>v<0?`${r1(Math.min(29.9,-v*2.036))} in. Hg`:`${Math.round(v)} psig`;
+// near 0 psig, whole numbers would hide a small rise
+const fmtLow=v=>v>=.5&&v<3?`${r1(v)} psig`:fmtP(v);
 const fmtC=lb=>lb<2?`${Math.round(lb*16)} oz`:`${r1(lb)} lb`;
 function hoseAir(k){let a=0,t=0;HC(k).forEach(c=>{const n=G.N[c];a+=n.na;t+=n.na+(n.nn||0)+Math.min(n.nr,cap(c))});return t>.0005?a/t:0}
 const FLASHW=/^(HIGH-PRESSURE CUTOUT|OVERFILL|That hose still had refrigerant|The system came back up|OUT valve closed with the machine running|The inlet gauge is climbing|Not that one)/,FLASHG=/^(The system is at 0 in\. Hg|The system held|Self-purge done)/;
@@ -1034,16 +1091,16 @@ function setupStart(sa){
  if(shut){
   G.man.L=G.man.H=true;G.mac.in=G.mac.out=true;G.mac.knob=np()?'CLOSED':'RECOVER';G.cv.V=true;G.mac.on=true;
   const lo=id=>{const n=N[id];n.na=0;n.nr=ATM*n.V*.9},hi=id=>{const n=N[id];n.na=0;n.nr=(psat(70)+ATM)*n.V*.97};
-  ['R','B','Y1'].forEach(k=>HC(k).forEach(lo));['P_H','P_L','F_H','F_L','ML','MC','MH','DR','fIN','mIN','SYS'].forEach(lo);if(N.TRAP)lo('TRAP');N.SYS.hid*=.6;N.SYS.oil*=.3;
+  ['R','B','Y1'].forEach(k=>HC(k).forEach(lo));['P_H','P_L','F_H','F_L','ML','MC','MH','DR','fIN','mIN','SYS'].forEach(lo);if(N.TRAP)lo('TRAP');N.SYS.nr=ATM*N.SYS.V*.98;N.SYS.hid=0;
   HC('Y2').forEach(hi);[...COND,'fOUT','cV'].forEach(hi);
   N.CYL.nr=(c.net+G.charge*.95)/K;G.Tc=80;G.T=55;
   Object.assign(G.f,{first:'H',pAcc:1,purgeDone:true})}
  if(sa==='n2'){// recovered, called and shut down on a leak job: everything closed, the system in a vacuum
   const v5=id=>{const n=N[id];n.na=0;n.nr=5*n.V},hi=id=>{const n=N[id];n.na=0;n.nr=(psat(70)+ATM)*n.V*.97};
   ['H','L'].forEach(s=>Object.assign(G.port[s],sv?{t:0}:{tool:true,core:false,tv:false}));G.hoses.Y2.bv=false;
-  ['R','B','Y1'].forEach(k=>HC(k).forEach(v5));['P_H','P_L','F_H','F_L','ML','MC','MH','DR','fIN','mIN','SYS'].forEach(v5);if(N.TRAP)v5('TRAP');N.SYS.hid=0;
+  ['R','B','Y1'].forEach(k=>HC(k).forEach(v5));['P_H','P_L','F_H','F_L','ML','MC','MH','DR','fIN','mIN'].forEach(v5);['SYS','TRAP'].forEach(k=>{if(N[k])N[k].nr=(ATM-1)*N[k].V});N.SYS.hid=0;N.SYS.oil=0;
   HC('Y2').forEach(hi);[...COND,'fOUT','cV'].forEach(hi);N.CYL.nr=(c.net+G.charge*.97)/K;
-  Object.assign(G.f,{first:'H',pAcc:1,purgeDone:true,zeroOk:true,reached:true,holdOk:true,waits:1,calls:[{k:'done',right:true,rose:false}],off:{iso:true,inlet:-1},outDelay:0,purged:true,post:{t:0,na0:0,p:-9.7}})}
+  Object.assign(G.f,{first:'H',pAcc:1,purgeDone:true,zeroOk:true,reached:true,holdOk:true,waits:1,calls:[{k:'done',right:true,rose:false}],off:{iso:true,inlet:-1},outDelay:0,purged:true,post:{t:0,na0:0,p:-1}})}
  dirty()}
 function swapCyl(){const n=cyl(pick(['good','empty']));n.id='D';G.cyls.push(n);placeCyl(n);G.zero=0;G.mg=String(n.max);G.room=String(r1(n.max-gross()));const N=G.N,hk=Object.keys(G.hoses).find(k=>G.hoses[k].a==='cylL'||G.hoses[k].b==='cylL')?'cL':'cV';N[hk].na=0;N[hk].nr=(psat(70)+ATM)*N[hk].V*.97;return n}
 function fixFault(){G.found=true;if(G.fault==='air'||G.fault==='full'){const n=swapCyl();G.mac.on=false;G.swapMsg=`Cylinder ${n.id}, a good one, is on the scale now with the OUT hose moved over to it. The machine is off and the cylinder's vapor valve is closed: open the valve, start the machine and finish the job.`}if(G.fault==='cyl')G.cv.V=true;if(G.fault==='core'){if(SETUP[G.ps].sv)G.port.L.t=2;else G.port.L.core=false}if(G.fault==='red')G.hoses.R.bv=true;if(G.fault==='outbv')G.hoses.Y2.bv=true;if(G.fault==='inv')G.mac.in=true;dirty()}
@@ -1092,8 +1149,8 @@ function finishScore(){if(!G||G.done)return;
  if(G.jt==='fault'&&G.frRes){const fr=G.frRes,n1=fr.filter(r=>r.first).length;add('Found at least two of three faults on the first try',n1>=2,`You found ${n1} of 3 on the first try${fr.length<3?` (${3-fr.length} not reached)`:''}.`,['app'],'Critical');fr.forEach(r=>add(`${FSHORT[r.f]}: found on the first try`,r.first,`${r.open?'Not found before the round ended. ':r.first?'':`It took ${r.picks} picks. `}${TELL[r.f]}`,r.f==='air'?['pt']:r.f==='full'?['ark']:['app'],'Procedure','fault'))}
  else if(G.jt==='fault')add('Found the fault on the first try',G.diag1===G.fault,`The fault was: ${FAULTS[G.fault]}`,G.fault==='air'?['pt']:G.fault==='full'?['ark']:['app'],'Critical');
  else{
-  if(!beg()){const W={good:`Gray with a yellow top, in test date, tagged ${REF}, gauge matches ${REF} at 70°F (${P70()} psig).`,empty:'Gray with a yellow top, in test date, already in a vacuum.',r22:`Tagged R-22, and its gauge matches R-22. Adding ${REF} makes mixed refrigerant.`,air:`Tagged ${REF}, but its gauge is well above ${P70()} psig at 70°F: air (non-condensables).`,full:'Already near its max gross weight. There\'s barely room for anything.',expired:'Test date more than 5 years old.',virgin:'A DOT-39 disposable cylinder of new refrigerant. It can\'t be refilled.'};
-   add('Safe recovery cylinder',!!c&&c===best,c?`You used ${c.id}: ${W[c.kind]}${c===best?'':` The safe one was ${best.id}: ${W[best.kind]}`}`:'No cylinder was used.',c&&c.kind==='expired'?['dot']:c&&c.kind==='virgin'?['dot39','k']:['pt','k'],'Critical','cyl')}
+  if(!beg()){const W={good:`Gray with a yellow top, in test date, tagged ${REF}, gauge matches ${REF} at 70°F (${P70()} psig).`,empty:'Gray with a yellow top, in test date, already in a vacuum.',r22:`Tagged R-22, and its gauge matches R-22. Adding ${REF} makes mixed refrigerant.`,air:`Tagged ${REF}, but its gauge is well above ${P70()} psig at 70°F: air (non-condensables).`,full:'Already near its max gross weight. There\'s barely room for anything.',expired:'Test date more than 5 years old.',lowp:`Rated 350 psi (the number at the end of ${c?esc(c.spec):'the spec'}). ${REF} needs a 400 psi cylinder.`,virgin:'A DOT-39 disposable cylinder of new refrigerant. It can\'t be refilled.'};
+   add('Safe recovery cylinder',!!c&&c===best,c?`You used ${c.id}: ${W[c.kind]}${c===best?'':` The safe one was ${best.id}: ${W[best.kind]}`}`:'No cylinder was used.',c&&c.kind==='expired'?['dot']:c&&c.kind==='virgin'?['dot39','k']:c&&c.kind==='lowp'?['k']:['pt','k'],'Critical','cyl')}
   const cc=c||best,mg=parseFloat(G.mg),room=parseFloat(G.room),rm=r1(cc.max-(cc.tw+cc.net));
   add('Max gross weight',Math.abs(mg-cc.max)<=.3,`${cc.tw} + (${cc.wc} × 0.8 × ${SG.toFixed(2)}) = ${cc.max} lb (${REF}, specific gravity ${SG.toFixed(2)}). You entered ${isNaN(mg)?'nothing':mg+' lb'}.`,['ark'],'Critical','cyl');
   add('Room left in the cylinder',Math.abs(room-rm)<=.3,`${cc.max} − ${r1(cc.tw+cc.net)} = ${rm} lb it could still take. You entered ${isNaN(room)?'nothing':room+' lb'}.`,['ark'],'Procedure','cyl')}
@@ -1119,7 +1176,7 @@ function finishScore(){if(!G||G.done)return;
   add('System closed at the core tools first (Appion order)',!!f.off&&!!o.tools,'Appion\'s order: close both core tool ball valves, let the machine pull down, turn it off, close OUT, then close IN and the cylinder valve.',['app'],'Best practice','shut')}
  else add('Self-purge run before the cylinder was closed',f.purged&&!f.cylClosedEarly,'After recovery, switch the machine to its purge setting while it runs, so it empties itself into the cylinder, and let it stop. Only then close the cylinder valve and take hoses off. Fieldpiece: knob to CLOSED, press START, turn slowly to SELF PURGE. NAVAC: turn the knob slowly to PURGE. Follow your own machine\'s manual.',['fp','nav','yj'],'Procedure','shut');
  add('OUT hose ball valve closed at the cylinder before it came off',!!f.outSealed,'After the cylinder valve is closed, close the OUT hose ball valve at the cylinder before you break that connection. The hose keeps its refrigerant instead of venting it.',['yj'],'Best practice','shut',true);
- if(G.ps!=='B')add('High side opened first',f.first==='H','Open the high side (red) first to pull the liquid out. It\'s much faster and keeps the cylinder cooler. Open the low side (blue) once the liquid is out.',['app'],'Procedure','open');
+ if(G.ps!=='B')add('High side opened first',f.first==='H','Open the high side (red) first to pull the liquid out. Machine manuals call for liquid first: it moves the most refrigerant with the least work for the machine. Open the low side (blue) once the liquid is out.',['app'],'Procedure','open');
  add('Scale zeroed after the purge',!!f.zeroOk,'Once the purge is done, and before you open the cylinder valve, press ZERO. The scale then reads only what you recover, with the purged hose\'s weight already zeroed out. Your max gross weight is still a gross number, so keep track of both.',['app'],'Best practice','zero');
  if(G.tc){add('Checked your tools before hooking up',!!f.tcFirst,f.tcFirst?'You checked the gaskets, ball valves, inlet screen and drier before the first hose went on.':'Check the hose gaskets, the ball valves, the machine inlet screen and the filter drier before the first hose goes on. A bad tool looks like a bad system.',['app'],'Procedure','hook');
   if(G.tf)add('Found and fixed the bad tool',G.tfFixed,G.tfFixed?'You found it and fixed it before it cost you.':`There was a bad tool on this job. ${({gasket:`The ${HOSES[G.tfHose].n.toLowerCase()} had a torn gasket, so it leaked at that fitting.`,bv:`The ${HOSES[G.tfHose].n.toLowerCase()}'s ball valve leaked through when closed.`,screen:'The machine inlet screen was packed with debris, so recovery crawled.',drier:'The filter drier was saturated and partly plugged, so recovery crawled.'})[G.tf]}`,['app'],'Procedure','hook')}
@@ -1137,7 +1194,7 @@ function finishScore(){if(!G||G.done)return;
  G.done=true;G.finishing=false;G.res={its:its2,recov};G.leaks={};G.bursts=[];levelResult();try{G.res.pb=track(G.res)}catch(e){}showRes();render();sounds();fx()}
 const TOUR=[
  ['the manifold low (blue) valve','man','L','It opens the low side of the system to the center hose and the machine. Blue is always the low side.'],
- ['the manifold high (red) valve','man','H','It opens the high side. On most jobs the high side opens first, so the liquid comes out fast.'],
+ ['the manifold high (red) valve','man','H','It opens the high side. On most jobs the high side opens first, to pull the liquid out.'],
  ['the machine IN valve','macin','','Refrigerant comes into the recovery machine here, through the filter drier on the center hose.'],
  ['the machine OUT valve','macout','','The machine pushes refrigerant out here to the cylinder. It has to be open whenever the machine runs, or the high-pressure cutout trips.'],
  ['the machine power switch','power','','It starts and stops the recovery compressor.'],
@@ -1205,10 +1262,11 @@ const whyMem=()=>LS('rb46why',{});
 // v48: progress code: stars, goals and question history as one checked code, so it moves between devices
 const PDIG=()=>12+3+WHYQ.length;
 function progCode(){const p=prog(),g=LS('rb46goals',{}),wm=whyMem();let d=LEVELS.map(L=>Math.min(3,p[L.id]||0)).join('')+[g.v01?1:0,g.s5?1:0,Math.min(3,g.ff||0)].join('')+WHYQ.map((_,i)=>wm[i]==='ok'?2:wm[i]==='miss'?1:0).join('');
- let n=0n;for(const c of d)n=n*4n+BigInt(c);const b=n.toString(36).toUpperCase();return`P48-${b}-${vcode(b,'rb48prog').slice(0,5)}`}
-function progLoad(t){const m=String(t||'').trim().toUpperCase().match(/^P(\d\d)-([0-9A-Z]+)-([0-9A-Z]{5})$/);if(!m)return'That isn\'t a progress code. It looks like P48-XXXX-XXXXX.';
+ let n=0n;for(const c of d)n=n*4n+BigInt(c);const b=n.toString(36).toUpperCase();return`P55-${b}-${vcode(b,'rb48prog').slice(0,5)}`}
+function progLoad(t){const m=String(t||'').trim().toUpperCase().match(/^P(\d\d)-([0-9A-Z]+)-([0-9A-Z]{5})$/);if(!m)return'That isn\'t a progress code. It looks like P55-XXXX-XXXXX.';
  if(vcode(m[2],'rb48prog').slice(0,5)!==m[3])return'That code doesn\'t check out. Copy it again from the other device.';
- let n=0n;for(const c of m[2].toLowerCase())n=n*36n+BigInt(parseInt(c,36));let d=n.toString(4).padStart(PDIG(),'0');if(d.length>PDIG())return'That code is from a different version of the game.';
+ let n=0n;for(const c of m[2].toLowerCase())n=n*36n+BigInt(parseInt(c,36));// codes made before v11.55 (P48) hold the first 25 questions
+ const len=m[1]==='48'?12+3+25:PDIG();let d=n.toString(4).padStart(len,'0');if(d.length===len)d=d.padEnd(PDIG(),'0');if(d.length>PDIG())return'That code is from a different version of the game.';
  const p=prog();LEVELS.forEach((L,i)=>{p[L.id]=Math.max(p[L.id]||0,+d[i])});saveProg(p);
  const g=LS('rb46goals',{});if(+d[12])g.v01=1;if(+d[13])g.s5=1;g.ff=Math.max(g.ff||0,+d[14]);LSset('rb46goals',g);
  const wm=whyMem();WHYQ.forEach((_,i)=>{const v=+d[15+i];if(v===2)wm[i]='ok';else if(v===1&&wm[i]!=='ok')wm[i]='miss'});LSset('rb46why',wm);
@@ -1286,6 +1344,7 @@ function showRes(){
  const NC=its.filter(i=>i.cat==='Critical'&&!i.ok).length,FSUM=G.jt==='fault'?(G.frRes?`Found ${G.frRes.filter(r=>r.first).length} of 3 faults on the first try. Passing takes two.`:G.diag1===G.fault?'Found the fault on the first try.':`The fault was: ${FAULTS[G.fault]}`):'',SUM=FSUM?`<p class="sum"><b>${R.pass?'Passed.':'Not passed yet.'}</b> ${esc(FSUM)}${G.frRes?'':` Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)}.`}${G.vent>.005?` Vented ${r2(G.vent)} oz.`:''}</p>`:`<p class="sum">${R.pass?'<b>Every critical item is right.</b>':`<b>${NC} critical item${NC===1?'':'s'} missed.</b> Those vent refrigerant, contaminate a cylinder or break the rules.`} Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)}. Vented ${r2(G.vent)} oz.</p>`;
  const pb=R.pb||{},XLa=[];
  if(!R.drill&&!R.tour){
+  if(R.pass&&G.jt==='full'&&G.sa!=='n2'&&!(G.lv&&G.lv.only)&&R.recov>0)XLa.push(`On a real job, label the cylinder before you leave: ${REF}, ${fmtC(R.recov)} added today, and the date.`);
   if(pb.first)XLa.push(`First pass on this stage and system: ${clock(G.t)}, ${r2(G.vent)} oz vented. That's your time to beat.`);
   else{if(pb.nt)XLa.push(`New best time: ${clock(G.t)} (your old best was ${clock(pb.pt)}).`);if(pb.nv)XLa.push(`New best: ${r2(G.vent)} oz vented (your old best was ${r2(pb.pv)} oz).`)}
   if(pb.streak>1)XLa.push(`Clean streak: ${pb.streak} passing jobs in a row with nothing vented by mistake.`);
@@ -1310,7 +1369,7 @@ function showRes(){
  const MG0=G.f.wrongMin&&!R.drill&&!R.tour?minGraph(G.f.wrongMin):'',MGtop=top.some(i=>/^Made the right call/.test(i.h)),MG=MGtop?MG0:'';
  const t2=top.length?`<div class="top2"><h3>Fix ${top.length>1?'these two':'this'} first</h3><div class="items">${top.map(card).join('')}</div>${XQ}${MG}</div>`:'';
  const gr=!R.drill&&!R.tour&&G.hist.length>1?`<div class="sec"><h3>The whole job <span class="small"><span style="color:#1f6fd1">━ System pressure</span> · <span style="color:#2e7d32">━ In the cylinder</span></span></h3><svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block">${graphSvg(600,170,true)}</svg></div>`:'';
- el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v54)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}
+ el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.55)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}
  <div class="row" style="margin-top:12px"><label class="small">Your name<input id="who" type="text" autocomplete="name" placeholder="Your name"></label>${G.retry?'':'<button id="cp">Copy score report</button>'}<button class="g" id="same">Try again, same job</button>${RT?`<button class="g" id="rtry">${RT.l}</button>`:''}<button class="g" id="again">New job</button><button class="g" id="rback">Back to the bench</button><span id="cpm" class="small"></span></div>${WHY}${G.level&&!R.tour?`<div class="fbk" id="fbk"><span class="small"><b>How was this level?</b></span>${[['easy','Too easy'],['ok','About right'],['hard','Too hard']].map(([k,t])=>`<button class="g${G.fb&&G.fb.r===k?' on':''}" data-fb="${k}">${t}</button>`).join('')}<input id="fbt" type="text" maxlength="200" placeholder="What confused you? (optional)" value="${esc(G.fb&&G.fb.t||'')}"><span class="small" id="fbm" aria-live="polite"></span></div>`:''}<details class="full"><summary>Show the full debrief: ${R.drill||R.tour?'':'job numbers, the graph and '}all ${its.length} items</summary>${R.drill||R.tour?'':body}${gr}${MGtop?'':MG0}${XR}${cats.map(([c,l])=>sec(c,l)).join('')}</details>`;el.scrollTop=0;
  $('who').value=$('nm').value.trim();try{lbAfter()}catch(e){console.error(e)}
  {const save=()=>{const L=LS('rb49fb',[]);G.fb.id=G.fb.id||Date.now();const e={lv:G.level,r:G.fb.r||'',t:G.fb.t||'',d:G.fb.id},i=L.findIndex(x=>x.d===e.d);if(i>=0)L[i]=e;else L.push(e);LSset('rb49fb',L.slice(-30))};
@@ -1321,17 +1380,17 @@ function showRes(){
  if(WQ)document.querySelectorAll('#why [data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;{const m=whyMem();m[WQ.k]=WQ.c[i][1]?'ok':'miss';LSset('rb46why',m)}document.querySelectorAll('#why [data-w]').forEach((x,j)=>{x.disabled=true;if(WQ.c[j][1])x.classList.add('wok');else if(j===i)x.classList.add('wno')});const e=$('whye');e.hidden=false;e.textContent=(WQ.c[i][1]?'Right. ':'Not quite. ')+WQ.e});
  if($('xrb'))$('xrb').onclick=()=>xrPlay($('xrv'));if($('xrb2'))$('xrb2').onclick=()=>xrPlay($('xrv2'));
  const rep=()=>{const who=$('who').value.trim()||'(no name)',miss=its.filter(i=>!i.ok&&!i.na).map(i=>i.h),na=its.filter(i=>i.na).map(i=>i.h);
-  const body=`Recovery Bench v54 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
+  const body=`Recovery Bench v11.55 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
  if($('cp'))$('cp').onclick=()=>navigator.clipboard.writeText(rep()).then(()=>$('cpm').textContent='Copied. Paste it wherever your instructor collects score reports.',()=>$('cpm').textContent='Copy blocked. Select the debrief text and copy it by hand.');
  if($('lvnext'))$('lvnext').onclick=()=>startLevel(G.level+1);if($('lvlist'))$('lvlist').onclick=lvOpen;
  $('again').onclick=()=>{newJob(G.level?{sel:G.sel,level:G.level}:{});scrollTo({top:0,behavior:'smooth'})};$('same').onclick=()=>{newJob({seed:G.seed,sel:G.sel,level:G.level,same:true,prev:prevOf(R)});scrollTo({top:0,behavior:'smooth'})};if($('bsame')){$('bsame').onclick=()=>$('same').click();$('bnew').onclick=()=>$('again').click();if($('blv'))$('blv').onclick=()=>{const b=$('lvlist');if(b)b.click()};el.scrollTop=0;setTimeout(()=>{const b=$('bsame');if(b)b.focus()},30)}$('rback').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'})};el.scrollIntoView({behavior:'smooth'})}
 // v43: one "why" question in the debrief, tied to the top miss (not scored, not on the report). Bryan reviews the wording.
 const WHYQ=[
- {r:/^Safe recovery cylinder/,get q(){return`Why can't you recover ${REF} into a cylinder tagged R-22, even when it has room?`},a:'Mixed refrigerant can\'t be reclaimed, so the whole cylinder becomes waste',w:['The recovery hoses won\'t fit the valves on an R-22 cylinder','The scale can\'t weigh a cylinder that holds two refrigerants'],e:'A reclaimer processes one refrigerant per cylinder. Mixed refrigerant has to be destroyed, which costs money and wastes it.'},
+ {r:/^Safe recovery cylinder/,get q(){return`Why can't you recover ${REF} into a cylinder tagged R-22, even when it has room?`},a:'Mixed refrigerant usually can\'t be reclaimed, so the whole cylinder can become waste',w:['The recovery hoses won\'t fit the valves on an R-22 cylinder','The scale can\'t weigh a cylinder that holds two refrigerants'],e:'A reclaimer processes one refrigerant per cylinder. Mixed refrigerant usually has to be destroyed, and you pay for it.'},
  {r:/^Max gross weight/,q:'Why is a recovery cylinder filled to only 80% of its water capacity?',a:'Liquid expands as it warms, and a cylinder with no vapor space can burst',w:['Past 80% the recovery machine can\'t push any more in','The last 20% is where the oil collects'],e:'With no vapor space left, a few degrees of warming makes the liquid push on the steel directly, and the pressure climbs fast enough to rupture the cylinder.'},
  {r:/^Room left/,q:'Why work out the room left in the cylinder before you start?',a:'To know the whole charge will fit before you open anything',w:['The EPA requires it written on the cylinder tag','It tells you how long the job will take'],e:'If the charge won\'t fit, you line up a second cylinder before you start, not halfway through the job.'},
  {r:/^System at 0 in\. Hg/,q:'The low gauge reads 5 psig and the scale has stopped moving. Why isn\'t recovery finished?',a:'Refrigerant vapor above atmospheric pressure is still in the system, and it would vent when the system is opened',w:['The scale needs a minute to settle','5 psig is only oil pressure'],e:'Recovery isn\'t done until the system reaches 0 in. Hg, the EPA required level for high-pressure equipment under 200 lb (with recovery equipment made after November 15, 1993). Anything above that is refrigerant that goes into the air when the system is opened. A scale that stops while the gauge still reads above 0 means something is restricting the flow, like a core left in or a valve not fully open.'},
- {r:/^Waited and watched/,q:'Why close the manifold and wait after the system reaches 0 in. Hg?',a:'Refrigerant left in the oil or in cold spots boils off and brings the pressure back up',w:['It lets the recovery machine cool down','It gives the scale time to settle'],e:'If the pressure comes back up, refrigerant is still in the system, so you recover again.'},
+ {r:/^Waited and watched/,q:'Why close the manifold and wait after the system reaches 0 in. Hg?',a:'Refrigerant left in the oil or in cold spots can boil off and bring the pressure back up',w:['It lets the recovery machine cool down','It gives the scale time to settle'],e:'If the pressure comes back up, refrigerant is still in the system, so you recover again.'},
  {r:/right call/,q:'During the wait-and-watch the gauge climbs from 10 in. Hg to 5 psig. What does that mean?',a:'Refrigerant is coming back out of the oil, so recover again',w:['Air is leaking in through a fitting','The gauge needs to be zeroed'],e:'Air leaking into a vacuum can only bring it up to 0 psig. A rise above 0 is refrigerant coming back out.'},
  {r:/^Refrigerant vented/,q:'Why purge the hoses only until vapor shows at the cracked fitting?',a:'Vapor means the air is out, and everything after that is refrigerant going into the air',w:['Vapor means the hose is about to burst','The machine needs the purge to last a full minute'],e:'The purge is the one small release that\'s allowed. Every second past vapor is refrigerant you vented.'},
  {r:/^Stopped purging/,q:'Why is the purge done at the cylinder end of the OUT hose?',a:'It pushes the air out of every hose and the machine ahead of it',w:['That fitting is the easiest one to reach','Air collects only in the OUT hose'],e:'Purging at the last fitting before the cylinder clears the whole path, so no air goes into the cylinder.'},
@@ -1345,16 +1404,27 @@ const WHYQ=[
  {r:/^Machine pulled down/,q:'Why close the system side and let the machine pull its inlet into a vacuum before shutting it off?',a:'It clears refrigerant out of the hoses and the machine, so little is lost when they come off',w:['It cools the recovery compressor','It resets the high-pressure cutout'],e:'Whatever is left in the hoses and the machine vents when the hoses come off. Pulling them down first sends it to the cylinder.'},
  {r:/^OUT closed right after/,q:'Why close the machine OUT valve right after the machine stops?',a:'So cylinder pressure can\'t push refrigerant back into the machine',w:['So the OUT gauge reads zero','To stop the condenser fan'],e:'The cylinder sits at a higher pressure than the stopped machine. With OUT open, refrigerant flows back.'},
  {r:/^Self-purge/,q:'Why run the machine\'s self-purge before you close the cylinder?',a:'It pushes the refrigerant left in the machine into the cylinder',w:['It cleans the filter drier','It pulls air out of the cylinder'],e:'Without the purge, a few ounces stay in the machine and get vented or mixed into the next job.'},
- {r:/^High side opened first/,q:'Why open the high (liquid) side first on setups A and C?',a:'Liquid moves much faster than vapor, so most of the charge comes out quickly',w:['The low side would freeze the manifold','The EPA requires the red hose first'],e:'Pulling the liquid first is the fastest way to get the bulk of the charge out. The low side opens once the liquid is gone.'},
+ {r:/^High side opened first/,q:'Why open the high (liquid) side first on setups A and C?',a:'The liquid holds most of the charge, and the high side is where you can pull it out as liquid',w:['The low side would freeze the manifold','The EPA requires the red hose first'],e:'Machine manuals say liquid first, from the high side. It moves the most refrigerant with the least work for the machine. The low side opens once the liquid is gone.'},
  {r:/^Scale zeroed/,q:'Why zero the scale after the purge and before the cylinder valve opens?',a:'So it reads only what you recover, with the hoses already full',w:['Zeroing resets the max gross weight','So the purge doesn\'t count as venting'],e:'Your max gross number is still a gross weight. The zero just makes it easy to watch what goes in.'},
  {r:/^OUT hose ball valve/,q:'Why close the OUT hose ball valve at the cylinder before the hose comes off?',a:'The refrigerant in the hose stays in the hose instead of venting',w:['It keeps the cylinder from tipping','It makes the scale read right'],e:'An open hose end vents whatever is in the hose when it comes off. A closed ball valve holds it.'},
  {r:/^Filter drier on the machine/,q:'Why put a new filter drier on the recovery machine inlet?',a:'It keeps acid, moisture and debris out of the recovery compressor',w:['It makes recovery faster','It keeps oil out of the cylinder'],e:'A burned-out system can carry acid. The drier protects the machine, and a used one slows the job down.'},
  {r:/tools|bad tool/,q:'Why check hoses, gaskets and the inlet screen before you hook up?',a:'A bad gasket leaks air in and a clogged screen slows the job, and both are easy to fix before anything is open',w:['The EPA inspects your tools before each job','Tools only wear out in cold weather'],e:'Once the system is open, a bad tool costs time, lets air in, or vents refrigerant.'},
  {r:/^Never/,q:'Why must a port or cylinder never be opened to the room with refrigerant or a vacuum behind it?',a:'It either vents refrigerant, which is illegal, or pulls in air and moisture',w:['It knocks the gauges out of calibration','It changes the nameplate charge'],e:'Venting breaks Section 608 of the Clean Air Act. A vacuum opened to the room fills with wet air.'},
- {r:/frontseated/,q:'Why recover with the service valves cracked off the backseat, not frontseated?',a:'A frontseated valve closes off part of the system and traps refrigerant behind it',w:['A frontseated valve opens the port to the room','Frontseating makes the gauges read the cylinder'],e:'Cracked off the backseat, the port and the whole system are open to your hoses, so all of it gets recovered.'}];
+ {r:/frontseated/,q:'Why recover with the service valves cracked off the backseat, not frontseated?',a:'A frontseated valve closes off part of the system and traps refrigerant behind it',w:['A frontseated valve opens the port to the room','Frontseating makes the gauges read the cylinder'],e:'Cracked off the backseat, the port and the whole system are open to your hoses, so all of it gets recovered.'},
+ // v11.55: general questions (x), asked after a job with nothing to fix. New questions go at the end: progress codes store them by position.
+ {x:1,r:/^Waited and watched/,q:'Which unit is more likely to come back up above 0 psig during the wait?',a:'One that has sat off and cold for days',w:['One that was running an hour ago','Neither: only a leak brings the pressure up'],e:'Refrigerant migrates into the compressor oil while a unit sits, most of all when it\'s cold. A compressor that just ran has hot oil with little refrigerant left in it.'},
+ {x:1,r:/^Safe recovery cylinder/,q:'What pressure rating does a recovery cylinder need for R-410A?',a:'400 psi: the spec ends in 400, like DOT-4BA400',w:['Any refillable cylinder will do','350 psi, because the room is only 70\u00b0F'],e:'AHRI Guideline K calls for a service pressure of at least 387 psig for R-410A, so it takes a 400 psi cylinder. R-32 and R-454B need one too.'},
+ {x:1,r:/^System at 0 in\. Hg/,q:'What do you wear every time you connect or disconnect refrigerant hoses?',a:'Safety glasses or goggles, and gloves',w:['A dust mask','Nothing extra if the hoses have ball valves'],e:'Liquid refrigerant boils far below freezing. It causes frostbite on skin and can blind you.'},
+ {x:1,r:/^Refrigerant vented/,q:'You recovered a customer\'s refrigerant. When can it go into a different owner\'s system?',a:'Only after an EPA-certified reclaimer has reclaimed it',w:['Any time, if it went through a filter drier','Any time, if it\'s the same refrigerant'],e:'Recovered refrigerant can go back into equipment with the same owner. To be sold to somebody else it has to be reclaimed, which means cleaned to new-refrigerant purity and tested.'},
+ {x:1,r:/cutout/,q:'The cylinder is getting hot and the outlet pressure keeps climbing. All the valves are open. What helps?',a:'Cool the cylinder in a tub of cold water or ice',w:['Close the machine OUT valve for a minute','Open the cylinder\'s other valve to let some pressure off'],e:'A cooler cylinder has a lower pressure, so the machine has less to push against. Check the scale and look for air in the cylinder too.'},
+ {x:1,r:/^Safe recovery cylinder/,q:'You\'re recovering R-454B, an A2L. What do the machine and the cylinder need?',a:'A machine rated for A2L, and a cylinder marked red for flammable refrigerant',w:['The same machine and cylinder you use for R-410A','Any machine, as long as the cylinder is empty'],e:'A standard machine can spark. Cylinders for flammable refrigerant have a red band or body and left-hand threads, so they can\'t be mixed up with the others.'},
+ {x:1,r:/^System at 0 in\. Hg/,q:'An R-32 system is at 0 in. Hg and held. What comes before a torch gets near it?',a:'Purge it with dry nitrogen and check the area with an A2L leak detector',w:['Blow it out with compressed air','Nothing: 0 in. Hg means it\'s empty'],e:'Some flammable vapor is still in the system and the oil at 0 in. Hg. Nitrogen sweeps it out. Never use air or oxygen, because that puts oxygen in with the fuel.'},
+ {x:1,r:/^No air pushed into the cylinder/,q:'Why does purging hoses matter even more with an A2L refrigerant?',a:'Air pumped into the cylinder puts oxygen in with a flammable refrigerant',w:['A2L refrigerants freeze when they touch air','A2L hoses hold twice as much air'],e:'Air in any recovery cylinder is a problem. With a flammable refrigerant it\'s a fire hazard too.'}];
 function whyQ(top,its){const noP=G.sa==='shut'||G.sa==='n2',okQ=q=>!(noP&&/purg|vapor shows|zero the scale|high \(liquid\) side/i.test(q.q)),pq=h=>WHYQ.find(q=>q.r.test(h)&&okQ(q));let q=top.length?pq(top[0].h):null;
  // v46: a question missed last time comes back first, if it fits this job
  {const m=whyMem(),hs=its.filter(i=>!i.na).map(i=>i.h),back=WHYQ.find(x=>m[WHYQ.indexOf(x)]==='miss'&&okQ(x)&&hs.some(h=>x.r.test(h)));if(back&&(!q||m[WHYQ.indexOf(q)]!=='miss'))q=back}
+ // v11.55: with nothing to fix, half the time ask a general question (safety, cylinders, A2L), ones not yet answered right first
+ if(!q&&Math.random()<.5){const m=whyMem(),hs=its.filter(i=>!i.na).map(i=>i.h),ex=WHYQ.filter(x=>x.x&&hs.some(h=>x.r.test(h))),nw=ex.filter(x=>m[WHYQ.indexOf(x)]!=='ok'),l=nw.length?nw:ex;if(l.length)q=l[Math.floor(Math.random()*l.length)]}
  if(!q){const cr=its.filter(i=>i.cat==='Critical'&&!i.na).map(i=>pq(i.h)).filter(Boolean);if(cr.length)q=cr[Math.floor(Math.random()*cr.length)]}
  if(!q)return null;const c=[[q.a,true],...q.w.map(w=>[w,false])];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return{q:q.q,c,e:q.e,k:WHYQ.indexOf(q)}}
 
@@ -1380,12 +1450,12 @@ function xrPlay(el){const X=G.xr;if(!X||!el)return;const fr=X.fr,n=fr.length,pic
  el.innerHTML=`<div class="xrA"></div>${cap2}${stills}`;let i=0;clearInterval(xrPlay.iv);const dt=Math.max(40,6000/L.length);
  const A=el.querySelector('.xrA');A.innerHTML=xrFrame(L[0],560);xrPlay.iv=setInterval(()=>{i++;if(i>=L.length||!document.body.contains(A)){clearInterval(xrPlay.iv);return}A.innerHTML=xrFrame(L[i],560)},dt)}
 
-// v43: class job code = version, settings and seed. The same code builds the same job on any device running this version.
-const CODEV='54',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
+// v43: class job code = iteration number, settings and seed. The same code builds the same job on any device running this version.
+const CODEV='55',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
 function jobCode(sel,seed){const d=Object.keys(CK).map(k=>Math.max(0,CK[k].indexOf(sel[k]??CK[k][0]))).join(''),body=d+'-'+(seed>>>0).toString(36).toUpperCase();return`${CODEV}-${body}-${vcode(body,'rb43code').slice(0,2)}`}
 function readCode(t){const m=String(t).trim().toUpperCase().replace(/\s+/g,'').match(/^(\d+)-(\d{8})-([0-9A-Z]+)-([0-9A-Z]{2})$/);
- if(!m)return{err:'That doesn\'t look like a job code. A code looks like 54-10000000-1A2B3C-XY.'};
- if(m[1]!==CODEV)return{err:`That code was made in Recovery Bench v${m[1]}. A code only works in the version that made it, so ask for a new one.`};
+ if(!m)return{err:'That doesn\'t look like a job code. A code looks like 55-10000000-1A2B3C-XY.'};
+ if(m[1]!==CODEV)return{err:`That code was made in build ${m[1]} of Recovery Bench, and this is build ${CODEV}. A code only works in the version that made it, so ask for a new one.`};
  const body=m[2]+'-'+m[3];if(vcode(body,'rb43code').slice(0,2)!==m[4])return{err:'That code has a typo in it. Check it and try again.'};
  const sel={};let bad=false;Object.keys(CK).forEach((k,i)=>{const v=CK[k][+m[2][i]];if(v===undefined)bad=true;sel[k]=v});if(bad)return{err:'That code has a typo in it. Check it and try again.'};
  if(sel.lk==='any')delete sel.lk;return{sel,seed:parseInt(m[3],36)}}
@@ -1736,12 +1806,12 @@ const HINT={coretool:'Core tool: tap each system port to put one on. The tool pu
 function strip(){card()}
 function coach(){if(!G||G.done||G.jt==='fault'||G.jt==='tour'||G.mode!=='guided')return null;
  const f=G.f,H=G.hoses,sv=SETUP[G.ps].sv,m=G.mac,c=G.cyl,r=(sel,txt)=>({sel:[].concat(sel),txt}),pn=s=>PHONE()&&!$('panel').classList.contains('open')?'#drw':s;
- const tv=s=>sv?`[data-a=svin][data-x=${s}]`:`[data-a=tv][data-x=${s}]`,svOpen=s=>sv?G.port[s].t>0:G.port[s].tv,nmS=s=>SETUP[G.ps][s].toLowerCase(),lv=G.lv||{};
+ const tv=s=>sv?`[data-a=svin][data-x=${s}]`:`[data-a=tv][data-x=${s}]`,svOpen=s=>sv?G.port[s].t>0:G.port[s].tv,nmS=s=>SETUP[G.ps][s].toLowerCase(),svN=s=>s==='H'?'king valve':'suction service valve',lv=G.lv||{};
  if(G.tc&&!tcAll())return r(pn('#tcbox button'),'Check your tools first: run each tool check in the Job tab.');
  if(G.tf&&tcAll()&&!G.tfFixed)return r(pn('#tcfix'),'One of your tools is bad. Fix it before you hook up.');
  const full=G.jt==='full';
  if(full&&G.sa==='beg'){
-  if(!c)return r(pn(G.ovOpen?'[data-c]':'#cylb'),beg()?'Put the recovery cylinder on the scale.':'Pick a safe cylinder: read every tag, then put it on the scale.');
+  if(!c)return r(pn(G.ovOpen?'[data-c]':'#cylb'),beg()?'Put the recovery cylinder on the scale.':'Pick a safe cylinder: read every tag, including the pressure rating in the DOT spec, then put it on the scale.');
   if(G.mg===''||G.room==='')return r(pn('#mg, #rm'),'Work out the max gross weight and the room left, and type them in.');
   if(lv.only&&lv.only.join()==='cyl')return r('#fin','Tap Finish job to score your cylinder and your math.');
   if(G.ovOpen&&!PHONE()&&!G.drier)return r('#ovx','Tap Done to close the cylinder picker and get back to the bench.');
@@ -1762,7 +1832,7 @@ function coach(){if(!G||G.done||G.jt==='fault'||G.jt==='tour'||G.mode!=='guided'
  if(!full)return null;
  if(!f.purgeDone&&G.sa!=='shut'){
   for(const k of['R','B','Y1','Y2'])if(!H[k].bv)return r(`[data-a=bv][data-x=${k}]`,`Open the ${HOSES[k].n.toLowerCase()} ball valve.`);
-  for(const s of['H','L'])if(!svOpen(s))return r(tv(s),sv?`Crack the ${nmS(s)} valve off the backseat: turn the stem in.`:`Open the ${nmS(s)} core tool valve.`);
+  for(const s of['H','L'])if(!svOpen(s))return r(tv(s),sv?`Crack the ${svN(s)} off the backseat: turn the stem in.`:`Open the ${nmS(s)} core tool valve.`);
   if(!G.man.H)return r('[data-a=man][data-x=H]','Open the manifold high (red) valve. Leave the low side closed for now.');
   if(np()){if(!m.in)return r('[data-a=macin]','Open the machine IN valve.');if(!m.out)return r('[data-a=macout]','Open the machine OUT valve.')}else if(m.knob!=='RECOVER')return r('[data-a=knob][data-x=RECOVER]','Turn the machine knob to RECOVER.');
   return G.tool==='crack'?r('[data-crk="Y2:a"]','Press and hold the OUT hose end at the cylinder. Let go when the vapor jet is steady.'):r('[data-t=crack]','Purge the hoses: pick up Crack fitting.')}
@@ -1782,10 +1852,10 @@ function coach(){if(!G||G.done||G.jt==='fault'||G.jt==='tour'||G.mode!=='guided'
   const op=['L','H'].filter(s=>G.man[s]);if(op.length)return r(op.map(s=>`[data-a=man][data-x=${s}]`),`At 0 in. Hg: close both manifold valves. Leave the ${sv?'service valves cracked':'core tools open'} so the gauges still read the system.`);
   return r([],'Waiting and watching for a minute. Keep your eyes on the gauges.')}
  if(np()){
-  if(!f.off){for(const s of['H','L'])if(svOpen(s))return r(sv?`[data-a=svout][data-x=${s}]`:tv(s),sv?`Backseat the ${nmS(s)} valve: turn the stem all the way out.`:`Close the ${nmS(s)} core tool valve. Leave the machine running.`);
+  if(!f.off){for(const s of['H','L'])if(svOpen(s))return r(sv?`[data-a=svout][data-x=${s}]`:tv(s),sv?`Backseat the ${svN(s)}: turn the stem all the way out.`:`Close the ${nmS(s)} core tool valve. Leave the machine running.`);
    if(m.on&&Pg('mIN')>0)return r([],'Let the machine pull its inlet down into a vacuum.');if(m.on)return r('[data-a=power]','The inlet is in a vacuum. Turn the machine off.')}
   if(m.out)return r('[data-a=macout]','Close OUT right away.');if(m.in)return r('[data-a=macin]','Close the machine IN valve.')}
- else{if(!f.purged){for(const s of['H','L'])if(svOpen(s))return r(sv?`[data-a=svout][data-x=${s}]`:tv(s),sv?`Backseat the ${nmS(s)} valve.`:`Close the ${nmS(s)} core tool valve.`);
+ else{if(!f.purged){for(const s of['H','L'])if(svOpen(s))return r(sv?`[data-a=svout][data-x=${s}]`:tv(s),sv?`Backseat the ${svN(s)}.`:`Close the ${nmS(s)} core tool valve.`);
    if(m.knob!=='PURGE')return r('[data-a=knob][data-x=PURGE]','Turn the knob to PURGE. The machine empties itself into the cylinder.');return r([],'Self-purge running. Wait for the machine to stop on its own.')}
   if(m.knob!=='CLOSED')return r('[data-a=knob][data-x=CLOSED]','Turn the knob to CLOSED.')}
  if(G.cv.V||G.cv.L)return r(`[data-a=cv][data-x=${G.cv.V?'V':'L'}]`,'Close the cylinder valve.');
@@ -1896,8 +1966,8 @@ function bindAct(){
  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>act('hose',b.dataset.h));
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>act('unhose',b.dataset.u));
  document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>act('swap',b.dataset.sw));
- document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{if(G.done)return;G.tcDone[b.dataset.tc]=true;G.acts++;if(tcAll()&&!G.f.anyHose)G.f.tcFirst=true;log(tcRes(b.dataset.tc),G.tf&&TCK[G.tf]===b.dataset.tc?'w':'');render()});
- if($('tcfix'))$('tcfix').onclick=()=>{G.tfFixed=true;G.acts++;dirty();log(tcRes(TCK[G.tf]),'g');render()};
+ document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{if(G.done)return;G.tcDone[b.dataset.tc]=true;G.acts++;if(tcAll()&&!G.f.anyHose)G.f.tcFirst=true;if(tcAll()&&!G.cyl&&!(G.tf&&!G.tfFixed)&&!PHONE())G.ovOpen=true;log(tcRes(b.dataset.tc),G.tf&&TCK[G.tf]===b.dataset.tc?'w':'');render()});
+ if($('tcfix'))$('tcfix').onclick=()=>{G.tfFixed=true;if(tcAll()&&!G.cyl&&!PHONE())G.ovOpen=true;G.acts++;dirty();log(tcRes(TCK[G.tf]),'g');render()};
  if($('callnow'))$('callnow').onclick=callShow;if($('undob'))$('undob').onclick=undo;if($('hintb'))$('hintb').onclick=()=>{G.hintTaps=(G.hintTaps||0)+1;if(G.jt==='fault'){G.fh=(G.fh||0)+1;G.hints=(G.hints||0)+1;log(G.frDone?'This one is done. Tap Next fault.':G.fh===1?'Start the machine and open both manifold valves. Then watch the machine\'s gauges, the manifold gauges and the scale for about 20 seconds.':G.fh===2?FWHERE[G.fault]:'That\'s every hint for this one. Pick the fault that matches what you saw.','g',2);return}GD.shown=true;card()};
  if($('drw'))$('drw').onclick=()=>drawer();if($('tagb2'))$('tagb2').onclick=tagShow;
  if($('flip'))$('flip').onclick=()=>act('flip');if($('reevac'))$('reevac').onclick=()=>act('reevac');
@@ -1940,7 +2010,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
  b.onclick=()=>{try{if(on())ex.call(document);else{const r=rq.call(de,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}};document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)})();
 $('snd').onclick=()=>{sound=!sound;$('snd').innerHTML=`<span class="wl">Sound: ${sound?'on':'off'}</span><span class="sl">${sound?'🔊':'🔇'}</span>`;$('snd').setAttribute('aria-label',`Sound ${sound?'on':'off'}`);if(sound)audio();sounds()};
 $('vgo').onclick=()=>{const t=$('vin').value,m=t.match(/Code:\s*([A-Z0-9]+)\s*$/i),o=$('vout');if(!m){o.textContent='No code found. Paste the whole report, including the Code line.';o.style.color='var(--bad)';return}const tx=t.slice(0,m.index),cd=m[1].toUpperCase(),ok=vcode(tx)===cd||vcode(tx,'rb38')===cd||vcode(tx,'rb37')===cd||vcode(tx,'rb36')===cd||vcode(tx,'rb35')===cd||vcode(tx,'rb34')===cd||vcode(tx,'rb33')===cd||vcode(tx,'rb32')===cd||vcode(tx,'rb31')===cd||vcode(tx,'rb30')===cd||vcode(tx,'rb29')===cd||vcode(tx,'rb28')===cd||vcode(tx,'rb27')===cd||vcode(tx,'rb26')===cd||vcode(tx,'rb25')===cd||vcode(tx,'rb24')===cd||vcode(tx,'rb23')===cd;o.textContent=ok?'Genuine: the report matches its code.':'Changed: the report does not match its code.';o.style.color=ok?'var(--ok)':'var(--bad)'};
-const GS=['vent','epa','k','dot','dot39','pt','ark','app','fp','nav','yj','esco'];$('srcs2').innerHTML=GS.filter(k=>SRC[k]).map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('');
+const GS=['vent','epa','k','dot','dot39','pt','ark','app','fp','nav','yj','esco','mig','epa608','equip','fpb','hs','chem','a2l','a2lm','snap','lnx'];$('srcs2').innerHTML=GS.filter(k=>SRC[k]).map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('');
 $('sgb').onclick=()=>{if(G&&G.mode==='checkoff'&&!G.done){log('The study guide is closed during a Checkoff job. Finish the job, or switch to Practice in Job setup.','w');return}$('guide').hidden=false;$('sgx').focus()};$('sgx').onclick=()=>$('guide').hidden=true;
 const instr=()=>{const on=location.hash==='#instructor';$('inst').hidden=!on;document.documentElement.classList.toggle('inst',on);if(G){$('bench').style.maxHeight='';fitBench()}};addEventListener('hashchange',instr);instr();
 $('srcs').innerHTML=Object.values(SRC).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
@@ -1956,7 +2026,7 @@ function flowMarks(){const hf=G.hf||{},now=G.t||0,dt=Math.max(1e-6,now-(G.hfT??n
 /* ---------- Debugging menu ---------- */
 const logHtml=()=>G.log.map(l=>`<div class="${l.c}"><span class="num" style="color:var(--mute)">${clock(l.at||0)}</span> ${esc(l.t)}</div>`).join('');
 function dbgState(){if(!G)return'No job.';const r=v=>typeof v==='number'?Math.round(v*1e4)/1e4:v,J=o=>{try{return JSON.stringify(o,(k,v)=>typeof v==='number'?r(v):v)}catch(e){return String(e)}};const m=G.mac,c=G.cyl,L=[];
- L.push(`Recovery Bench v54 debug | ${new Date().toLocaleString()}`);
+ L.push(`Recovery Bench v11.55 debug | ${new Date().toLocaleString()}`);
  L.push(`Screen ${innerWidth}x${innerHeight} @${devicePixelRatio} | reduced motion ${matchMedia('(prefers-reduced-motion: reduce)').matches} | ${navigator.userAgent}`);
  L.push(`JOB: ${jobName()} | ${modeName()} | setup ${G.ps} | ${G.sk} | type ${G.jt} | start ${G.sa} | cond ${G.cond} | level ${G.level||'-'} | seed ${G.seed} | charge ${r(G.charge*16)} oz | name ${G.name}`);
  L.push(`Time ${clock(G.t)} (${r(G.t)} s) | speed ${speed}${auto?' auto':''} | paused ${!!G.paused} | done ${!!G.done} | acts ${G.acts} | undos ${G.undos||0}`);
