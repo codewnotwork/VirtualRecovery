@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Bench v11.56</title>
-<meta name="claude:search" content="Recovery Bench, a browser game for practicing refrigerant recovery on a virtual bench. Players hook up hoses, a manifold, a recovery machine and a cylinder, purge the hoses, recover the charge to 0 in. Hg and shut down, through 12 levels. A training simulator with drawn gauges, valves and trainer or A/C equipment.">
-<meta name="claude:search" content="A browser game for practicing refrigerant recovery on a virtual HVAC/R bench: hoses, manifold, recovery machine, cylinder, scale and nitrogen. Twelve levels, a study guide with A2L refrigerants, scoring and a debrief. A recovery simulator or trainer for desktop and phone.">
-<meta name="claude:search" content="A virtual refrigerant recovery bench for HVAC/R students. Students hook up hoses, a manifold, a recovery machine and a cylinder, purge, recover a system to 0 in. Hg, make the wait-and-watch call and shut down, then get a scored debrief. Includes levels, a bench tour, guided mode, nitrogen vacuum breaks and job codes.">
+<title>Recovery Bench v11.57</title>
+<meta name="claude:search" content="Recovery Bench, a browser game for practicing refrigerant recovery on a virtual bench. Students hook up hoses, a manifold, a recovery machine and a cylinder, purge the hoses, recover the charge to 0 in. Hg and shut down, through 12 levels. A training simulator with drawn gauges, valves and trainer or A/C equipment.">
+<meta name="theme-color" content="#1C2023">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recovery">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +21,7 @@
 --bg:light-dark(#e9ecee,#14181b);--card:light-dark(#fff,#1d2327);--ink:light-dark(#1C2023,#e9ecee);--mute:light-dark(#59616a,#a3abb1);
 --line:light-dark(#cdd3d7,#353d43);--blue:light-dark(#0076B6,#3aa6e6);--blue2:light-dark(#005A8C,#7cc4ef);--yel:#f2c230;
 --ok:light-dark(#1f7a3d,#55c27c);--bad:light-dark(#b3261e,#ff7b72);--okbg:light-dark(#e6f4ea,#173223);--badbg:light-dark(#fbe9e7,#3a1d1b);
---bench:light-dark(#f6f4ef,#1a1f23);--vap:light-dark(#9fb6c1,#eef4f7);--peg:light-dark(#e2ddd2,#262c31)}
+--bench:light-dark(#f6f4ef,#1a1f23);--vap:light-dark(#9fb6c1,#eef4f7);--peg:light-dark(#e2ddd2,#262c31);--bbg:light-dark(#eceeef,#262c30)}
 html{overflow-y:scroll;scrollbar-gutter:stable}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -47,7 +49,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:8px max(2vw,12px) 16px}
 .benchwrap{position:relative;overflow-x:auto;background:var(--bench);border:1px solid var(--line);border-radius:12px 12px 0 0}
 #bench{display:block;width:100%;min-width:640px;height:auto;max-height:calc(100vh - 190px);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#bench.crk{touch-action:none;-webkit-touch-callout:none}
+#bench{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#bench.crk{touch-action:none}
+header,.tray,.meters,.tabbar,button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .tray{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-top:0}
 .tray button{min-height:38px;padding:5px 8px;font-size:13.5px}.tray .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
 .tray .chip{color:#fff;font-weight:700}.tray .chip.on{background:transparent!important;color:var(--ink);border:2px dashed currentColor}
@@ -65,7 +68,7 @@ button.fin{background:var(--ink);color:var(--card)}
 .tabbar{display:flex;gap:4px}.tabbar button{flex:1;min-height:40px;padding:6px 4px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14.5px}.tabbar button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:start center;padding-top:60px;z-index:20}.dlg>div{background:var(--card);border-radius:12px;padding:16px;width:min(520px,94vw);display:grid;gap:10px}.dlg label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
 .dlg>.sg{width:min(760px,96vw);max-height:calc(100vh - 80px);overflow:auto;display:block}.sg h3{margin:16px 0 4px;color:var(--blue2)}.sg p{margin:6px 0;max-width:68ch}.sg ul,.sg ol{margin:4px 0;padding-left:22px;max-width:68ch}.sg li{margin:3px 0}.sg .math{background:light-dark(#eef6fc,#172a38);padding:8px 10px;border-radius:8px}
-.hit{cursor:pointer}.hit:hover .hl,.hit:focus .hl{stroke:var(--blue);stroke-width:3}
+.hit{cursor:pointer}.hit:focus-visible .hl{stroke:var(--blue);stroke-width:3}@media(hover:hover){.hit:hover .hl{stroke:var(--blue);stroke-width:3}}
 .panel{display:grid;gap:12px;align-content:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 .goal{border-left:6px solid var(--yel)}
@@ -85,7 +88,7 @@ button.fin{background:var(--ink);color:var(--card)}
 .dbgw pre{font:12px/1.35 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:light-dark(#f3f4f5,#15191c);border:1px solid var(--line);border-radius:8px;padding:8px;margin:0}
 #bw.wfl{animation:wfl .55s ease-in-out 3}@keyframes wfl{50%{box-shadow:inset 0 0 0 5px var(--bad),0 0 18px 4px rgba(179,38,30,.55)}}
 .say{flex:1 0 100%;order:-1;min-height:2.6em;font-size:15px;font-weight:500;line-height:1.3;padding:0 2px;color:var(--ink);display:flex;align-items:center}.say.w{color:var(--bad);font-weight:600}.say.g{color:var(--ok);font-weight:600}.tray .say{grid-column:1/-1}
-@media(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait){.say{font-size:12.5px;min-height:3.9em;line-height:1.25}}
+@media(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait){.say{font-size:12.5px;min-height:3.9em;line-height:1.25}}
 .log{font-size:14px;max-height:190px;overflow:auto;display:grid;gap:4px}
 .log div{border-left:3px solid var(--line);padding-left:8px}.log .w{border-color:var(--bad)}.log .g{border-color:var(--ok)}
 .ctl{display:grid;gap:6px}.ctl .grp{font-size:13px;color:var(--mute);margin-top:6px}
@@ -104,7 +107,7 @@ a{color:var(--blue)}
 @media(max-width:1020px){.main{grid-template-columns:minmax(0,1fr)}#bench{max-height:calc(100vh - 170px)}.panel{grid-template-columns:minmax(0,1fr)}}
 .rot{display:none;margin:0 0 6px;padding:8px 10px;border-radius:8px;background:light-dark(#fff6d6,#3a3214);font-size:14px}
 .drw,.drx{display:none}
-@media(min-width:1021px) and (min-height:561px){
+@media (orientation:landscape) and (min-height:481px),(orientation:portrait) and (min-width:541px){
  html:not(.inst){overflow:hidden;scrollbar-gutter:auto}html:not(.inst) body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
  html:not(.inst) .main{flex:1;min-height:0;padding-bottom:10px}
  html:not(.inst) #col{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
@@ -117,7 +120,7 @@ a{color:var(--blue)}
 }
 
 @media(max-height:400px) and (orientation:landscape){.tray button{min-height:34px!important;font-size:12px!important}.tray .fin,.tray .drw{min-height:40px!important}.tray{gap:3px!important}}
-@media(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait){
+@media(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait){
  html{overflow:hidden;scrollbar-gutter:auto}body{height:100svh;overflow:hidden;overscroll-behavior:none}
  header{min-height:0;height:38px;padding:2px 8px;flex-wrap:nowrap;gap:6px;border-bottom-width:3px}header h1{font-size:18px}#sum{display:none}.wl{display:none!important}.sl{display:inline!important}header button{min-height:30px;padding:2px 9px;font-size:13.5px}#lvb{margin-left:auto}
  .main{display:block;padding:4px 6px 0}#col{display:grid;grid-template-columns:minmax(0,1fr) 176px;height:calc(100svh - 46px)}
@@ -210,7 +213,7 @@ a{color:var(--blue)}
 .lvwarm{margin:0 0 6px;padding:6px 10px;border-left:4px solid var(--blue);background:rgba(31,111,209,.08);border-radius:6px}
 .lvprog{margin:6px 0 4px}.lvprog>summary{cursor:pointer;font-size:14px;color:var(--mute);padding:3px 0}.lvprog .lvgoals{margin-top:4px}
 .lvgoals{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13.5px;color:var(--mute)}.lvgoals .ok{color:var(--ok);font-weight:700}
-@media(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait){.tray .hg{display:flex;gap:3px}.tray .hg .chip{flex:1}.tray .hg .sw{flex:0 0 32px;min-width:0}.tray .spr{grid-column:1/3;display:flex;gap:3px}.tray .spr button{flex:1;min-width:0;white-space:nowrap;padding:0 2px;font-size:12px;min-height:28px;height:28px}.tray .spr span:empty{display:none}}
+@media(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait){.tray .hg{display:flex;gap:3px}.tray .hg .chip{flex:1}.tray .hg .sw{flex:0 0 32px;min-width:0}.tray .spr{grid-column:1/3;display:flex;gap:3px}.tray .spr button{flex:1;min-width:0;white-space:nowrap;padding:0 2px;font-size:12px;min-height:28px;height:28px}.tray .spr span:empty{display:none}}
 @media(max-height:400px) and (orientation:landscape){.tray button{min-height:31px!important}.tray .fin,.tray .drw{min-height:36px!important}.say{min-height:2.2em!important;max-height:3.3em;overflow-y:auto;align-items:flex-start!important;font-size:14px!important;line-height:1.1!important}}
 /* v43 */
 .lvlife{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:10px 0 0}.lvlife>div{display:grid}.lvlife b{font-size:20px;font-family:"Barlow Condensed",Barlow,sans-serif}
@@ -219,10 +222,10 @@ a{color:var(--blue)}
 .why{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.why h3{margin:0}.why p{margin:6px 0}.whyb{display:grid;gap:6px}.whyb button{text-align:left}.whyb button.wok{border-color:var(--ok);color:var(--ok);font-weight:700}.whyb button.wno{border-color:var(--bad);color:var(--bad)}.whye{font-weight:600}
 .jcode{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px}
 .xrsvg{width:100%;height:auto;display:block;max-width:760px}
-@media (min-width:1021px){#cylov:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);top:64px;width:min(1100px,96vw);max-height:calc(100vh - 80px);overflow:auto;z-index:13;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#cylov .cylcards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#cylov .grid2{max-width:620px}}
-@media (max-height:560px) and (orientation:landscape){#cylov .cylcards{grid-auto-flow:row;grid-template-columns:1fr;gap:6px}#cylov .cc{padding:6px 8px;gap:3px}#cylov .cc table{font-size:12.5px}#cylov .cc{scroll-snap-align:start}}
+@media (orientation:landscape) and (min-height:481px),(orientation:portrait) and (min-width:541px){#cylov:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);top:64px;width:min(1100px,96vw);max-height:calc(100vh - 80px);overflow:auto;z-index:13;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#cylov .cylcards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#cylov .grid2{max-width:620px}}
+@media (max-height:480px) and (orientation:landscape){#cylov .cylcards{grid-auto-flow:row;grid-template-columns:1fr;gap:6px}#cylov .cc{padding:6px 8px;gap:3px}#cylov .cc table{font-size:12.5px}#cylov .cc{scroll-snap-align:start}}
 #predov:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:130px;width:min(460px,92vw);z-index:13;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
-@media(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait){#predov:not([hidden]){bottom:6px;width:min(600px,74vw);padding:8px 12px;font-size:13.5px}#predov .ctl{display:grid;grid-template-columns:1fr 1fr;gap:5px}#predov .ctl button{min-height:34px;padding:4px 8px}#predov p{margin:0 0 5px!important}#predov h3{font-size:15px}}
+@media(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait){#predov:not([hidden]){bottom:6px;width:min(600px,74vw);padding:8px 12px;font-size:13.5px}#predov .ctl{display:grid;grid-template-columns:1fr 1fr;gap:5px}#predov .ctl button{min-height:34px;padding:4px 8px}#predov p{margin:0 0 5px!important}#predov h3{font-size:15px}}
 .ordl{margin:4px 0 8px;padding-left:22px}.ordl li{margin:2px 0}.ordl li.ok{color:var(--ok)}.ordl li.bad{color:var(--bad)}.ordb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}.ordb button{text-align:left}.ordt{font-weight:700;font-size:18px}
 .fbk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.fbk button.on{background:var(--blue);color:#fff}.fbk input{flex:1;min-width:200px}
 
@@ -234,17 +237,17 @@ a{color:var(--blue)}
 .say2{display:grid;gap:2px;width:100%}.say2 .g{color:var(--ok)}.say2 .w{color:var(--bad)}.say2 b{font-weight:700}
 .tray.lite .say{font-size:17px!important;line-height:1.3!important;min-height:5.2em!important;max-height:none!important}
 .tray.lite{align-content:start!important;grid-auto-rows:auto!important}.tray.lite #fin{grid-column:1/-1;min-height:44px!important}
-@media(min-width:1021px) and (min-height:561px){.tray.lite .say{flex:1 1 0;order:0;min-height:3.9em!important}.tray.lite .grow{display:none}}
+@media (orientation:landscape) and (min-height:481px),(orientation:portrait) and (min-width:541px){.tray.lite .say{flex:1 1 0;order:0;min-height:3.9em!important}.tray.lite .grow{display:none}}
 .ovf{margin:8px 0 0;padding:6px 10px;background:light-dark(#eef6fc,#172a38);border-radius:8px;color:var(--ink)}#ovhint{margin:4px 0 0;color:var(--ink);font-weight:600}#ovhint:empty{display:none}
-@media(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait){
+@media(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait){
  .panel.pick .meters,.panel.pick .gcard,.panel.pick .tabbar,.panel.pick #job,.panel.pick #act,.panel.pick .drx{display:none}
  .panel.pick .card[data-pane=job]{padding:0;border:0;background:none}.panel.pick .ov{margin-top:0}
  .panel.pick .ovh{position:sticky;top:-8px;z-index:2;background:var(--card);padding:8px 0 6px;border-bottom:1px solid var(--line)}
 }
-@media(max-width:700px) and (min-height:750px) and (orientation:portrait){.tray.lite .say{font-size:19px!important}}
-@media(max-height:560px) and (orientation:landscape){#intro>.introc{width:min(600px,80vw)!important;max-height:calc(100svh - 12px);padding:12px 20px!important;gap:8px!important}.introc h2{font-size:26px}.introc p{font-size:16px;line-height:1.3}.introc button{min-height:44px}}
+@media(max-width:540px) and (min-height:750px) and (orientation:portrait){.tray.lite .say{font-size:19px!important}}
+@media(max-height:480px) and (orientation:landscape){#intro>.introc{width:min(600px,80vw)!important;max-height:calc(100svh - 12px);padding:12px 20px!important;gap:8px!important}.introc h2{font-size:26px}.introc p{font-size:16px;line-height:1.3}.introc button{min-height:44px}}
 /* v50: phone landscape: top buttons become a rail on the left (the bench is short, not narrow), panel buttons share the full height */
-@media(max-height:560px) and (orientation:landscape){
+@media(max-height:480px) and (orientation:landscape){
  header{position:fixed;left:0;top:0;bottom:0;width:58px;height:auto!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;padding:4px 3px;gap:4px;border-bottom:0;border-right:3px solid var(--yel);z-index:5}
  header h1{font-size:12px;text-align:center;white-space:normal;line-height:1}header h1 small{display:block;margin:0;font-size:11px}
  header button{flex:1 1 0;min-height:0;max-height:54px;padding:1px 2px;font-size:12px;line-height:1.05;white-space:normal}#lvb{margin-left:0}
@@ -254,7 +257,7 @@ a{color:var(--blue)}
  .tray .spr button{height:auto}
 }
 /* v50: phone portrait: bench on top (parts rearranged for a tall screen), text line, then big buttons */
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:540px) and (orientation:portrait){
  header{height:42px;min-height:0;padding:2px 4px;gap:3px;flex-wrap:nowrap;border-bottom-width:3px}header h1{font-size:14px;margin-right:auto;white-space:nowrap}header h1 small{font-size:12px}
  header button{min-height:32px;padding:2px 6px;font-size:12.5px}#lvb{margin-left:0}
  .main{padding:4px 4px 0}#col{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 50px)}
@@ -310,11 +313,48 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 @media(max-width:440px) and (orientation:portrait){header h1{font-size:13px!important;line-height:1!important;white-space:normal!important;width:min-content}header h1 small{display:none}}
 @media(max-width:380px) and (orientation:portrait){header button{padding:2px 5px!important}.tray .hg .chip{padding:2px 3px}.tray .hg .sw{flex-basis:27px}}
 @media(max-height:400px) and (orientation:landscape){#spd,#ff,#undob,#hintb{min-height:36px!important}}
+/* v11.57: tablets get the desktop bench. Sideways: bench left, panel right. Upright: bench on top, panel under it. */
+@media(orientation:landscape) and (min-height:481px) and (max-width:1020px){html:not(.inst) .main{grid-template-columns:minmax(0,1fr) 290px}}
+@media(orientation:portrait) and (min-width:541px) and (max-width:1100px){
+ html:not(.inst) .main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ html:not(.inst) #col{grid-template-rows:auto auto}html:not(.inst) #bench{height:auto;aspect-ratio:1000/640}
+}
+@media(max-width:1140px){#sum{display:none}header h1{margin-right:auto}}
+@media(pointer:coarse) and (orientation:landscape) and (min-height:481px),(pointer:coarse) and (orientation:portrait) and (min-width:541px){.tray button{min-height:42px}}
+/* smaller tablets sideways: the tools run across the whole width, so the bench keeps its height */
+@media(orientation:landscape) and (min-height:481px) and (max-width:1140px){
+ html:not(.inst) .main{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;row-gap:8px}
+ html:not(.inst) #col{display:contents!important}
+ html:not(.inst) #bw{grid-column:1;grid-row:1;border-radius:12px!important}html:not(.inst) .panel{grid-column:2;grid-row:1}
+ html:not(.inst) .tray{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);border-radius:12px!important}
+}
+@media(orientation:landscape) and (min-height:481px) and (max-height:640px) and (max-width:1140px){.tray .say{min-height:1.4em}.tray button{min-height:38px!important}header{min-height:44px;padding-block:3px}}
+/* tablet header stays on one line */
+@media(orientation:landscape) and (min-height:481px) and (max-width:1140px),(orientation:portrait) and (min-width:541px) and (max-width:1100px){header{flex-wrap:nowrap;gap:5px}header h1{font-size:20px}header button{min-height:38px;padding:5px 9px;font-size:14px;white-space:nowrap}}
+@media(orientation:landscape) and (min-height:481px) and (max-width:900px),(orientation:portrait) and (min-width:541px) and (max-width:900px){header .wl{display:none}header .sl{display:inline}}
+/* upright: numbers and graph on the left, the job and checklist on the right */
+@media(orientation:portrait) and (min-width:541px) and (max-width:1100px){
+ html:not(.inst) .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}
+ .panel>.meters{grid-column:1;grid-row:1}.panel>.gcard{grid-column:1;grid-row:2;align-self:start}.panel>.tabbar{grid-column:2;grid-row:1;align-self:start}.panel>[data-pane]{grid-column:2;grid-row:2;align-self:start}
+}
+@media(orientation:portrait) and (min-width:541px) and (max-width:700px){.tray button{padding:5px 6px;font-size:13px}.tray .sep{display:none}}
+/* v11.57: the shortest phones sideways (iPhone SE and mini, narrow Androids with the address bar showing): Job panel shares a row so nothing hides under Finish */
+@media(max-height:345px) and (orientation:landscape){.tray:not(.lite) .drw{grid-column:auto!important;min-height:31px!important;font-size:12px!important;white-space:nowrap}.tray:not(.lite) .spr button{min-height:30px!important}.tray:not(.lite) .fin{min-height:32px!important}}
+@media(max-height:315px) and (orientation:landscape){.tray:not(.lite){gap:2px!important}.tray:not(.lite) button,.tray:not(.lite) .spr button,.tray:not(.lite) .drw{min-height:28px!important}.tray:not(.lite){grid-auto-flow:dense}.tray:not(.lite) .fin{min-height:28px!important;grid-column:auto!important}.tray:not(.lite) button{font-size:11.5px!important;padding:0 2px;line-height:1}.tray:not(.lite) .say{font-size:13px!important;min-height:2.2em!important;max-height:2.3em}}
+/* v11.57: on an upright phone the hose buttons fill their row, so they are as tall as the rest */
+@media(max-width:540px) and (orientation:portrait){.tray .hg{align-items:stretch}.tray .hg button{height:auto}}
+/* the cylinder picker's title and Done button stay in view when it scrolls */
+@media(orientation:landscape) and (min-height:481px),(orientation:portrait) and (min-width:541px){#cylov .ovh{position:sticky;top:-12px;z-index:2;background:var(--card);margin:-12px 0 0;padding:12px 0 4px}}
 </style>
+<script>
+// v11.57: phones that never took a system update (iPhone before iOS 17.5, Chrome before 123) lack light-dark() and svh; swap in plain values
+(()=>{const ld=CSS.supports("color","light-dark(#fff,#000)"),vh=CSS.supports("height","100svh");if(ld&&vh)return;const de=document.documentElement,dark=de.dataset.theme?de.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,set=()=>de.style.setProperty("--svh",innerHeight/100+"px");
+ document.querySelectorAll("style").forEach(s=>{let t=s.textContent;if(!ld)t=t.replace(/light-dark\(\s*(#[0-9a-f]+)\s*,\s*(#[0-9a-f]+)\s*\)/gi,(_,a,b)=>dark?b:a);if(!vh)t=t.replace(/([\d.]+)[sd]vh/g,(_,n)=>`calc(${n} * var(--svh))`);s.textContent=t});if(!vh){set();addEventListener("resize",set)}})();
+</script>
 </head>
 <body>
 <header>
-<h1>Recovery Bench<small>v11.56</small></h1>
+<h1>Recovery Bench<small>v11.57</small></h1>
 <span id="sum"></span>
 <button id="lvb">Levels</button><button id="lbb" class="g" aria-label="Class board"><span class="wl">Board</span><span class="sl">🏆</span></button><button id="tourb" class="g"><span class="wl">How to use</span><span class="sl">Help</span></button><button id="sgb" class="g"><span class="wl">Study guide</span><span class="sl">Guide</span></button>
 <button id="setb"><span class="wl">Job setup</span><span class="sl">Setup</span></button>
@@ -352,7 +392,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <label id="sal">Start at<select id="sa"><option value="beg">The beginning</option><option value="purge">Hooked up, ready to purge</option><option value="shut">Recovered to 0 in. Hg, ready to wait, watch and shut down</option><option value="n2">Recovered and shut down, ready to break the vacuum with nitrogen (leak job)</option></select></label>
 <label id="tcl">Tool checks<select id="tc"><option value="off">Off</option><option value="on">On: check your tools first (1 job in 4 has a bad tool)</option></select></label>
 <label>Mode<select id="md"><option value="guided">Guided (highlights each step, Undo, pauses on big mistakes)</option><option value="practice" selected>Practice (checklist, labels and readouts)</option><option value="checkoff">Checkoff (no help)</option></select></label>
-<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="56-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
+<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="57-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
 <label>Your name (goes on the score report)<input id="nm" type="text" autocomplete="name"></label>
 <p id="sterr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p>
 <div class="row"><button id="newb">Start new job</button><button id="setx" class="g">Close</button></div>
@@ -402,6 +442,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li><b>On the Levels screen:</b> Find the fault is three faults in a row. Quick three is short mixed practice. My progress shows your goals and gives you a code to move your progress to another device.</li>
 <li><b>Don't vent.</b> If your mistakes vent 10% of the system's charge (never less than 1 oz), the EPA shows up and the job ends BUSTED. Purging doesn't count. The scene can't be skipped. Then tap Try again, same job, right at the top of the debrief.</li>
 <li><b>Finish job</b> scores it. The debrief opens short: the result, the two things to fix first and the buttons. Show the full debrief opens the numbers, the graph and every item. Try again, same job gives you the exact same job again.</li>
+<li><b>Phones and tablets:</b> a phone works upright or sideways. A tablet shows the full desktop bench. Android phones have a full screen button (⛶) at the top. On an iPhone, use Share, then Add to Home Screen, and open the game from its icon. That copy keeps its own progress, so copy your code from My progress first and paste it in there.</li>
 </ol>
 </div></div>
 
@@ -604,6 +645,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
    <li>v43: skipping nitrogen on a leak job costs three items (the Procedure item and both nitrogen Best practice items) but can't fail the job by itself. New level 9, Break the vacuum with nitrogen (starts recovered and shut down on a leak job; old levels 9 to 11 are now 10 to 12 and saved stars carry over), and levels 5 to 8 never draw a leak job. First-time students open on Levels. From level 3 up, Guided waits about 5 seconds before it shows the glow and the step, and the debrief says how many steps were done before the hint. The debrief adds personal bests and a clean streak, a targeted practice retry (from the purge, the wait-and-watch or the nitrogen steps, with no stars or report), one ungraded "why" question, and an x-ray replay of the purge built from the job's own data. The Levels screen shows lifetime ounces recovered and vented and up to two "Work on this" items from the last 10 jobs (#instructor can reset them). Job codes in Job setup rebuild the same job on any device, and the score report carries the code. Undo works in Practice for the last move and costs the third star. Cores left in under a core tool now slow recovery about threefold, and a clogged screen or used drier about double; the debrief names the cause. The cylinder picker opens as a wide side-by-side view on a laptop.</li>
    <li>v42: the 0 in. Hg item is judged when the student makes the call (after that, leak jobs get a nitrogen holding charge and component repairs may come up to atmosphere), and a gauge that shows 0 psig counts as 0 in. Hg; the Job setup button opens again, Guided runs leak jobs to the end, a plain line of text under the bench shows warnings and feedback in every mode and the next step in Guided (the checklist is the reminder in Practice and Checkoff), the wait-and-watch uses the same rounding as the call dialog, air creeping in during the wait makes "It's leaking" the right call, a bad gasket no longer stops the wait, and setup C scores a frontseated valve during recovery and the refrigerant trapped behind it. Port setup B no longer warns that both sides opened at once, since both of its ports are vapor.</li>
    <li>v41: open-port warnings fire on the amount through a spot (0.05 oz of refrigerant, or about 9 cubic inches of air), so the puff from a fitting as a hose comes off no longer counts, and a quiet spot can warn again after 10 seconds. A hose taken off with its ball valve closed keeps its refrigerant. After the call, the job decides what goes into the system: leak jobs (leaking braze joint or coil) break the vacuum with dry nitrogen from the cart beside the scale (spare hose, purge it with Crack fitting, about 2 psig, close it off), scored as a Critical (no room air after recovery), a Procedure item and two Best practice items. On component repairs (TXV, drier, compressor, metering device), room air after the call is fine and isn't scored.</li>
+   <li>v11.57 (iteration 57). Phones and tablets. The target is iPhones from the last 5 years in Safari and Chrome, and Android phones from the last 5 years in Chrome. Tablets get the desktop bench. The bench redraws only what changed, and the job clock keeps real time on slow phones. On iPhones, sound plays with the silent switch on, holding a fitting doesn't bring up the magnifier, and the keyboard closes so the math answer shows. Leaving the page lets go of a held fitting and stops the sound. In Guided, level 3 says to close the cylinder picker before Finish on every screen. Safari can clear a site's saved data after 7 days of Safari use without a visit, so iPhone students should copy their code from My progress now and then.</li>
    <li>v11.56 (iteration 56). Changes from the first-impression report. New students start with a short hose purge on a bench that is already hooked up, then the bench tour. The purge isn't scored and has a Skip. The tour covers 9 parts (was 16) and shows the next part right away; ending it early gives no credit, and a refresh picks it up where it was. The opening card comes back until level 1 is passed. In Guided, Finish isn't offered until the cylinder is safe and the math is right, the formulas show from the start, and Check my math doesn't count as a hint. After a missed level, Try again is at the top. Undo stays off once a fault is named. The manifold gauges open a close-up. The 350 psi trap cylinder is out of the A/C jobs. The class board is hidden in copies that have no score sheet connected.</li>
    <li>v11.55 (iteration 55; versions now read MAJOR.ITERATION, and file names and job codes use the iteration number). Changes from the Field Fidelity report. The rebound cue is corrected in the text, the job tag and the bench: a unit that sat off cold comes back up, a unit that just ran holds. Recovery rates and machine numbers are the same. The study guide adds safety gear, the 400 psi rating, cylinder inspection, evacuation and labels, cooling a hot cylinder, leaking systems, POE oil care, recover/recycle/reclaim, faster hookups, and an A2L section (R-454B, R-32). A2L is taught in the guide and the quick questions only: the bench still runs R-410A on A/C jobs and R-404A on trainers. A/C jobs can now draw a trap cylinder rated 350 psi. Eight new quick questions come up after clean jobs. Level 9 starts at about 2 in. Hg instead of 20, because EPA doesn't want a leaking system pulled deep. "High side first" is still scored, but the text no longer says it's faster: opening both sides at once finishes sooner on this bench. The minute-long wait is short on purpose; EPA's test topics say a few minutes.</li>
    <li>v40: liquid line red on trainer setup A, new system filter drier and Schrader port art (red and blue caps), no NEXT card (Guided keeps the yellow glow, the bench tour prompt sits in the bottom bar, serious warnings flash the bench edge red), a Debugging button at the top (valves, the whole job log with times, the full bench state, Copy all), the machine labors for 2 to 5 seconds against a blocked outlet before the cutout trips, TRIP on the machine resets it, hose flow shows on every hose refrigerant is moving through, a Put core back in tool, and a parked shaft keeps its core when the core tool comes off.</li>
@@ -970,7 +1012,7 @@ function log(t,c='',fl){if(c==='w')GD.shown=true;G.log.unshift({t,c,at:G.t||0});
  if(c==='w'&&G.mode==='guided'&&!G.done&&!G.finishing&&!G.paused&&SERIOUS(t))mistake(t)}
 const SERIOUS=t=>/^(HIGH-PRESSURE CUTOUT|OVERFILL|That hose still had refrigerant)/.test(t)||['cylIn','cylOut','sysIn','sysOut','manOut','macOut','hoseOut'].some(k=>MSG[k]===t);
 function mistake(t){if(FAST()){G.paused=true;return}G.paused=true;$('mistt').textContent=t;$('mundo').hidden=!SNAP.length;$('mistd').hidden=false;$('mgo').focus()}
-let SNAPLOCK=false;function snap(){if(SNAPLOCK)return;SNAPLOCK=true;queueMicrotask(()=>SNAPLOCK=false);try{if(G.mode==='practice')SNAP.length=0;SNAP.push(structuredClone(G));if(SNAP.length>40)SNAP.shift()}catch(e){}}
+let SNAPLOCK=false;function snap(){if(SNAPLOCK)return;SNAPLOCK=true;queueMicrotask(()=>SNAPLOCK=false);try{if(G.mode==='practice')SNAP.length=0;SNAP.push(window.structuredClone?structuredClone(G):JSON.parse(JSON.stringify(G)));if(SNAP.length>40)SNAP.shift()}catch(e){}}
 function undo(){if(G&&(G.busted||G.done)){log('A bust or a finished job can\'t be undone.','w');return}if(G&&G.frDone){log('This fault is already named, so there is nothing to undo. Tap Next fault.','w');return}const s=SNAP.pop();$('mistd').hidden=true;if(!s){log('Nothing to undo.');return}const u=G.undos+1,hn=G.hints,pk=G.peeks,st0=G.started,dg={diag1:G.diag1,picks:G.picks,fh:G.fh};G=s;if(G.jt==='fault')Object.assign(G,dg);G.undos=u;G.hints=hn;G.peeks=pk;G.started=st0;G.paused=false;G.slow=false;G.leaks={};G.bursts=[];G.flash=null;dirty();CARDSIG='~';SHSIG='';render();drawShafts(performance.now(),true);log('Undone. You are back to just before your last move.','g',1)}
 /* ---------- venting by source and the EPA bust ---------- */
 const BUSTF=.10; // the bust line: share of the system charge vented by mistakes (the purge doesn't count), never under 1 oz
@@ -1415,7 +1457,7 @@ function showRes(){
  const gr=!R.drill&&!R.tour&&G.hist.length>1?`<div class="sec"><h3>The whole job <span class="small"><span style="color:#1f6fd1">━ System pressure</span> · <span style="color:#2e7d32">━ In the cylinder</span></span></h3><svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block">${graphSvg(600,170,true)}</svg></div>`:'';
  // v11.56: on the first four levels a pass shows the result and Next level, with the other buttons folded
  const FOLD=!!(R.lv&&R.lv.pass&&G.level<=4&&!G.retry);
- el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.56)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
+ el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.57)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
  <div class="row" style="margin-top:12px"><label class="small">Your name<input id="who" type="text" autocomplete="name" placeholder="Your name"></label>${G.retry?'':'<button id="cp">Copy score report</button>'}<button class="g" id="same">Try again, same job</button>${RT?`<button class="g" id="rtry">${RT.l}</button>`:''}<button class="g" id="again">New job</button><button class="g" id="rback">Back to the bench</button><span id="cpm" class="small"></span></div>${FOLD?'':WHY}${G.level&&!R.tour?`<div class="fbk" id="fbk"><span class="small"><b>How was this level?</b></span>${[['easy','Too easy'],['ok','About right'],['hard','Too hard']].map(([k,t])=>`<button class="g${G.fb&&G.fb.r===k?' on':''}" data-fb="${k}">${t}</button>`).join('')}<input id="fbt" type="text" maxlength="200" placeholder="What confused you? (optional)" value="${esc(G.fb&&G.fb.t||'')}"><span class="small" id="fbm" aria-live="polite"></span></div>`:''}${FOLD?'</details>'+WHY:''}<details class="full"><summary>Show the full debrief: ${R.drill||R.tour?'':'job numbers, the graph and '}all ${its.length} items</summary>${R.drill||R.tour?'':body}${gr}${MGtop?'':MG0}${XR}${cats.map(([c,l])=>sec(c,l)).join('')}</details>`;el.scrollTop=0;
  $('who').value=$('nm').value.trim();try{lbAfter()}catch(e){console.error(e)}
  {const save=()=>{const L=LS('rb49fb',[]);G.fb.id=G.fb.id||Date.now();const e={lv:G.level,r:G.fb.r||'',t:G.fb.t||'',d:G.fb.id},i=L.findIndex(x=>x.d===e.d);if(i>=0)L[i]=e;else L.push(e);LSset('rb49fb',L.slice(-30))};
@@ -1426,7 +1468,7 @@ function showRes(){
  if(WQ)document.querySelectorAll('#why [data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;{const m=whyMem();m[WQ.k]=WQ.c[i][1]?'ok':'miss';LSset('rb46why',m)}document.querySelectorAll('#why [data-w]').forEach((x,j)=>{x.disabled=true;if(WQ.c[j][1])x.classList.add('wok');else if(j===i)x.classList.add('wno')});const e=$('whye');e.hidden=false;e.textContent=(WQ.c[i][1]?'Right. ':'Not quite. ')+WQ.e});
  if($('xrb'))$('xrb').onclick=()=>xrPlay($('xrv'));if($('xrb2'))$('xrb2').onclick=()=>xrPlay($('xrv2'));
  const rep=()=>{const who=$('who').value.trim()||'(no name)',miss=its.filter(i=>!i.ok&&!i.na).map(i=>i.h),na=its.filter(i=>i.na).map(i=>i.h);
-  const body=`Recovery Bench v11.56 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
+  const body=`Recovery Bench v11.57 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
  if($('cp'))$('cp').onclick=()=>navigator.clipboard.writeText(rep()).then(()=>$('cpm').textContent='Copied. Paste it wherever your instructor collects score reports.',()=>$('cpm').textContent='Copy blocked. Select the debrief text and copy it by hand.');
  if($('lvnext'))$('lvnext').onclick=()=>startLevel(G.level+1);if($('lvlist'))$('lvlist').onclick=lvOpen;if($('lvtry'))$('lvtry').onclick=()=>R.tour?startLevel(1):$('same').click();
  $('again').onclick=()=>{newJob(G.level?{sel:G.sel,level:G.level}:{});scrollTo({top:0,behavior:'smooth'})};$('same').onclick=()=>{newJob({seed:G.seed,sel:G.sel,level:G.level,same:true,prev:prevOf(R)});scrollTo({top:0,behavior:'smooth'})};if($('bsame')){$('bsame').onclick=()=>$('same').click();$('bnew').onclick=()=>$('again').click();if($('blv'))$('blv').onclick=()=>{const b=$('lvlist');if(b)b.click()};el.scrollTop=0;setTimeout(()=>{const b=$('bsame');if(b)b.focus()},30)}$('rback').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'})};el.scrollIntoView({behavior:'smooth'})}
@@ -1497,10 +1539,10 @@ function xrPlay(el){const X=G.xr;if(!X||!el)return;const fr=X.fr,n=fr.length,pic
  const A=el.querySelector('.xrA');A.innerHTML=xrFrame(L[0],560);xrPlay.iv=setInterval(()=>{i++;if(i>=L.length||!document.body.contains(A)){clearInterval(xrPlay.iv);return}A.innerHTML=xrFrame(L[i],560)},dt)}
 
 // v43: class job code = iteration number, settings and seed. The same code builds the same job on any device running this version.
-const CODEV='56',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
+const CODEV='57',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
 function jobCode(sel,seed){const d=Object.keys(CK).map(k=>Math.max(0,CK[k].indexOf(sel[k]??CK[k][0]))).join(''),body=d+'-'+(seed>>>0).toString(36).toUpperCase();return`${CODEV}-${body}-${vcode(body,'rb43code').slice(0,2)}`}
 function readCode(t){const m=String(t).trim().toUpperCase().replace(/\s+/g,'').match(/^(\d+)-(\d{8})-([0-9A-Z]+)-([0-9A-Z]{2})$/);
- if(!m)return{err:'That doesn\'t look like a job code. A code looks like 56-10000000-1A2B3C-XY.'};
+ if(!m)return{err:'That doesn\'t look like a job code. A code looks like 57-10000000-1A2B3C-XY.'};
  if(m[1]!==CODEV)return{err:`That code was made in build ${m[1]} of Recovery Bench, and this is build ${CODEV}. A code only works in the version that made it, so ask for a new one.`};
  const body=m[2]+'-'+m[3];if(vcode(body,'rb43code').slice(0,2)!==m[4])return{err:'That code has a typo in it. Check it and try again.'};
  const sel={};let bad=false;Object.keys(CK).forEach((k,i)=>{const v=CK[k][+m[2][i]];if(v===undefined)bad=true;sel[k]=v});if(bad)return{err:'That code has a typo in it. Check it and try again.'};
@@ -1523,9 +1565,34 @@ function checklist(){
   ...(np()?[['Core tools closed, machine pulls down, then off',!!f.off&&f.off.iso&&f.off.inlet<=0],['OUT closed right after shutdown',!!f.off&&f.outDelay!==null&&f.outDelay<=10]]:[['Self-purge done',f.purged]]),
   ['Cylinder valves closed',f.holdOk&&!G.cv.V&&!G.cv.L],['OUT hose ball valve closed at the cylinder',f.holdOk&&!G.cv.V&&!G.cv.L&&(()=>{const k=hoseAt('cylV')||hoseAt('cylL'),h=k&&G.hoses[k];return!!h&&!h.bv&&(h.a==='cylV'||h.a==='cylL')})()],['System side closed',f.holdOk&&(sv?G.port.H.t===0&&G.port.L.t===0:['H','L'].every(s=>!G.port[s].tool||!G.port[s].tv))],...(n2Lj()?[['Leak job: vacuum broken with dry nitrogen, about 2 psig, and held',!!f.post&&(G.N.SYS.nn||0)>0&&Pg('SYS')>=1]]:[])]}
 
+/* ---------- v11.57: change only the bench parts that changed ----------
+   draw() still builds the whole bench as one string. setScene() compares it with the last one and touches only the parts that differ,
+   so slow phones don't rebuild about 900 parts ten times a second, and the part under a finger stays put during a press and hold. */
+const SVGNS='http://www.w3.org/2000/svg',TAGRE=/<(\/?)([a-zA-Z][^\s>\/]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+// top-level elements of a chunk of markup, or null if it holds loose text
+function topParts(h){const out=[];let depth=0,start=0,end=0,m;TAGRE.lastIndex=0;
+ while((m=TAGRE.exec(h))){const close=m[1]==='/',self=m[3].endsWith('/');
+  if(!depth){if(close||h.slice(end,m.index).trim())return null;start=m.index}
+  if(close)depth--;else if(!self)depth++;
+  if(!depth){end=TAGRE.lastIndex;out.push(h.slice(start,end))}}
+ return depth||h.slice(end).trim()?null:out}
+function splitEl(h){TAGRE.lastIndex=0;const m=TAGRE.exec(h);return{open:m[0],tag:m[2],self:m[3].endsWith('/'),inner:h.slice(m[0].length,h.lastIndexOf('</'))}}
+function attrsOf(open){const o={};open.replace(/([^\s="'<>\/]+)=(?:"([^"]*)"|'([^']*)')/g,(_,k,a,b)=>{o[k]=a===undefined?b:a});return o}
+function svgParts(h){const t=document.createElementNS(SVGNS,'g');t.innerHTML=h;return[...t.children]}
+function patchKids(node,a,b){if(a===b)return;const A=topParts(a),B=topParts(b);if(!A||!B||node.children.length!==A.length){node.innerHTML=b;return}
+ let i=0,j=0;
+ if(A.length!==B.length){const n=Math.min(A.length,B.length);while(i<n&&A[i]===B[i])i++;while(j<n-i&&A[A.length-1-j]===B[B.length-1-j])j++;
+  const old=[...node.children].slice(i,A.length-j),at=node.children[A.length-j]||null;svgParts(B.slice(i,B.length-j).join('')).forEach(e=>node.insertBefore(e,at));old.forEach(e=>e.remove());return}
+ const K=[...node.children];for(;i<A.length;i++)if(A[i]!==B[i])patchEl(K[i],A[i],B[i])}
+function patchEl(el,a,b){const x=splitEl(a),y=splitEl(b);if(x.tag!==y.tag||x.self!==y.self||/\s[\w-]+:[\w-]+=/.test(y.open)){el.replaceWith(...svgParts(b));return}
+ if(x.open!==y.open){const p=attrsOf(x.open),q=attrsOf(y.open),un=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  Object.keys(p).forEach(k=>{if(!(k in q))el.removeAttribute(k)});Object.keys(q).forEach(k=>{if(p[k]!==q[k])el.setAttribute(k,un(q[k]))})}
+ if(!x.self)patchKids(el,x.inner,y.inner)}
+let SCN=null;
+function setScene(s,g){try{if(SCN===null)s.innerHTML=g;else patchKids(s,SCN,g)}catch(e){s.innerHTML=g}SCN=g}
 /* ================= drawing ================= */
 function portY(s){if(s==='L')return G.sk==='ac'?405:G.ps==='C'?420:320;if(G.sk==='ac')return 335;return G.ps==='A'?412:G.ps==='C'?345:230}
-let PO=false;const PORT=()=>matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+let PO=false;const PORT=()=>matchMedia('(max-width:540px) and (orientation:portrait)').matches;
 const RG={sys:[-5,165],man:[-330,-18],mac:[5,-365],cyl:[-375,195],n2:[-322,50]},PREG={sysH:'sys',sysL:'sys',manL:'man',manC:'man',manH:'man',macIN:'mac',macOUT:'mac',cylV:'cyl',cylL:'cyl',reg:'n2'};
 const VB=()=>PO?[680,815]:[1000,640],gT=(r,inner)=>PO?`<g transform="translate(${RG[r][0]} ${RG[r][1]})">${inner}</g>`:inner;
 function pt(id){const p=ptL(id);if(!PO||!p)return p;const d=RG[PREG[id]];return[p[0]+d[0],p[1]+d[1]]}
@@ -1612,7 +1679,7 @@ function sysArt(){
   g+=T(262,yH-36,st.H,12,700,'start')+T(217,yL+27,st.L,12,700,'start');
  }else{
   g+=T(170,138,G.name,15,700)+T(170,154,REF,12,400,'middle','var(--mute)');
-  const RD='#d0342c',OR='#e08a1e',BL='#1f6fd1',BBG='light-dark(#eceeef,#262c30)';
+  const RD='#d0342c',OR='#e08a1e',BL='#1f6fd1',BBG='var(--bbg)';
   const wl=(x,y,t,sz=11)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Barlow">${t}</text>`;
   const hl=(x,y,t,an='middle')=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="${an}" font-family="Barlow" stroke="${BBG}" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
   const fl=(pts,c,w=6)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${BBG}" stroke-width="${w+6}" stroke-linejoin="round"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -1635,7 +1702,7 @@ function sysArt(){
   }else{
   if(G.ps!=='C'){
   // backboard in an aluminum extrusion frame, on a plywood deck
-  g+=`<rect x="22" y="162" width="296" height="330" rx="3" fill="light-dark(#eceeef,#262c30)" stroke="#8d959b" stroke-width="1"/>`;
+  g+=`<rect x="22" y="162" width="296" height="330" rx="3" fill="var(--bbg)" stroke="#8d959b" stroke-width="1"/>`;
   [[18,160,304,9],[18,160,9,340],[313,160,9,340]].forEach(([x,y,w,h])=>{g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c4cace" stroke="#7b8388" stroke-width="1"/>`+(w>h?`<line x1="${x+3}" y1="${y+h/2}" x2="${x+w-3}" y2="${y+h/2}" stroke="#8d959b" stroke-width="2"/>`:`<line x1="${x+w/2}" y1="${y+3}" x2="${x+w/2}" y2="${y+h-3}" stroke="#8d959b" stroke-width="2"/>`)});
   [[22.5,164.5],[317.5,164.5]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#59616a"/>`);
   g+=`<rect x="10" y="492" width="320" height="14" rx="2" fill="#c9a877" stroke="#8a6f45"/>`+[0,1,2].map(i=>`<line x1="12" y1="${496+i*3.5}" x2="328" y2="${496+i*3.5}" stroke="#b08f5c" stroke-width=".8"/>`).join('')+`<rect x="24" y="506" width="22" height="8" rx="2" fill="#22272a"/><rect x="294" y="506" width="22" height="8" rx="2" fill="#22272a"/>`;
@@ -1653,7 +1720,7 @@ function sysArt(){
   g+=`<rect x="168" y="444" width="42" height="20" rx="2" fill="#c4cace" stroke="#59616a"/><line x1="172" y1="450" x2="206" y2="450" stroke="#59616a"/><line x1="172" y1="455" x2="198" y2="455" stroke="#59616a"/><line x1="172" y1="460" x2="202" y2="460" stroke="#59616a"/>`;
   g+=`<path d="M228 392 v-18 h9" fill="none" stroke="${CU}" stroke-width="3"/><circle cx="238" cy="374" r="2.5" fill="#8a5a2b"/>`;
   // piping: discharge from the compressor to the top of the condenser, liquid out the bottom, suction back to the compressor
-  const BB='light-dark(#eceeef,#262c30)',over=(pts,w=6,c=CU)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${BB}" stroke-width="${w+7}" stroke-linejoin="round"/>`+pipe(pts,w,c);
+  const BB='var(--bbg)',over=(pts,w=6,c=CU)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${BB}" stroke-width="${w+7}" stroke-linejoin="round"/>`+pipe(pts,w,c);
   const drier=(x,y)=>LDRIER(x+18,y,38);
   const glass=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#c9a85a" stroke="#6b5a2e" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="#dff1f5" stroke="#6b5a2e"/><circle cx="${x}" cy="${y}" r="1.6" fill="#2f9e5b"/>`;
   const arrow=(x,y,d)=>`<path d="M${x} ${y} l${-9*d} -6 v12z" fill="var(--mute)"/>`;
@@ -1766,7 +1833,7 @@ function draw(){
  {const HT=(...a)=>T(...a).replace('<text ','<text stroke="var(--bench)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" pointer-events="none" ');if(PO){OVL+=gT('sys',G.sk==='ac'?HT(130,160,G.name,15,700)+HT(130,178,REF+' outdoor unit',12,400)+HT(262,portY('H')-36,SETUP[G.ps].H,12,700,'start'):HT(170,138,G.name,15,700)+HT(170,154,REF,12,400,'middle','var(--mute)'))+gT('mac',HT(510,610,`Recovery machine${np()?'':' (self-purge)'}`,13,700))}}g+=OVL;
  if(G.tool==='crack')Object.entries(G.hoses).forEach(([k,h])=>['a','b'].forEach(e=>{if(!h[e]||!hookCrk(k,e))return;const [x,y]=pt(h[e]);g+=`<g class="hit" role="button" tabindex="0" aria-label="Hold to crack ${esc(HOSES[k].n)} at ${esc(PORTS[h[e]])}" data-crk="${k}:${e}"><circle cx="${x}" cy="${y}" r="20" fill="var(--yel)" opacity="${G.cracks[k]===e?.9:.5}" class="hl ${G.cracks[k]===e?'':'pulse'}" stroke="#8a6d00" stroke-width="2"/></g>`}));
  if(G.zoom){const zi=G.zoom==='in',zm=G.zoom==='ml'||G.zoom==='mh',zl=G.zoom==='ml',cx=VW/2,cy=PO?400:330;g+=hit('zoom','',`<rect x="0" y="0" width="${VW}" height="${VH}" fill="#000" opacity=".45"/>`+(zm?gaugeK(cx,cy,150,Pg(zl?'ML':'MH'),zl?'comp':'hi',zl?'Low':'High',zl?'#1f6fd1':'#d0342c'):gauge(cx,cy,150,Pg(zi?'mIN':'mOUT'),zi?'comp':'out',zi?'Machine inlet':'Machine outlet','#15191c',true))+T(cx,cy+205,'Tap anywhere to close',15,700,'middle','#fff'),'Close the gauge')}
- s.innerHTML=g;fx()}
+ setScene(s,g);fx()}
 /* ---------- spray / inrush effects ---------- */
 const FX={};
 function fxPoint(loc){if(loc.port){const [x,y]=pt(loc.port);return{x,y,ang:DIR[loc.port]?Math.atan2(DIR[loc.port][1],DIR[loc.port][0])*180/Math.PI:0}}
@@ -1794,7 +1861,9 @@ function fx(){
 
 /* ---------- sound ---------- */
 let AC=null,SN={};
-function audio(){if(AC){if(AC.state!=='running'&&AC.resume)AC.resume().catch(()=>{});return}if(!sound)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+// v11.57: iPhones mute web sound when the silent switch is on unless the page asks for playback; Android already plays it
+const playback=on=>{try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch(e){}};
+function audio(){if(!sound)return;if(AC){if(AC.state!=='running'&&AC.resume)AC.resume().catch(()=>{});return}try{playback(true);AC=new (window.AudioContext||window.webkitAudioContext)();const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
  const MG=AC.createGain(),CP=AC.createDynamicsCompressor();MG.gain.value=3.5;CP.threshold.value=-10;CP.ratio.value=12;CP.attack.value=.003;CP.release.value=.15;MG.connect(CP).connect(AC.destination);SN.out=MG;
  const mk=(freq,q)=>{const src=AC.createBufferSource();src.buffer=buf;src.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.value=0;src.connect(f).connect(g).connect(MG);src.start();g.f=f;return g};
  SN.hiss=mk(5200,.7);SN.roar=mk(520,.9);SN.whoosh=mk(700,.6);const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=58;lp.type='lowpass';lp.frequency.value=260;g.gain.value=0;o.connect(lp).connect(g).connect(MG);o.start();SN.hum=g;SN.osc=o;SN.lp=lp;const wo=AC.createOscillator(),wg=AC.createGain();wo.type='square';wo.frequency.value=9;wg.gain.value=0;wo.connect(wg).connect(o.frequency);wo.start();SN.wob=wg;SN.wo=wo;SN.grind=mk(170,1.4)}catch(e){AC=null}}
@@ -1843,11 +1912,12 @@ function render(){
  const lite=!!G.hook||G.jt==='tour',TE=G.tour&&G.tour.i>=G.tour.list.length;$('tray').classList.toggle('lite',lite);if(lite)t=`<div id="say" class="say" role="status"></div><span class="grow"></span><button id="fin" class="${TE?'coach':'g'}">${G.hook?'Skip to the bench tour':TE?'See your result':'End tour'}</button>`;
  $('tray').innerHTML=t;
  strip();bindAct();renderCtl();live();if(!G.fitted){G.fitted=true;requestAnimationFrame(fitBench)}}
-const PHONE=()=>matchMedia('(max-height:560px) and (orientation:landscape),(max-width:700px) and (orientation:portrait)').matches;
+const PHONE=()=>matchMedia('(max-height:480px) and (orientation:landscape),(max-width:540px) and (orientation:portrait)').matches;
 function drawer(o){const p=$('panel');p.classList.toggle('open',o===undefined?!p.classList.contains('open'):o)}
-const DESK=()=>matchMedia('(min-width:1021px) and (min-height:561px)').matches&&!document.documentElement.classList.contains('inst');
+// v11.57: tablets get the desktop bench too: everything that isn't a phone
+const DESK=()=>!PHONE()&&!document.documentElement.classList.contains('inst');
 function fitBench(){const b=$('bench'),land=innerWidth>innerHeight;if(!land||PHONE()||DESK()){b.style.maxHeight='';return}
- const side=matchMedia('(max-height:560px) and (orientation:landscape)').matches,hd=document.querySelector('header').offsetHeight,used=hd+(side?0:$('tray').offsetHeight)+$('strip').offsetHeight+($('bw').previousElementSibling&&$('bw').previousElementSibling.offsetHeight||0)+28;
+ const side=matchMedia('(max-height:480px) and (orientation:landscape)').matches,hd=document.querySelector('header').offsetHeight,used=hd+(side?0:$('tray').offsetHeight)+$('strip').offsetHeight+($('bw').previousElementSibling&&$('bw').previousElementSibling.offsetHeight||0)+28;
  b.style.maxHeight=Math.max(220,innerHeight-used)+'px'}
 let lastW=innerWidth;addEventListener('resize',()=>{if(!G)return;if(PORT()!==PO){const M=$('pmenu');if(M)M.hidden=true;render()}if(PHONE()||DESK()){b0();return}if(innerWidth!==lastW||!G.fitted2){lastW=innerWidth;G.fitted2=true;fitBench()}});const b0=()=>{$('bench').style.maxHeight='';CARDSIG='~';card()};
 const HINT={coretool:'Core tool: tap each system port to put one on. The tool puts itself down once both are on.',core:'Pull core: tap each core tool. The shaft slides in, unthreads the core and pulls it out. Do this before the hose goes on.',drier:'Filter drier: tap the machine IN fitting to put one on.',crack:'Crack fitting: press and hold a hose end on the bench. Air comes out first and you can\'t see it. Let go when the vapor jet is steady.',putcore:'Put core back in: tap a core tool whose shaft is parked on the compressor. The shaft goes back on and threads the core in.'};
@@ -1866,7 +1936,7 @@ function coach(){if(!G||G.done||G.hook||G.drillEnd||G.jt==='fault'||G.jt==='tour
   if(!f.snap&&!cylSafe()){const hk=hoseAt('cylV')||hoseAt('cylL');return hk?r(`[data-u=${hk}]`,`Check cylinder ${c.id}'s tag again. It isn't right for this job. Take its hose off so you can swap it.`):r(pn(G.ovOpen?'[data-c]':'#cylb'),`Check cylinder ${c.id}'s tag again. Something on it isn't right for this job.`)}
   if(G.mg===''||G.room==='')return r(pn(G.ovOpen?'#mg, #rm':'#cylb'),'Work out the max gross weight and the room left, and type them in.');
   if(!f.snap&&!mathNow().ok)return G.mathFor===mathNow().k?r(pn(G.ovOpen?'#mg, #rm':'#cylb'),'Your math isn\'t right yet. Read the note under the boxes, fix the number and check it again.'):r(pn(G.ovOpen?'#mchk':'#cylb'),'Tap Check my math.');
-  if(lv.only&&lv.only.join()==='cyl')return PHONE()&&$('panel').classList.contains('open')?r(G.ovOpen?'#ovx':'#drx','Both numbers are right. Tap Done, then Finish job.'):r('#fin','Tap Finish job to score your cylinder and your math.');
+  if(lv.only&&lv.only.join()==='cyl')return G.ovOpen||PHONE()&&$('panel').classList.contains('open')?r(G.ovOpen?'#ovx':'#drx','Both numbers are right. Tap Done, then Finish job.'):r('#fin','Tap Finish job to score your cylinder and your math.');
   if(G.ovOpen&&!PHONE()&&!G.drier)return r('#ovx','Tap Done to close the cylinder picker and get back to the bench.');
   if(PHONE()&&!G.drier&&$('panel').classList.contains('open'))return r(G.ovOpen?'#ovx':'#drx','Close the panel to get back to the bench.')}
  if((full&&G.sa==='beg'&&!f.post)||G.jt==='drill'){
@@ -2019,7 +2089,7 @@ function bindAct(){
  if($('spd'))$('spd').onclick=()=>{if(auto){auto=false;speed=1}else if(speed===1)speed=5;else{auto=true;speed=1}render()};
  if($('ff'))$('ff').onclick=()=>{if(!G||G.done)return;const was=speed,wa=auto;speed=1;auto=false;for(let i=0;i<180;i++)tick(1);speed=was;auto=wa;G.leaks={};log('Fast-forwarded 3 minutes.');render()};
  if($('rs'))$('rs').onclick=()=>act('reset');$('fin').onclick=()=>finishAsk();
- [['mg','mg'],['rm','room']].forEach(([id,k])=>{if($(id))$(id).oninput=e=>{G[k]=e.target.value;G.mathMsg='';if($('mmsg'))$('mmsg').textContent=''}});if($('mchk'))$('mchk').onclick=()=>{if(G.mode!=='guided')G.hints++;const c=G.cyl;if(!c){G.mathMsg='Put a cylinder on the scale first.';render();return}const {okM,okR,k}=mathNow(),gd=G.mode==='guided';G.mathFor=k;G.mathMsg=okM&&okR?!gd?`Your math is right for cylinder ${c.id}. This doesn't check whether the cylinder is safe to use.`:cylSafe()?'Your math is right.':`Your math is right, but cylinder ${c.id} isn't right for this job. Read its tag again.`:`${okM?'Max gross is right.':'Max gross is not right yet. Max gross = TW + (WC × 0.8 × '+SG.toFixed(2)+') for '+REF+'.'} ${okR?'Room left is right.':'Room left is not right yet. Room left = max gross − what the scale read when the cylinder went on, before any zeroing.'}`;render();const mm=$('mmsg');if(mm)mm.scrollIntoView({block:'nearest'})};
+ [['mg','mg'],['rm','room']].forEach(([id,k])=>{if($(id))$(id).oninput=e=>{G[k]=e.target.value;G.mathMsg='';if($('mmsg'))$('mmsg').textContent=''}});if($('mchk'))$('mchk').onclick=()=>{const ae=document.activeElement;if(ae&&/^(mg|rm)$/.test(ae.id))ae.blur();/* closes the phone keyboard so the answer shows */if(G.mode!=='guided')G.hints++;const c=G.cyl;if(!c){G.mathMsg='Put a cylinder on the scale first.';render();return}const {okM,okR,k}=mathNow(),gd=G.mode==='guided';G.mathFor=k;G.mathMsg=okM&&okR?!gd?`Your math is right for cylinder ${c.id}. This doesn't check whether the cylinder is safe to use.`:cylSafe()?'Your math is right.':`Your math is right, but cylinder ${c.id} isn't right for this job. Read its tag again.`:`${okM?'Max gross is right.':'Max gross is not right yet. Max gross = TW + (WC × 0.8 × '+SG.toFixed(2)+') for '+REF+'.'} ${okR?'Room left is right.':'Room left is not right yet. Room left = max gross − what the scale read when the cylinder went on, before any zeroing.'}`;render();const mm=$('mmsg');if(mm)mm.scrollIntoView({block:'nearest'})};
  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>act('hose',b.dataset.h));
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>act('unhose',b.dataset.u));
  document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>act('swap',b.dataset.sw));
@@ -2067,15 +2137,22 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
 (()=>{const b=$('fsb'),de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;if(!b||!rq||!matchMedia('(pointer:coarse)').matches)return;b.hidden=false;
  const on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),lab=()=>{const o=on(),t=o?'Exit full screen':'Full screen';b.querySelector('.wl').textContent=t;b.title=t;b.setAttribute('aria-label',t);b.classList.toggle('on',o)};
  b.onclick=()=>{try{if(on())ex.call(document);else{const r=rq.call(de,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}};document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)})();
-$('snd').onclick=()=>{sound=!sound;$('snd').innerHTML=`<span class="wl">Sound: ${sound?'on':'off'}</span><span class="sl">${sound?'🔊':'🔇'}</span>`;$('snd').setAttribute('aria-label',`Sound ${sound?'on':'off'}`);if(sound)audio();sounds()};
+$('snd').onclick=()=>{sound=!sound;$('snd').innerHTML=`<span class="wl">Sound: ${sound?'on':'off'}</span><span class="sl">${sound?'🔊':'🔇'}</span>`;$('snd').setAttribute('aria-label',`Sound ${sound?'on':'off'}`);playback(sound);if(sound)audio();else if(AC)AC.suspend().catch(()=>{});sounds()};
 $('vgo').onclick=()=>{const t=$('vin').value,m=t.match(/Code:\s*([A-Z0-9]+)\s*$/i),o=$('vout');if(!m){o.textContent='No code found. Paste the whole report, including the Code line.';o.style.color='var(--bad)';return}const tx=t.slice(0,m.index),cd=m[1].toUpperCase(),ok=vcode(tx)===cd||vcode(tx,'rb38')===cd||vcode(tx,'rb37')===cd||vcode(tx,'rb36')===cd||vcode(tx,'rb35')===cd||vcode(tx,'rb34')===cd||vcode(tx,'rb33')===cd||vcode(tx,'rb32')===cd||vcode(tx,'rb31')===cd||vcode(tx,'rb30')===cd||vcode(tx,'rb29')===cd||vcode(tx,'rb28')===cd||vcode(tx,'rb27')===cd||vcode(tx,'rb26')===cd||vcode(tx,'rb25')===cd||vcode(tx,'rb24')===cd||vcode(tx,'rb23')===cd;o.textContent=ok?'Genuine: the report matches its code.':'Changed: the report does not match its code.';o.style.color=ok?'var(--ok)':'var(--bad)'};
 const GS=['vent','epa','k','dot','dot39','pt','ark','app','fp','nav','yj','esco','mig','epa608','equip','fpb','hs','chem','a2l','a2lm','snap','lnx'];$('srcs2').innerHTML=GS.filter(k=>SRC[k]).map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('');
 $('sgb').onclick=()=>{if(G&&G.mode==='checkoff'&&!G.done){log('The study guide is closed during a Checkoff job. Finish the job, or switch to Practice in Job setup.','w');return}$('guide').hidden=false;$('sgx').focus()};$('sgx').onclick=()=>$('guide').hidden=true;
 const instr=()=>{const on=location.hash==='#instructor';$('inst').hidden=!on;document.documentElement.classList.toggle('inst',on);if(G){$('bench').style.maxHeight='';fitBench()}};addEventListener('hashchange',instr);instr();
 $('srcs').innerHTML=Object.values(SRC).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+// v11.57: leaving the page (a call, another app) lets go of a held fitting and stops the sound
+document.addEventListener('visibilitychange',()=>{if(document.hidden){unc();if(AC)AC.suspend().catch(()=>{})}else audio()});
+// v11.57: iPhone only: no magnifier or text selection while a finger holds a fitting (bench actions run on pointerdown, so nothing else is lost)
+$('bench').addEventListener('touchstart',e=>{if(e.target.closest('[data-crk]')&&e.cancelable)e.preventDefault()},{passive:false});
+// v11.57: the iPhone keyboard can leave the page pushed up after it closes
+document.addEventListener('focusout',()=>setTimeout(()=>{if(PHONE()&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')&&(scrollX||scrollY))scrollTo(0,0)},60));
 let acc=0,acc2=0;
-function loopBody(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;// the first frame can carry a time from before the page script ran
- if(G&&!G.done){if(animStep(performance.now()))drawShafts(performance.now());tick(dt);hookTick();acc+=dt;acc2+=dt;
+function loopBody(now){const dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;// the first frame can carry a time from before the page script ran
+ if(G&&!G.done){if(animStep(performance.now()))drawShafts(performance.now());for(let r=dt;r>0&&!G.done;r-=.05)tick(Math.min(.05,r));// v11.57: small physics steps, so a slow phone keeps real time instead of slow motion
+ hookTick();acc+=dt;acc2+=dt;
  if(acc>.1){acc=0;flowMarks();draw();sounds();card();const dry=Object.keys(G.cracks).some(k=>{const L=G.leaks['c:'+k];return !L||L.out+L.air<.0005});if(dry!==!!G.dry){G.dry=dry;strip()}}if(acc2>.5){acc2=0;live()}}}
 let LERR=[];
 function loop(now){try{loopBody(now)}catch(e){EC=null;const t=performance.now();LERR=LERR.filter(x=>t-x<3000);LERR.push(t);try{console.error(e);if(G&&G.log){if(G.perr&&G.log.includes(G.perr)){G.perr.n++;G.perr.t=`Page error: ${G.perr.m} (${G.perr.n} times)`}else{G.perr={m:String(e&&e.message),n:1,t:'Page error: '+(e&&e.message),c:'w',at:G.t||0};G.log.unshift(G.perr)}}}catch(_){}
@@ -2086,7 +2163,7 @@ function flowMarks(){const hf=G.hf||{},now=G.t||0,dt=Math.max(1e-6,now-(G.hfT??n
 /* ---------- Debugging menu ---------- */
 const logHtml=()=>G.log.map(l=>`<div class="${l.c}"><span class="num" style="color:var(--mute)">${clock(l.at||0)}</span> ${esc(l.t)}</div>`).join('');
 function dbgState(){if(!G)return'No job.';const r=v=>typeof v==='number'?Math.round(v*1e4)/1e4:v,J=o=>{try{return JSON.stringify(o,(k,v)=>typeof v==='number'?r(v):v)}catch(e){return String(e)}};const m=G.mac,c=G.cyl,L=[];
- L.push(`Recovery Bench v11.56 debug | ${new Date().toLocaleString()}`);
+ L.push(`Recovery Bench v11.57 debug | ${new Date().toLocaleString()}`);
  L.push(`Screen ${innerWidth}x${innerHeight} @${devicePixelRatio} | reduced motion ${matchMedia('(prefers-reduced-motion: reduce)').matches} | ${navigator.userAgent}`);
  L.push(`JOB: ${jobName()} | ${modeName()} | setup ${G.ps} | ${G.sk} | type ${G.jt} | start ${G.sa} | cond ${G.cond} | level ${G.level||'-'} | seed ${G.seed} | charge ${r(G.charge*16)} oz | name ${G.name}`);
  L.push(`Time ${clock(G.t)} (${r(G.t)} s) | speed ${speed}${auto?' auto':''} | paused ${!!G.paused} | done ${!!G.done} | acts ${G.acts} | undos ${G.undos||0}`);
@@ -2256,7 +2333,7 @@ $('jgo').onclick=lbJoinGo;$('jx').onclick=()=>{$('joindlg').hidden=true;LB.joinC
 $('lbb').hidden=!lbOnline();// v11.56: no sheet address, no board button
 if(lbOnline()){lbEv('open',`${innerWidth}×${innerHeight} ${/iPhone|Android.+Mobile/.test(navigator.userAgent)?'phone':/iPad|Android|Tablet/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'tablet':'computer'}${lbJoined()?'':' (not joined)'}`,true);if(!lbJoined()&&(prog()[1]||0)>0&&!(Date.now()-(+lbGet('rb_lbskip')||0)<864e5))setTimeout(()=>lbJoin(),400)}
 
-window.__T={card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,get FR(){return FR}};
+window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,get FR(){return FR}};
 // v11.56: until level 1 is passed, every visit opens on one card with one main button, over the opening purge or the tour.
 // After that, Levels opens with Continue until every level is passed.
 {const P=prog(),any=LEVELS.some(L=>P[L.id]>0),left=LEVELS.some(L=>!(P[L.id]>0));

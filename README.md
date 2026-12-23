@@ -4,7 +4,7 @@ Recovery Bench, a browser game for HVAC/R students to practice refrigerant recov
 
 Play it: https://codewnotwork.github.io/VirtualRecovery/
 
-- `index.html` is the whole game (currently 11.56). The class leaderboard is hidden until its Google Sheet address is filled in.
+- `index.html` is the whole game (currently 11.57). The class leaderboard is hidden until its Google Sheet address is filled in.
 - `apps-script/Code.gs` is the leaderboard's score script. It runs as a Google Apps Script web app attached to the instructor's Google Sheet. The par times and score rules are at its top.
 
 Development history, tests and older versions are kept in a separate private repository.
