@@ -33,13 +33,13 @@ var PAR_MIN = {
   2: 2,
   3: 3,
   4: 2,
-  5: { trainer: 7, ac: 13 },
-  6: { trainer: 7, ac: 13 },
-  7: { trainer: 7, ac: 13 },
-  8: { trainer: 4, ac: 6 },
-  9: 3,
+  5: { trainer: 8, ac: 14 },
+  6: { trainer: 8, ac: 14 },
+  7: { trainer: 8, ac: 14 },
+  8: { trainer: 5, ac: 7 },
+  9: 4,
   10: 8,
-  11: { trainer: 7, ac: 13 }
+  11: { trainer: 8, ac: 14 }
 };
 var CRIT_CAP = 70;          // a critical error caps the run at this score
 var GUIDED_CAP = 90;        // a Guided run tops out here
