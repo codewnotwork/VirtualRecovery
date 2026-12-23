@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Bench v11.58</title>
+<title>Recovery Bench v11.59</title>
 <meta name="claude:search" content="Recovery Bench, a browser game for practicing refrigerant recovery on a virtual bench. Students hook up hoses, a manifold, a recovery machine and a cylinder, purge the hoses, recover the charge to 0 in. Hg and shut down, through 12 levels. A training simulator with drawn gauges, valves and trainer or A/C equipment.">
 <meta name="theme-color" content="#1C2023">
 <meta name="mobile-web-app-capable" content="yes">
@@ -354,7 +354,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 </head>
 <body>
 <header>
-<h1>Recovery Bench<small>v11.58</small></h1>
+<h1>Recovery Bench<small>v11.59</small></h1>
 <span id="sum"></span>
 <button id="lvb">Levels</button><button id="lbb" class="g" aria-label="Class board"><span class="wl">Board</span><span class="sl">🏆</span></button><button id="tourb" class="g"><span class="wl">How to use</span><span class="sl">Help</span></button><button id="sgb" class="g"><span class="wl">Study guide</span><span class="sl">Guide</span></button>
 <button id="setb"><span class="wl">Job setup</span><span class="sl">Setup</span></button>
@@ -381,7 +381,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li>Only each student's best run on each level shows, ranked by score, then by time. The bench tour, Quick three, practice retries and Checkoff never post.</li></ol></details>
 <details class="lbd" id="lbinst"><summary>Instructor tools</summary><div id="lbinb"></div></details>
 </div></div>
-<div class="dlg" id="joindlg" hidden><div role="dialog" aria-label="Join the class board"><h2>Join the class board</h2><p class="small" style="margin:0">Your finished level runs post to your class leaderboard. Use your real name or a screen name: your choice. Ask your instructor for the class code.</p><label>Name on the board<input id="jnm" type="text" maxlength="24" autocomplete="nickname"></label><label>Class code<input id="jcl" type="text" maxlength="20" autocapitalize="characters" placeholder="Like HVAC-01"></label><p id="jerr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p><div class="row"><button id="jgo">Join</button><button id="jx" class="g">Not now</button></div><p class="small" style="margin:0">This device remembers you. To change it later, tap Board, then Change name or class.</p></div></div>
+<div class="dlg" id="joindlg" hidden><div role="dialog" aria-label="Join the class board"><h2>Join the class board</h2><p class="small" style="margin:0">Your finished level runs post to your class leaderboard, and your progress is saved. Use your real name or a screen name: your choice. Ask your instructor for the class code.</p><label>Name on the board<input id="jnm" type="text" maxlength="24" autocomplete="nickname"></label><label>Class code<input id="jcl" type="text" maxlength="20" autocapitalize="characters" placeholder="Like HVAC-01"></label><p id="jerr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p><div class="row"><button id="jgo">Join</button><button id="jx" class="g">Not now</button></div><p class="small" style="margin:0">This device remembers you. To change it later, tap Board, then Change name or class.</p></div></div>
 <div class="dlg" id="setup" hidden><div role="dialog" aria-label="Job setup">
 <h2>Job setup</h2>
 <p class="small" style="margin:0">One continuous recovery job on a virtual bench. Every hose, valve, core and fitting holds pressure, so mistakes play out the way they would in the lab. Pressures come from a simplified model. Always check your own machine's manual.</p>
@@ -392,7 +392,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <label id="sal">Start at<select id="sa"><option value="beg">The beginning</option><option value="purge">Hooked up, ready to purge</option><option value="shut">Recovered to 0 in. Hg, ready to wait, watch and shut down</option><option value="n2">Recovered and shut down, ready to break the vacuum with nitrogen (leak job)</option></select></label>
 <label id="tcl">Tool checks<select id="tc"><option value="off">Off</option><option value="on">On: check your tools first (1 job in 4 has a bad tool)</option></select></label>
 <label>Mode<select id="md"><option value="guided">Guided (highlights each step, Undo, pauses on big mistakes)</option><option value="practice" selected>Practice (checklist, labels and readouts)</option><option value="checkoff">Checkoff (no help)</option></select></label>
-<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="58-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
+<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="59-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
 <label>Your name (goes on the score report)<input id="nm" type="text" autocomplete="name"></label>
 <p id="sterr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p>
 <div class="row"><button id="newb">Start new job</button><button id="setx" class="g">Close</button></div>
@@ -409,7 +409,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <p class="small" style="margin:0 0 6px">Pass a level to open the next. ★ pass, ★★ every item right, ★★★ also no Guided help, hints or undos.</p>
 <div class="row" style="align-items:end"><label class="small">Help on levels 1 to 11<select id="lvhelp"><option value="std">Guided on 1 to 5 and 9, Practice on the rest</option><option value="guided">Guided on every level</option><option value="practice">Practice on every level</option></select></label><label class="small">Your name<input id="lvnm" type="text" autocomplete="name"></label></div>
 <p id="lvmsg" class="small" style="margin:4px 0 0;color:var(--bad)" aria-live="polite"></p>
-<div id="lvstat"></div><div id="lvgrid" class="lvgrid"></div></div></div>
+<div id="lvstat"></div><p class="small" id="lvsave" style="margin:8px 0" aria-live="polite">Your progress is saved in this browser.</p><div id="lvgrid" class="lvgrid"></div></div></div>
 
 <div class="dlg" id="ordd" hidden><div role="dialog" aria-label="Put the steps in order" class="sg" id="ordc"></div></div>
 <div class="ov" id="predov" hidden role="dialog" aria-label="Predict the wait-and-watch"></div><div class="dlg" id="tagd" hidden><div role="dialog" aria-label="Job tag" class="tagcard" id="tagcard"></div></div>
@@ -651,6 +651,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
    <li><b>Job tag, graph and debrief</b>: each Full job and Find the fault job opens with a job tag (system, nameplate charge 5 to 35% above the real charge, and a short history). The side panel graphs system pressure (log scale, so the last few psi near 0 in. Hg show clearly) and refrigerant in the cylinder. The debrief opens with the two most important misses, then the whole-job graph. Try again, same job rebuilds the identical job from its random seed.</li>
    <li>v34 adds the EPA bust. On a full job or a find-the-fault job, once refrigerant vented by mistakes reaches 10% of the system charge (never less than 1 oz), the job stops: red and blue edge lights and a short siren (only with Sound on), a cartoon officer in a vest marked EPA shows a badge, bars close, and the debrief opens with a BUSTED stamp. Venting from Crack fitting (the purge) never counts. Mistake venting is tracked by where it went (an open port, an open hose end, a bad gasket, a hose taken off with refrigerant in it), and the debrief and score report list it. A bust adds a Critical miss, so the job is NOT YET, and on a level it counts as a failed attempt. It also checks at Finish job, so hoses that come off full count. In Guided, the usual pause with Undo comes first; the bust happens only if the student taps Keep going. The lights pulse once a second and stay at the screen edges, the scene can't be skipped (v35). v35 timing: 3 s of lights and siren, then the officer walks in over about 3 s and shows his badge, then the bars slide together and a padlock snaps shut (about 10.5 s in all). v36: the edge lights pulse on every device (once a second per side), including ones set to reduce motion, and the officer and his speech bubble stay in front of the bars. The fine figure is worded "can top $100,000"; the inflation-adjusted Clean Air Act civil penalty in 40 CFR 19.4 is $124,426 per day per violation for penalties assessed on or after January 8, 2025.</li>
    <li>v38: trainer charges run 16 oz to 1.5 lb (A/C units are unchanged at 3 to 5 lb). The debrief opens short (verdict, one summary line or the BUSTED box, the top two fixes, the buttons), with the job numbers, graph and full item list behind Show the full debrief. The score report is unchanged.</li>
+   <li>v11.59: <b>saved progress</b>. Once a student joins the class, their progress saves to the class Sheet's Progress tab by itself. Each name can be used once per class. If a phone loses its data, type yes in the "Let back in" column of the student's row, then have them join again with the same name and class code. On a shared computer, each name keeps its own progress. For a second device, the student copies the progress code from Levels, My progress.</li>
    <li>v11.58: <b>port caps</b>. Every job from an empty bench starts with a cap on each service port (setup C: a stem cap and a gauge port cap on each valve, taken off and put on together). A capped port takes no core tool or hose and passes nothing. Jobs that start hooked up start with the caps off. "Port caps back on when the job was done" is a Procedure item on every job that runs to the end, so a miss costs the second star but never the pass. It is right when both ports are capped with the cores back in, or with the service valves backseated on setup C. It isn't scored on levels 3 and 4 or in the fault round, because those stop before the ports are closed up. The hook-up drill needs the caps off, the bench tour has a tenth part, and par time on the levels that close up is 1 minute longer.</li>
    <li>v49 (cycle 4, see reviews/Recovery_Bench_decision_log.md): fixed a frozen bench when a job was left halfway from setup C into setup A or B (cached flow paths now clear on every new job, and an error can no longer stop the frame loop); Quick three's order card now matches the bench (recovery order confirmed by Bryan) and rotates hook-up, recovery, shutdown and nitrogen cards, graded by what each step depends on; level debriefs ask "How was this level?" with an optional note, which goes in the score report; fault rounds get their own debrief summary; retries count not-attempted items as still open.</li>
 <li>v48 (cycle 3 recommendations, see reviews/Recovery_Bench_decision_log.md): the 0 in. Hg, nitrogen and cutout questions reworded; a retry's debrief shows what changed since the last try; Levels keeps one start button and puts goals, totals and a progress code under My progress; the progress code moves stars, goals and question history between devices (merged, checked); Quick three opens with a 60-second put-the-steps-in-order card; level banner and score report show the attempt number, and the report shows checklist peeks from level 10; How to use covers the newer features; phone text line is 14 px. Finish during a fault round scores the round so far.</li>
@@ -1355,7 +1356,7 @@ const LEVELS=[
 const GOALS={2:'Hook everything up the right way, as fast as you can: caps off, core tools and cores, the filter drier, and all four hoses with each ball valve on the right end.',3:'Pick the safe cylinder and work out the max gross weight and the room left. Scored on the cylinder and your math.',4:'Purge the hoses until vapor shows, zero the scale, open the cylinder and start recovering, high side first. Scored on the purge, the zero, the order and what you vent.',5:'The whole job on one empty cylinder: hook up, purge, recover to 0 in. Hg, wait and watch, shut down, and put the port caps back on.',6:'A whole Stage 1 job: pick the safe cylinder, recover to 0 in. Hg, wait and watch, make the call, shut down and cap the ports.',7:'A self-purge machine: recover to 0 in. Hg, wait and watch, then run the machine\'s purge before you close the cylinder. Cap the ports before you leave.',8:'You start at 0 in. Hg. Close the manifold, wait and watch, make the right call, shut down in order and cap the ports.',9:'Break the vacuum with dry nitrogen: spare hose to the regulator, about 2 psig, purge the hose, let it in, close it off. Then put the cores and caps back. Scored on the four nitrogen items and the caps.',10:'Run the job, watch the gauges and name what is wrong on the first try.',11:'Anything can happen. Check your tools, then do the whole job.',12:'A graded full job with no help. Enter your name first.'};
 LEVELS.forEach(L=>{if(GOALS[L.id])L.goal=GOALS[L.id]});
 // v43: a nitrogen level went in as level 9, so old levels 9 to 11 are now 10 to 12. Old progress (rb32lv) is carried over once.
-const prog=()=>{try{let v=localStorage.getItem('rb43lv');if(v===null){const o=JSON.parse(localStorage.getItem('rb32lv')||'{}'),n={};Object.entries(o).forEach(([k,s])=>{n[+k>=9?+k+1:+k]=s});v=JSON.stringify(n);localStorage.setItem('rb43lv',v)}return JSON.parse(v||'{}')}catch(e){return{}}},saveProg=p=>{try{localStorage.setItem('rb43lv',JSON.stringify(p))}catch(e){}};
+const prog=()=>{try{let v=localStorage.getItem('rb43lv');if(v===null){const o=JSON.parse(localStorage.getItem('rb32lv')||'{}'),n={};Object.entries(o).forEach(([k,s])=>{n[+k>=9?+k+1:+k]=s});v=JSON.stringify(n);localStorage.setItem('rb43lv',v)}return JSON.parse(v||'{}')}catch(e){return{}}},saveProg=p=>{try{localStorage.setItem('rb43lv',JSON.stringify(p))}catch(e){}pgTouch()};
 function levelResult(){if(!G.level||G.retry)return;const R=G.res,its=R.its,pass=R.tour?R.pass:R.drill?R.pass:its.filter(i=>i.cat==='Critical').every(i=>i.ok),all=its.every(i=>i.ok);
  const stars=R.tour?!pass?0:(G.tour.miss<=3?3:G.tour.miss<=8?2:1):pass?1+(all?1:0)+(all&&G.mode!=='guided'&&!G.hints&&!G.undos?1:0):0;
  const p=prog();p[G.level]=Math.max(p[G.level]||0,stars);saveProg(p);R.lv={stars,pass}}
@@ -1373,11 +1374,11 @@ function lvRender(){const p=prog(),inst=location.hash==='#instructor';$('lvgrid'
  `<div class="lvgoals">${gl.map(g=>`<span class="${g.ok?'ok':''}">${g.ok?'✓':'○'} ${esc(g.t)}${!g.ok&&g.pr?` <i>(${esc(g.pr)})</i>`:''}</span>`).join('')}<span>Questions mastered: ${mast} of ${WHYQ.length}</span></div>`+
  `<div class="lvlife"><div><b>${fmtLife(lf.rec)}</b><span class="small">recovered on passing jobs</span></div><div><b>${r2(lf.vent)} oz</b><span class="small">vented by mistake, all jobs</span></div>${inst?'<button class="g" id="lvreset">Reset totals and misses</button>':''}</div>`+
   (wo.length?`<div class="lvwork"><b>Work on this</b>${wo.map(w=>`<div class="row"><span>${esc(w.h)}: missed ${w.m} of your last ${w.n} job${w.n===1?'':'s'}.</span>${w.lv?`<button class="g" data-lv="${w.lv}">Replay level ${w.lv}</button>`:''}</div>`).join('')}</div>`:'')+
-  `<div class="lvcode"><p class="small" style="margin:6px 0 4px">Progress is saved in this browser. To move it to another device, copy your progress code here and paste it there.</p><div class="row"><button class="g" id="pcopy">Copy my progress code</button><input id="pin" type="text" placeholder="Paste a progress code" autocomplete="off" spellcheck="false" style="flex:1;min-width:180px"><button class="g" id="pload">Load</button></div><p class="small" id="pmsg" aria-live="polite" style="margin:4px 0 0"></p></div></details>`;
+  `<div class="lvcode"><p class="small" style="margin:6px 0 4px">To use another device too, copy your progress code here and paste it there. ${pgGet('rb_pgkey')?'The code also signs that device in as you, so keep it to yourself.':''}</p><div class="row"><button class="g" id="pcopy">Copy my progress code</button><input id="pin" type="text" placeholder="Paste a progress code" autocomplete="off" spellcheck="false" style="flex:1;min-width:180px"><button class="g" id="pload">Load</button></div><p class="small" id="pmsg" aria-live="polite" style="margin:4px 0 0"></p></div></details>`;
  st.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.lv));if($('lvcont'))$('lvcont').onclick=()=>startLevel(nx.id);if($('lvq3'))$('lvq3').onclick=q3Start;if($('lvq3w'))$('lvq3w').onclick=q3Start;
  if($('pcopy'))$('pcopy').onclick=()=>{const c=progCode();$('pin').value=c;navigator.clipboard.writeText(c).then(()=>$('pmsg').textContent='Copied. Paste it into Levels on the other device.',()=>$('pmsg').textContent='Copy blocked. Select the code in the box and copy it by hand.')};
  if($('pload'))$('pload').onclick=()=>{const r=progLoad($('pin').value);$('pmsg').textContent=r;if(/^Loaded/.test(r)){const op=st.querySelector('details.lvprog');lvRender();const d=$('lvstat').querySelector('details.lvprog');if(d)d.open=true;$('pmsg').textContent=r}};
- if($('lvreset'))$('lvreset').onclick=()=>ask('Reset the lifetime totals and the missed-item history in this browser?','Reset',()=>{try{localStorage.removeItem('rb43life');localStorage.removeItem('rb43miss')}catch(e){}lvRender()})}
+ if($('lvreset'))$('lvreset').onclick=()=>ask('Reset the lifetime totals and the missed-item history in this browser?','Reset',()=>{try{localStorage.removeItem('rb43life');localStorage.removeItem('rb43miss')}catch(e){}pgStamp('rs');pgTouch();lvRender()})}
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const life=()=>LS('rb43life',{rec:0,vent:0}),fmtLife=oz=>oz<32?`${r1(oz)} oz`:`${r1(oz/16)} lb`;
 const missHist=()=>LS('rb43miss',[]);
@@ -1385,14 +1386,16 @@ const whyMem=()=>LS('rb46why',{});
 // v48: progress code: stars, goals and question history as one checked code, so it moves between devices
 const PDIG=()=>12+3+WHYQ.length;
 function progCode(){const p=prog(),g=LS('rb46goals',{}),wm=whyMem();let d=LEVELS.map(L=>Math.min(3,p[L.id]||0)).join('')+[g.v01?1:0,g.s5?1:0,Math.min(3,g.ff||0)].join('')+WHYQ.map((_,i)=>wm[i]==='ok'?2:wm[i]==='miss'?1:0).join('');
- let n=0n;for(const c of d)n=n*4n+BigInt(c);const b=n.toString(36).toUpperCase();return`P58-${b}-${vcode(b,'rb48prog').slice(0,5)}`}
-function progLoad(t){const m=String(t||'').trim().toUpperCase().match(/^P(\d\d)-([0-9A-Z]+)-([0-9A-Z]{5})$/);if(!m)return'That isn\'t a progress code. It looks like P58-XXXX-XXXXX.';
- if(vcode(m[2],'rb48prog').slice(0,5)!==m[3])return'That code doesn\'t check out. Copy it again from the other device.';
+ let n=0n;for(const c of d)n=n*4n+BigInt(c);const b=n.toString(36).toUpperCase();return`P59-${b}-${vcode(b,'rb48prog').slice(0,5)}${pgCard()}`}
+function progLoad(t){const m=String(t||'').trim().split('.')[0].toUpperCase().match(/^P(\d\d)-([0-9A-Z]+)-([0-9A-Z]{5})$/);if(!m)return'That isn\'t a progress code. It looks like P59-XXXX-XXXXX.';
+ const who=pgCardRead(t);if(who===false||vcode(m[2],'rb48prog').slice(0,5)!==m[3])return'That code doesn\'t check out. Copy it again from the other device.';
  let n=0n;for(const c of m[2].toLowerCase())n=n*36n+BigInt(parseInt(c,36));// codes made before v11.55 (P48) hold the first 25 questions
  const len=m[1]==='48'?12+3+25:m[1]==='55'?12+3+33:PDIG();let d=n.toString(4).padStart(len,'0');if(d.length===len)d=d.padEnd(PDIG(),'0');if(d.length>PDIG())return'That code is from a different version of the game.';
+ if(who)pgAdopt(who);
  const p=prog();LEVELS.forEach((L,i)=>{p[L.id]=Math.max(p[L.id]||0,+d[i])});saveProg(p);
  const g=LS('rb46goals',{});if(+d[12])g.v01=1;if(+d[13])g.s5=1;g.ff=Math.max(g.ff||0,+d[14]);LSset('rb46goals',g);
- const wm=whyMem();WHYQ.forEach((_,i)=>{const v=+d[15+i];if(v===2)wm[i]='ok';else if(v===1&&wm[i]!=='ok')wm[i]='miss'});LSset('rb46why',wm);
+ const wm=whyMem();WHYQ.forEach((_,i)=>{const v=+d[15+i];if(v===2)wm[i]='ok';else if(v===1&&wm[i]!=='ok')wm[i]='miss'});LSset('rb46why',wm);if(who)pgSync(true);else pgTouch();
+ if(who)return`Loaded. This device now saves as ${who[2]}.`;
  return'Loaded. Stars, goals and questions from the code are merged with this browser (the better of the two is kept).'}
 function goalsDone(){const g=LS('rb46goals',{}),p=prog();let drill=1e9;try{Object.keys(localStorage).filter(k=>k.startsWith('rb24best:')).forEach(k=>{const v=parseFloat(localStorage.getItem(k));if(v)drill=Math.min(drill,v)})}catch(e){}
  const sk=Math.max(LS('rb43streak:g',0),LS('rb43streak:p',0)),nl=LEVELS.filter(L=>(p[L.id]||0)>0).length;
@@ -1431,10 +1434,11 @@ function workOn(){const H={};missHist().forEach(j=>Object.entries(j.s).forEach((
  return Object.entries(H).map(([h,o])=>{const n=o.r.length,m=o.r.filter(x=>!x).length,l3=o.r.slice(-3);return{h,n,m,lv:PARTLV[o.p]||6,clear:l3.length===3&&l3.every(x=>x)}}).filter(w=>w.m>=2&&!w.clear).sort((a,b)=>b.m-a.m||a.n-b.n)}
 // after a scored full or fault job: misses, lifetime totals, personal bests and the clean streak
 function track(R){if(G.retry||!(G.jt==='full'||G.jt==='fault'))return null;const its=R.its,pass=its.filter(i=>i.cat==='Critical').every(i=>i.ok),mv=mistakeVent(),out={};
- const J=missHist(),j={s:{},p:{}};its.filter(i=>!i.na&&!i.h.startsWith('BUSTED')).forEach(i=>{const h=i.h.replace(/ when you made the call| at the end/,'');j.s[h]=i.ok;j.p[h]=G.jt==='fault'&&(i.part==='all'||i.part==='fault')?'fault':i.part});J.push(j);LSset('rb43miss',J.slice(-10));
+ const J=missHist(),j={s:{},p:{},t:Date.now()};its.filter(i=>!i.na&&!i.h.startsWith('BUSTED')).forEach(i=>{const h=i.h.replace(/ when you made the call| at the end/,'');j.s[h]=i.ok;j.p[h]=G.jt==='fault'&&(i.part==='all'||i.part==='fault')?'fault':i.part});J.push(j);LSset('rb43miss',J.slice(-10));
  const lf=life();if(pass&&(G.sa==='beg'||G.sa==='purge'))lf.rec+=Math.max(0,Math.min(G.charge,R.recov))*16;lf.vent+=mv;LSset('rb43life',lf);
- const mg=G.mode==='guided'?'g':'p',sk=`rb43streak:${mg}`,str=pass&&mv<.01?(LS(sk,0)+1):0;LSset(sk,str);out.streak=str;
+ const mg=G.mode==='guided'?'g':'p',sk=`rb43streak:${mg}`,str=pass&&mv<.01?(LS(sk,0)+1):0;LSset(sk,str);pgStamp('sk:'+mg);out.streak=str;
  {const gg=LS('rb46goals',{});if(pass&&G.jt==='full'&&G.sa==='beg'&&G.vent<.1&&!G.lv?.only)gg.v01=1;if(str>=5)gg.s5=1;if(G.jt==='fault')gg.ff=(gg.ff||0)+(G.frRes?G.frRes.filter(r=>r.first).length:G.diag1===G.fault?1:0);LSset('rb46goals',gg)}
+ pgTouch();
  if(pass&&G.jt==='full'&&G.sa==='beg'&&!G.lv?.only){const k=`rb43pb:${G.st}:${G.sk}:${mg}`,b=LS(k,null),nt=!b||Math.round(G.t)<Math.round(b.t),nv=!b||r2(G.vent)<r2(b.v);
   if(nt||nv)LSset(k,{t:nt?G.t:b.t,v:nv?G.vent:b.v});Object.assign(out,{first:!b,nt:b&&nt,nv:b&&nv,pt:b&&b.t,pv:b&&b.v})}
  return out}
@@ -1445,7 +1449,7 @@ function startLevel(id){const L=LEVELS[id-1],hp=$('lvhelp').value,md=L.md||(hp==
  const go=()=>{$('res').hidden=true;newJob({sel:sl,level:id,resume:id===1});$('levels').hidden=true};
  if(G&&!G.done&&G.acts>0&&G.jt!=='tour')ask('Start this level? The job you are working on now will be lost.','Start level',go);else go()}
 function finishDrill(){G.paused=false;const its=drillItems(),pass=its.every(i=>i.ok),t=G.t,key=`rb24best:${G.ps}:${G.sk}:${G.mode}`;let prev=null;try{prev=parseFloat(localStorage.getItem(key))||null}catch(e){}
- const nb=pass&&(!prev||Math.round(t)<Math.round(prev));if(nb)try{localStorage.setItem(key,String(t))}catch(e){}
+ const nb=pass&&(!prev||Math.round(t)<Math.round(prev));if(nb)try{localStorage.setItem(key,String(t))}catch(e){}pgTouch();
  G.done=true;G.pending=null;G.cracks={};G.zoom=null;G.res={its,drill:true,pass,t,prev,best:nb?t:prev,nb};G.leaks={};G.bursts=[];levelResult();showRes();render();sounds();fx()}
 const jobName=()=>G.jt==='tour'?'Bench tour':G.jt==='drill'?'Hook-up drill':G.jt==='fault'?'Find the fault'+(G.frRes?' (round of three)':''):'Full job'+(G.sa==='purge'?', started hooked up':G.sa==='shut'?', started at 0 in. Hg':G.sa==='n2'?', started after the call (nitrogen)':'')+(G.q3?' (quick three)':G.retry?' (practice retry)':'');
 function showRes(){
@@ -1494,7 +1498,7 @@ function showRes(){
  const gr=!R.drill&&!R.tour&&G.hist.length>1?`<div class="sec"><h3>The whole job <span class="small"><span style="color:#1f6fd1">━ System pressure</span> · <span style="color:#2e7d32">━ In the cylinder</span></span></h3><svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block">${graphSvg(600,170,true)}</svg></div>`:'';
  // v11.56: on the first four levels a pass shows the result and Next level, with the other buttons folded
  const FOLD=!!(R.lv&&R.lv.pass&&G.level<=4&&!G.retry);
- el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.58)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
+ el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.59)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
  <div class="row" style="margin-top:12px"><label class="small">Your name<input id="who" type="text" autocomplete="name" placeholder="Your name"></label>${G.retry?'':'<button id="cp">Copy score report</button>'}<button class="g" id="same">Try again, same job</button>${RT?`<button class="g" id="rtry">${RT.l}</button>`:''}<button class="g" id="again">New job</button><button class="g" id="rback">Back to the bench</button><span id="cpm" class="small"></span></div>${FOLD?'':WHY}${G.level&&!R.tour?`<div class="fbk" id="fbk"><span class="small"><b>How was this level?</b></span>${[['easy','Too easy'],['ok','About right'],['hard','Too hard']].map(([k,t])=>`<button class="g${G.fb&&G.fb.r===k?' on':''}" data-fb="${k}">${t}</button>`).join('')}<input id="fbt" type="text" maxlength="200" placeholder="What confused you? (optional)" value="${esc(G.fb&&G.fb.t||'')}"><span class="small" id="fbm" aria-live="polite"></span></div>`:''}${FOLD?'</details>'+WHY:''}<details class="full"><summary>Show the full debrief: ${R.drill||R.tour?'':'job numbers, the graph and '}all ${its.length} items</summary>${R.drill||R.tour?'':body}${gr}${MGtop?'':MG0}${XR}${cats.map(([c,l])=>sec(c,l)).join('')}</details>`;el.scrollTop=0;
  $('who').value=$('nm').value.trim();try{lbAfter()}catch(e){console.error(e)}
  {const save=()=>{const L=LS('rb49fb',[]);G.fb.id=G.fb.id||Date.now();const e={lv:G.level,r:G.fb.r||'',t:G.fb.t||'',d:G.fb.id},i=L.findIndex(x=>x.d===e.d);if(i>=0)L[i]=e;else L.push(e);LSset('rb49fb',L.slice(-30))};
@@ -1502,10 +1506,10 @@ function showRes(){
   if($('fbt'))$('fbt').onchange=()=>{G.fb=Object.assign(G.fb||{},{t:$('fbt').value.replace(/["“”]/g,"'").trim().slice(0,200)});$('fbm').textContent='Saved with your score report.';save()}}
  if($('rtry'))$('rtry').onclick=()=>{newJob({seed:G.seed,sel:Object.assign({},G.sel,{sa:RT.sa,lk:G.leakJob?'yes':'no',md:G.mode}),retry:true,prev:prevOf(R)});scrollTo({top:0,behavior:'smooth'})};
  if($('q3n'))$('q3n').onclick=()=>{Q3.i++;q3Go()};if($('q3a'))$('q3a').onclick=q3Start;
- if(WQ)document.querySelectorAll('#why [data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;{const m=whyMem();m[WQ.k]=WQ.c[i][1]?'ok':'miss';LSset('rb46why',m)}document.querySelectorAll('#why [data-w]').forEach((x,j)=>{x.disabled=true;if(WQ.c[j][1])x.classList.add('wok');else if(j===i)x.classList.add('wno')});const e=$('whye');e.hidden=false;e.textContent=(WQ.c[i][1]?'Right. ':'Not quite. ')+WQ.e});
+ if(WQ)document.querySelectorAll('#why [data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;{const m=whyMem();m[WQ.k]=WQ.c[i][1]?'ok':'miss';LSset('rb46why',m);pgStamp('why:'+WQ.k);pgTouch()}document.querySelectorAll('#why [data-w]').forEach((x,j)=>{x.disabled=true;if(WQ.c[j][1])x.classList.add('wok');else if(j===i)x.classList.add('wno')});const e=$('whye');e.hidden=false;e.textContent=(WQ.c[i][1]?'Right. ':'Not quite. ')+WQ.e});
  if($('xrb'))$('xrb').onclick=()=>xrPlay($('xrv'));if($('xrb2'))$('xrb2').onclick=()=>xrPlay($('xrv2'));
  const rep=()=>{const who=$('who').value.trim()||'(no name)',miss=its.filter(i=>!i.ok&&!i.na).map(i=>i.h),na=its.filter(i=>i.na).map(i=>i.h);
-  const body=`Recovery Bench v11.58 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
+  const body=`Recovery Bench v11.59 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
  if($('cp'))$('cp').onclick=()=>navigator.clipboard.writeText(rep()).then(()=>$('cpm').textContent='Copied. Paste it wherever your instructor collects score reports.',()=>$('cpm').textContent='Copy blocked. Select the debrief text and copy it by hand.');
  if($('lvnext'))$('lvnext').onclick=()=>startLevel(G.level+1);if($('lvlist'))$('lvlist').onclick=lvOpen;if($('lvtry'))$('lvtry').onclick=()=>R.tour?startLevel(1):$('same').click();
  $('again').onclick=()=>{newJob(G.level?{sel:G.sel,level:G.level}:{});scrollTo({top:0,behavior:'smooth'})};$('same').onclick=()=>{newJob({seed:G.seed,sel:G.sel,level:G.level,same:true,prev:prevOf(R)});scrollTo({top:0,behavior:'smooth'})};if($('bsame')){$('bsame').onclick=()=>$('same').click();$('bnew').onclick=()=>$('again').click();if($('blv'))$('blv').onclick=()=>{const b=$('lvlist');if(b)b.click()};el.scrollTop=0;setTimeout(()=>{const b=$('bsame');if(b)b.focus()},30)}$('rback').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'})};el.scrollIntoView({behavior:'smooth'})}
@@ -1577,10 +1581,10 @@ function xrPlay(el){const X=G.xr;if(!X||!el)return;const fr=X.fr,n=fr.length,pic
  const A=el.querySelector('.xrA');A.innerHTML=xrFrame(L[0],560);xrPlay.iv=setInterval(()=>{i++;if(i>=L.length||!document.body.contains(A)){clearInterval(xrPlay.iv);return}A.innerHTML=xrFrame(L[i],560)},dt)}
 
 // v43: class job code = iteration number, settings and seed. The same code builds the same job on any device running this version.
-const CODEV='58',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
+const CODEV='59',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
 function jobCode(sel,seed){const d=Object.keys(CK).map(k=>Math.max(0,CK[k].indexOf(sel[k]??CK[k][0]))).join(''),body=d+'-'+(seed>>>0).toString(36).toUpperCase();return`${CODEV}-${body}-${vcode(body,'rb43code').slice(0,2)}`}
 function readCode(t){const m=String(t).trim().toUpperCase().replace(/\s+/g,'').match(/^(\d+)-(\d{8})-([0-9A-Z]+)-([0-9A-Z]{2})$/);
- if(!m)return{err:'That doesn\'t look like a job code. A code looks like 58-10000000-1A2B3C-XY.'};
+ if(!m)return{err:'That doesn\'t look like a job code. A code looks like 59-10000000-1A2B3C-XY.'};
  if(m[1]!==CODEV)return{err:`That code was made in build ${m[1]} of Recovery Bench, and this is build ${CODEV}. A code only works in the version that made it, so ask for a new one.`};
  const body=m[2]+'-'+m[3];if(vcode(body,'rb43code').slice(0,2)!==m[4])return{err:'That code has a typo in it. Check it and try again.'};
  const sel={};let bad=false;Object.keys(CK).forEach((k,i)=>{const v=CK[k][+m[2][i]];if(v===undefined)bad=true;sel[k]=v});if(bad)return{err:'That code has a typo in it. Check it and try again.'};
@@ -2194,7 +2198,7 @@ $('nm').oninput=()=>{try{localStorage.setItem('rb24name',$('nm').value.trim())}c
 $('newb').onclick=()=>{if($('md').value==='checkoff'&&!$('nm').value.trim()){$('sterr').textContent='Enter your name for a Checkoff job. It goes on your score report.';$('nm').focus();return}$('sterr').textContent='';
  const go=()=>{newJob();$('setup').hidden=true};if(G&&!G.done&&G.acts>0)ask('Start a new job? The job you are working on now will be lost.','Start new job',go);else go()};
 $('drx').onclick=()=>drawer(false);$('lvb').onclick=lvOpen;$('lvx').onclick=()=>$('levels').hidden=true;$('lvnm').oninput=()=>{$('nm').value=$('lvnm').value;try{localStorage.setItem('rb24name',$('nm').value.trim())}catch(e){}};
-try{$('lvhelp').value=localStorage.getItem('rb32help')||'std'}catch(e){}$('lvhelp').onchange=()=>{try{localStorage.setItem('rb32help',$('lvhelp').value)}catch(e){}};
+try{$('lvhelp').value=localStorage.getItem('rb32help')||'std'}catch(e){}$('lvhelp').onchange=()=>{try{localStorage.setItem('rb32help',$('lvhelp').value)}catch(e){}pgStamp('help');pgTouch()};
 $('mundo').onclick=undo;$('mgo').onclick=()=>{$('mistd').hidden=true;if(G){G.paused=false;render()}};
 $('setb').onclick=()=>{if(G&&G.sel)Object.entries(G.sel).forEach(([k,v])=>{const el=$(k);if(el)el.value=v});syncSetup();$('sterr').textContent='';$('jcin').value='';$('jccur').textContent=G&&G.code?`This job's code: ${G.code}`:'';$('jcmk').hidden=location.hash!=='#instructor';$('setup').hidden=false;$('st').focus()};
 $('jcgo').onclick=()=>{const r=readCode($('jcin').value);if(r.err){$('sterr').textContent=r.err;return}const go=()=>{$('setup').hidden=true;newJob({seed:r.seed,sel:Object.assign(r.sel,{md:$('md').value})})};if(G&&!G.done&&G.acts>0)ask('Start the job in this code? The job you are working on now will be lost.','Start job',go);else go()};
@@ -2231,7 +2235,7 @@ function flowMarks(){const hf=G.hf||{},now=G.t||0,dt=Math.max(1e-6,now-(G.hfT??n
 /* ---------- Debugging menu ---------- */
 const logHtml=()=>G.log.map(l=>`<div class="${l.c}"><span class="num" style="color:var(--mute)">${clock(l.at||0)}</span> ${esc(l.t)}</div>`).join('');
 function dbgState(){if(!G)return'No job.';const r=v=>typeof v==='number'?Math.round(v*1e4)/1e4:v,J=o=>{try{return JSON.stringify(o,(k,v)=>typeof v==='number'?r(v):v)}catch(e){return String(e)}};const m=G.mac,c=G.cyl,L=[];
- L.push(`Recovery Bench v11.58 debug | ${new Date().toLocaleString()}`);
+ L.push(`Recovery Bench v11.59 debug | ${new Date().toLocaleString()}`);
  L.push(`Screen ${innerWidth}x${innerHeight} @${devicePixelRatio} | reduced motion ${matchMedia('(prefers-reduced-motion: reduce)').matches} | ${navigator.userAgent}`);
  L.push(`JOB: ${jobName()} | ${modeName()} | setup ${G.ps} | ${G.sk} | type ${G.jt} | start ${G.sa} | cond ${G.cond} | level ${G.level||'-'} | seed ${G.seed} | charge ${r(G.charge*16)} oz | name ${G.name}`);
  L.push(`Time ${clock(G.t)} (${r(G.t)} s) | speed ${speed}${auto?' auto':''} | paused ${!!G.paused} | done ${!!G.done} | acts ${G.acts} | undos ${G.undos||0}`);
@@ -2253,6 +2257,180 @@ $('dbgb').onclick=()=>{$('dbg').hidden=false;dbgRefresh();clearInterval(dbgRefre
 $('dbgx').onclick=()=>{$('dbg').hidden=true;clearInterval(dbgRefresh.i)};
 $('dbgcp').onclick=async()=>{const t=dbgText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}$('dbgmsg').textContent=ok?'Copied. Paste it into the Debugging thread.':'Copy was blocked by the browser. Select the State and Log text and copy it by hand.'};
 
+/* ================= v11.59: progress saved to the class Sheet =================
+   Adapted from Evacuation Bench. Phones can erase a site's saved data (iPhones do it after 7 days of Safari use without a visit),
+   and an iPhone Home Screen icon keeps its own copy. So once a student joins the class, their progress is also kept on the Sheet's
+   Progress tab. No password and no extra step: the name and class code are the student, and a name can be used once per class.
+   The device that took the name gets a key for its row and saves with it. The progress code (Levels > My progress) carries the key
+   to a second device. For a wiped phone, the instructor types yes under "Let back in" on the student's row, and the student joins
+   again with the same name.
+   Every save MERGES with what the Sheet has, on both ends, so an older or emptier device can never wipe progress.
+   The game works the same without it: no class, no connection or an older Code.gs all just mean "saved in this browser".
+   Stored here: rb_pgid (whose save this is), rb_pgkey (that row's key, from the script), rb_pgnm, rb_pgsig, rb_pgat (dates for the
+   fields where the newer one wins) and rb_pg@<class|name> (each student's own copy on a shared computer).
+   This file loads before the leaderboard, which uses lbName() as it starts. */
+
+/* PROGRESS MERGE: this block is the same, word for word, in apps-script/Code.gs. Change both (tests/progress/progress-test.js checks). */
+function pgObj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+function pgNum(v, hi) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(hi, v)) : 0; }
+/** The lower of two bests. 0 is a real best (nothing vented), so only a missing or broken number counts as "no record". */
+function pgLow(x, y) {
+  var ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; };
+  return ok(x) ? (ok(y) ? Math.min(x, y) : x) : ok(y) ? y : null;
+}
+/** The value with the later date. Each is [value, date]; no date counts as oldest. On a tie, the larger value. */
+function pgLate(x, y) {
+  if (!Array.isArray(x)) return Array.isArray(y) ? y : null;
+  if (!Array.isArray(y)) return x;
+  var a = pgNum(x[1], 1e15), b = pgNum(y[1], 1e15);
+  return b > a || (b === a && y[0] > x[0]) ? y : x;
+}
+/** Runs f on every key either one has, in a fixed order, and keeps what isn't empty. */
+function pgEach(a, b, f) {
+  a = pgObj(a); b = pgObj(b);
+  var out = {}, all = {};
+  [a, b].forEach(function (s) { Object.keys(s).forEach(function (k) { if (/^[A-Za-z0-9:]{1,40}$/.test(k)) all[k] = 1; }); });
+  Object.keys(all).sort().forEach(function (k) { var v = f(a[k], b[k]); if (v) out[k] = v; });
+  return out;
+}
+/**
+ * Joins two saves. The order doesn't matter, and merging the same save twice changes nothing.
+ * lv stars · dr drill bests · pb job bests {t: time, v: oz vented} · g goals · why questions [right, date] · sk clean streaks [count, date]
+ * life lifetime ounces, rs = date of the last reset · miss last 10 jobs {t: date, i: [[item, right, part]]} · tries attempts · last day played · help setting [value, date]
+ */
+function pgMerge(a, b) {
+  a = pgObj(a); b = pgObj(b);
+  var most = function (hi) { return function (x, y) { return Math.round(Math.max(pgNum(x, hi), pgNum(y, hi))); }; };
+  var dated = function (hi) { return function (x, y) { var v = pgLate(x, y); return v && [Math.round(pgNum(v[0], hi)), pgNum(v[1], 1e15)]; }; };
+  var out = {
+    lv: pgEach(a.lv, b.lv, most(3)),
+    dr: pgEach(a.dr, b.dr, function (x, y) { return pgLow(x || null, y || null); }),
+    pb: pgEach(a.pb, b.pb, function (x, y) {
+      x = pgObj(x); y = pgObj(y);
+      var t = pgLow(x.t || null, y.t || null), v = pgLow(x.v, y.v);
+      return t === null || v === null ? null : { t: t, v: v };
+    }),
+    g: pgEach(a.g, b.g, most(9999)),
+    why: pgEach(a.why, b.why, dated(1)),
+    sk: pgEach(a.sk, b.sk, dated(99999)),
+    tries: pgEach(a.tries, b.tries, most(99999)),
+    last: Math.max(pgNum(a.last, 1e15), pgNum(b.last, 1e15))
+  };
+  // lifetime ounces: the larger of each, never the sum. A reset beats everything from before it.
+  var la = pgObj(a.life), lb = pgObj(b.life), rs = Math.max(pgNum(la.rs, 1e15), pgNum(lb.rs, 1e15));
+  if (pgNum(la.rs, 1e15) < rs) la = {};
+  if (pgNum(lb.rs, 1e15) < rs) lb = {};
+  out.life = { rec: Math.max(pgNum(la.rec, 1e9), pgNum(lb.rec, 1e9)), vent: Math.max(pgNum(la.vent, 1e9), pgNum(lb.vent, 1e9)), rs: rs };
+  // last 10 jobs: both lists together, the same job once, newest 10
+  var seen = {}, jobs = [];
+  [a.miss, b.miss].forEach(function (list) {
+    (Array.isArray(list) ? list : []).forEach(function (j) {
+      j = pgObj(j);
+      if (!Array.isArray(j.i)) return;
+      var e = { t: pgNum(j.t, 1e15), i: j.i.filter(Array.isArray).slice(0, 40).map(function (x) { return [String(x[0]).slice(0, 90), x[1] ? 1 : 0, String(x[2] || '').slice(0, 12)]; }) }, s = JSON.stringify(e);
+      if (seen[s] || (rs && e.t <= rs)) return;
+      seen[s] = 1; jobs.push({ t: e.t, s: s, e: e });
+    });
+  });
+  jobs.sort(function (x, y) { return x.t - y.t || (x.s < y.s ? -1 : 1); });
+  out.miss = jobs.slice(-10).map(function (j) { return j.e; });
+  var h = pgLate(a.help, b.help);
+  if (h && /^(std|guided|practice)$/.test(h[0])) out.help = [String(h[0]), pgNum(h[1], 1e15)];
+  return out;
+}
+/* END PROGRESS MERGE */
+
+const PG={on:null,busy:false,again:false,t:null,fail:0,note:'',mem:{},had:0,got:0};
+function pgGet(k){return lbGet(k)||PG.mem[k]||''}
+function pgSet(k,v){PG.mem[k]=v;try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- this browser's progress as one save, and back ---------- */
+/* dates for the fields where the newer one wins: why:<question>, sk:<g or p>, help, rs (last reset) */
+function pgStamp(...ks){const o=pgObj(LS('rb_pgat',{})),t=Date.now();ks.forEach(k=>o[k]=t);LSset('rb_pgat',o)}
+/* every stored key that starts with a prefix, without the prefix */
+function pgKeys(pre){try{return Object.keys(localStorage).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length))}catch(e){return[]}}
+function pgNow(){const at=pgObj(LS('rb_pgat',{})),o={lv:prog(),dr:{},pb:{},g:LS('rb46goals',{}),why:{},sk:{},life:Object.assign({},life(),{rs:at.rs||0}),tries:LS('rb48tries',{}),last:LS('rb47last',0)};
+ pgKeys('rb24best:').forEach(k=>{o.dr[k]=parseFloat(lbGet('rb24best:'+k))});pgKeys('rb43pb:').forEach(k=>{o.pb[k]=LS('rb43pb:'+k,null)});
+ Object.entries(whyMem()).forEach(([k,v])=>{o.why[k]=[v==='ok'?1:0,at['why:'+k]||0]});['g','p'].forEach(k=>{const n=LS('rb43streak:'+k,null);if(n!==null)o.sk[k]=[n,at['sk:'+k]||0]});
+ // jobs from before 11.59 have no date: their place in the list keeps them oldest and in order
+ o.miss=missHist().map((j,i)=>({t:j.t||i+1,i:Object.entries(pgObj(j.s)).map(([h,ok])=>[h,ok?1:0,pgObj(j.p)[h]||''])}));
+ const h=lbGet('rb32help');if(h)o.help=[h,at.help||0];return pgMerge(o,null)}
+function pgPut(o){o=pgMerge(o,null);const at={};if(o.life.rs)at.rs=o.life.rs;
+ try{localStorage.setItem('rb43lv',JSON.stringify(o.lv))}catch(e){}
+ [['rb24best:',o.dr],['rb43pb:',o.pb]].forEach(([pre,m])=>{pgKeys(pre).forEach(k=>{if(!(k in m))try{localStorage.removeItem(pre+k)}catch(e){}});Object.entries(m).forEach(([k,v])=>LSset(pre+k,v))});
+ LSset('rb46goals',o.g);const w={};Object.entries(o.why).forEach(([k,v])=>{w[k]=v[0]?'ok':'miss';if(v[1])at['why:'+k]=v[1]});LSset('rb46why',w);
+ ['g','p'].forEach(k=>{const v=o.sk[k];if(!v){try{localStorage.removeItem('rb43streak:'+k)}catch(e){}return}LSset('rb43streak:'+k,v[0]);if(v[1])at['sk:'+k]=v[1]});
+ LSset('rb43life',{rec:o.life.rec,vent:o.life.vent});LSset('rb43miss',o.miss.map(j=>{const e={s:{},p:{},t:j.t};j.i.forEach(([h,ok,p])=>{e.s[h]=!!ok;e.p[h]=p});return e}));
+ LSset('rb48tries',o.tries);if(o.last)LSset('rb47last',o.last);else try{localStorage.removeItem('rb47last')}catch(e){}
+ if(o.help){lbSet('rb32help',o.help[0]);if(o.help[1])at.help=o.help[1]}else try{localStorage.removeItem('rb32help')}catch(e){}
+ $('lvhelp').value=o.help?o.help[0]:'std';LSset('rb_pgat',at)}
+const pgPassed=o=>Object.values(pgObj(pgObj(o).lv)).filter(s=>s>0).length;
+/* the part worth a save of its own: an attempt count or the day last played goes up with the next real change */
+function pgSig(o){const s=pgMerge(o,null);delete s.tries;delete s.last;return JSON.stringify(s)}
+const pgDirty=()=>pgSig(pgNow())!==pgGet('rb_pgsig');
+
+/* ---------- saving ---------- */
+/* Called after every real change. A few seconds' wait puts one job's changes in one save. */
+function pgTouch(){if(!pgGet('rb_pgkey')||PG.on===false)return;PG.note='';if(!PG.fail){clearTimeout(PG.t);PG.t=setTimeout(pgSync,4000)}pgLine()}
+/* one round trip: send ours, get back the merged save, keep the best of both here too */
+function pgSync(force){const tok=pgGet('rb_pgkey'),id=pgGet('rb_pgid');clearTimeout(PG.t);if(!tok||!lbOnline()||PG.on===false)return;if(PG.busy){PG.again=true;return}
+ if(!force&&!pgDirty()){pgLine();return}
+ const sent=pgNow(),s0=pgSig(sent);PG.busy=true;pgLine();
+ const end=()=>{PG.busy=false;const same=pgGet('rb_pgkey')===tok;if(PG.again||!same){PG.again=false;if(same)pgTouch();else pgSync()}pgLine();return same};
+ lbCall('saveProgress',[{id,key:tok,p:sent,dev:LB.dev,ver:CODEV}],x=>{if(pgGet('rb_pgkey')!==tok){end();return}
+  if(x&&x.ok){PG.fail=0;PG.on=true;pgTake(x,s0)}
+  else if(x&&x.gone){PG.on=true;pgSet('rb_pgkey','')}
+  else{end();pgRetry();return}
+  end()},
+  e=>{if(!end())return;if(/Unknown call/.test(e&&e.message||'')){PG.on=false;pgLine();return}pgRetry()})}
+function pgRetry(){PG.fail++;clearTimeout(PG.t);PG.t=setTimeout(()=>pgSync(true),Math.min(300000,10000*2**PG.fail)*(.8+Math.random()*.4));pgLine()}
+/* s0 = our save when it was sent. Anything finished while waiting is merged in and sent next. */
+function pgTake(x,s0){const now=pgNow(),s1=pgSig(now),m=pgMerge(now,x.p);pgPut(m);pgSet('rb_pgsig',s1===s0?pgSig(m):pgSig(x.p));if(s1!==s0)PG.again=true;if(pgSig(m)!==s1)pgShow()}
+/* redraw Levels if it's open, with My progress and a half-typed code left as they were */
+function pgShow(){if($('levels').hidden)return;const q=()=>$('lvstat').querySelector('details.lvprog'),op=q()&&q().open,c=$('pin')?$('pin').value:'';lvRender();if(op&&q())q().open=true;if($('pin'))$('pin').value=c}
+/* the one line in Levels that says where progress is kept */
+function pgLine(){const e=$('lvsave');if(!e)return;const tok=pgGet('rb_pgkey');let t='Your progress is saved in this browser.',b='';
+ if(lbOnline()&&PG.on!==false){if(tok)t=PG.fail?'Not saved to your class yet: no answer from the class Sheet. Your progress is safe in this browser, and it will keep trying.':PG.busy||pgDirty()?'Saving to your class…':`Saved to your class as ${pgGet('rb_pgnm')}.`;
+  else if(PG.on){t='Saved in this browser only.';b=lbJoined()?'Save it to my class':'Join my class to save it there too'}}
+ const h=esc((PG.note?PG.note+' ':'')+t)+(b?` <button class="g" id="pgon">${b}</button>`:'');if(e._h===h)return;e._h=h;e.innerHTML=h;if(b)$('pgon').onclick=()=>lbJoin()}
+
+/* ---------- joining ---------- */
+const pgPerson=id=>String(id||'').split('|').slice(1).join('|');
+const pgPrev=()=>pgGet('rb_pgid')||(lbJoined()?lbCls()+'|'+nkey(getName()):'');
+/* the name the board and the saves use: the one checked when they joined, whatever is typed on a score report later */
+function lbName(){return pgGet('rb_pgkey')&&pgGet('rb_pgnm')||getName()}
+/* Join was tapped, and the script checks the name. A different name is a different student (a shared computer), with their own progress. */
+function pgJoin(n,c){const prev=pgPrev(),mine=!prev||pgPerson(prev)===nkey(n);$('jgo').disabled=true;$('jerr').textContent='Checking…';
+ lbCall('joinClass',[n,c,{save:1,own:pgKeyOf(c.toUpperCase().replace(/[^A-Z0-9-]/g,'')+'|'+nkey(n)),dev:LB.dev,ver:CODEV}],x=>{$('jgo').disabled=false;if($('joindlg').hidden)return;
+  if(!x||!x.ok){$('jerr').textContent=x&&x.msg||'That didn\'t work. Try again.';$('jnm').focus();return}
+  if(x.key)pgEnter(x,mine);lbJoinDone(x);if(x.key)pgWelcome()},
+  ()=>{$('jgo').disabled=false;$('jerr').textContent='No connection to the board. Check your internet and try again.'})}
+/* each name used on this device keeps its progress and key here, so going back to it isn't "taken" */
+function pgSlot(id){return pgObj(LS('rb_pg@'+id,null))}
+function pgStash(){const id=pgPrev();if(id)LSset('rb_pg@'+id,{p:pgNow(),key:pgGet('rb_pgkey')})}
+const pgKeyOf=id=>pgGet('rb_pgid')===id&&pgGet('rb_pgkey')||pgSlot(id).key||'';
+/* the script knows this student now: remember the row's key and bring in what was saved */
+function pgEnter(x,mine){const prev=pgPrev();if(prev&&prev!==x.id){if(mine)pgStash();else pgSwitch(x.id)}PG.on=true;PG.fail=0;PG.had=pgPassed(pgNow());PG.got=pgPassed(x.p);
+ pgSet('rb_pgid',x.id);pgSet('rb_pgkey',x.key);pgSet('rb_pgnm',x.name);pgPut(pgMerge(pgNow(),x.p));pgSet('rb_pgsig',pgSig(x.p));setTimeout(pgSync,0)}
+function pgWelcome(){if(PG.got>PG.had){PG.note=`Welcome back: ${PG.got} level${PG.got===1?'':'s'} passed so far.`;if(!$('board').hidden||!$('res').hidden||G&&G.started&&!G.done)log(PG.note,'g');else{$('intro').hidden=true;lvOpen()}}pgShow();pgLine()}
+/* a different student on this device: put the last one's progress aside under their own name, and bring back this one's if they were here before */
+function pgSwitch(id){const tok=pgGet('rb_pgkey');if(tok&&pgDirty())lbCall('saveProgress',[{id:pgGet('rb_pgid'),key:tok,dev:LB.dev,p:pgNow(),ver:CODEV}]);
+ pgStash();pgPut(pgSlot(id).p);LSset('rb56tour',null);['rb_pgkey','rb_pgid','rb_pgsig','rb_pgnm'].forEach(k=>pgSet(k,''));PG.note='';pgShow()}
+
+/* the progress code also carries who the student is, so a second device joins as the same student */
+function pgCard(){if(!pgGet('rb_pgkey'))return'';const b=btoa(unescape(encodeURIComponent(JSON.stringify([pgGet('rb_pgid'),pgGet('rb_pgkey'),pgGet('rb_pgnm')])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return`.${b}.${vcode(b,'rb59card').slice(0,5)}`}
+/* null: the code has no student in it. false: the student part is damaged. */
+function pgCardRead(t){const m=String(t).trim().match(/^[^.]*\.([\w-]+)\.([0-9A-Z]{5})$/i);if(!m)return String(t).includes('.')?false:null;if(vcode(m[1],'rb59card').slice(0,5)!==m[2].toUpperCase())return false;
+ try{const a=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return Array.isArray(a)&&a.length===3&&a.every(s=>s&&typeof s==='string')?a:false}catch(e){return false}}
+function pgAdopt([id,key,nm]){const prev=pgPrev();if(prev&&prev!==id)pgSwitch(id);pgSet('rb_pgid',id);pgSet('rb_pgkey',key);pgSet('rb_pgnm',nm);pgSet('rb_pgsig','');setName(nm);lbSet('rb_lbclass',id.split('|')[0]);PG.on=null;PG.fail=0;lbWho()}
+
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pgSync()});
+addEventListener('online',()=>{if(PG.fail)pgSync(true)});
+/* at the end of start-up: catch up with the Sheet. Joined before the script could save progress: start saving now, unless the name
+   is taken (then the line in Levels has a button). Not joined: ask whether the script can save progress at all. */
+function pgStart(){pgLine();if(!lbOnline())return;const wait=Math.random()*2000;if(pgGet('rb_pgkey')){setTimeout(()=>pgSync(true),wait);return}
+ if(lbJoined()){setTimeout(()=>{if(!$('joindlg').hidden||pgGet('rb_pgkey'))return;const n=getName(),c=lbCls();lbCall('joinClass',[n,c,{save:1,dev:LB.dev,ver:CODEV}],x=>{if(!x||pgGet('rb_pgkey')||n!==getName()||c!==lbCls())return;PG.on=!!(x.key||x.taken);if(x.key){pgEnter(x,true);pgShow()}pgLine()})},wait);return}
+ lbCall('progressInfo',[],()=>{PG.on=true;pgLine()},e=>{if(/Unknown call/.test(e&&e.message||'')){PG.on=false;pgLine()}})}
 /* ================= v51: class leaderboard + usage log =================
    Ported from Evacuation Bench's working board. The game is hosted on GitHub Pages and talks to an
    Apps Script web app over the internet. Paste the web app address (it ends in /exec) into LB_URL.
@@ -2282,14 +2460,14 @@ function lbRun(){return window.__LBRUN||(window.google&&google.script&&google.sc
 const lbOnline=()=>!!(lbRun()||LB_URL||window.__LBURL);
 function lbCall(fn,args,ok,bad){ok=ok||(()=>{});bad=bad||(()=>{});const r=lbRun();if(!r){if(LB_URL){try{lbFetch(fn,args,ok,bad)}catch(e){bad(e)}}else bad({message:'offline'});return}try{r.withSuccessHandler(x=>ok(x)).withFailureHandler(e=>bad(e||{message:'error'}))[fn](...args)}catch(e){bad(e)}}
 const lbCls=()=>lbGet('rb_lbclass');
-const lbJoined=()=>!!(getName()&&lbCls());
+const lbJoined=()=>!!(lbName()&&lbCls());
 const lbMode=()=>G?(G.mode==='checkoff'?'Checkoff':G.mode==='guided'?'Guided':'Practice'):'';
 /* job clock; a Find the fault round adds up all three faults */
 const lbJob=()=>!G?0:Math.round((G.fr&&FR&&FR.acc?FR.acc.t:0)+(G.t||0));
 function lbWhat(){if(!G)return'';return G.level?`Level ${G.level} ${LEVELS[G.level-1].t}`:`Own job: ${jobName().toLowerCase()}`}
 function lbWhere(){if(!G)return'';let a='';try{if(G.jt==='tour')a=`found ${G.tour.i} of ${G.tour.list.length} parts`;else if(G.jt==='fault')a=G.fr?`fault ${G.fr} of 3`:'fault job';else{const cl=steps(),d=cl.filter(c=>c[1]);a=d.length?`${d.length} of ${cl.length} checklist steps done (last: ${d[d.length-1][0]})`:'no checklist steps done yet'}}catch(e){}
  let nx='';try{if(!G.done){const c=coach();if(c&&c.txt)nx=c.txt}}catch(e){}return a+(nx?`. Next step was: ${nx}`:'')}
-function lbEv(ev,detail,now){if(!lbOnline())return;LB.q.push({t:Date.now(),sid:LB.sid,dev:LB.dev,name:getName(),cls:lbCls(),ev,level:G&&G.level||'',mode:G&&ev!=='open'&&ev!=='join'&&ev!=='board'?lbMode():'',job:G&&ev!=='open'?lbJob():0,detail:String(detail||'').slice(0,400),ver:CODEV});if(LB.q.length>300)LB.q.splice(0,LB.q.length-300);if(now)lbFlush()}
+function lbEv(ev,detail,now){if(!lbOnline())return;LB.q.push({t:Date.now(),sid:LB.sid,dev:LB.dev,name:lbName(),cls:lbCls(),ev,level:G&&G.level||'',mode:G&&ev!=='open'&&ev!=='join'&&ev!=='board'?lbMode():'',job:G&&ev!=='open'?lbJob():0,detail:String(detail||'').slice(0,400),ver:CODEV});if(LB.q.length>300)LB.q.splice(0,LB.q.length-300);if(now)lbFlush()}
 function lbFlush(){if(LB.busy||!LB.q.length||!lbOnline())return;const b=LB.q.splice(0,100);LB.busy=true;lbCall('logEvents',[b],()=>{LB.busy=false;if(LB.q.length)lbFlush()},()=>{LB.busy=false;LB.q=b.concat(LB.q).slice(-300)})}
 setInterval(lbFlush,20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lbEv('left',G&&G.started&&!G.done?`Left the game during ${lbWhat()}: ${lbWhere()}`:'Left the game (no job in progress)',true)}else lbEv('back','',false)});
@@ -2305,7 +2483,7 @@ const lbElig=()=>!!(G&&G.level>=2&&G.level<=11&&G.mode!=='checkoff'&&!G.retry&&!
 function lbRunData(){const its=G.res.its,a=G.fr&&FR&&FR.acc?FR.acc:{t:0,h:0,u:0},crit=its.filter(i=>i.cat==='Critical'&&!i.ok).map(i=>i.h);
  if(G.busted&&!crit.some(t=>/vent/i.test(t)))crit.unshift('EPA bust: vented refrigerant');
  return{level:G.level,cond:G.sk,right:its.filter(i=>i.ok&&!i.na).length,graded:its.length,hints:(G.hints||0)+(G.peeks||0)+a.h,undos:(G.undos||0)+a.u,guided:G.mode==='guided',crit:crit.join('; ').slice(0,200),sec:Math.max(1,lbJob()),mode:lbMode(),
-  trainer:G.jt==='fault'?`Find the fault round, ${G.sk==='ac'?'A/C':'trainer'}`:G.jt==='drill'?`Hook-up drill, setup ${G.ps}`:`${G.sk==='ac'?'A/C unit':'Trainer'}, setup ${G.ps}, ${beg()?'Beginner':np()?'Stage 1':'Stage 2'}`,name:getName(),cls:lbCls(),dev:LB.dev,sid:LB.sid,ver:CODEV}}
+  trainer:G.jt==='fault'?`Find the fault round, ${G.sk==='ac'?'A/C':'trainer'}`:G.jt==='drill'?`Hook-up drill, setup ${G.ps}`:`${G.sk==='ac'?'A/C unit':'Trainer'}, setup ${G.ps}, ${beg()?'Beginner':np()?'Stage 1':'Stage 2'}`,name:lbName(),cls:lbCls(),dev:LB.dev,sid:LB.sid,ver:CODEV}}
 function lbBreak(r,s){const p=[`Accuracy ${s.acc} (${r.right} of ${r.graded} items)`];if(r.hints+r.undos)p.push(`hints, peeks and Undos −${LBRULES.helpCost*(r.hints+r.undos)}`);p.push(`job time ${clock(r.sec)} vs par ${clock(s.par)}${s.pen?` −${s.pen}`:''}`);if(r.crit)p.push(`capped at ${LBRULES.critCap}: ${r.crit}`);if(r.guided)p.push(`Guided tops out at ${LBRULES.guidedCap}`);return p.join(' · ')}
 /* runs after every debrief */
 function lbAfter(){const el=$('lbline');if(!G||!G.res||G.lbDone)return;G.lbDone=true;
@@ -2321,18 +2499,17 @@ function lbAfter(){const el=$('lbline');if(!G||!G.res||G.lbDone)return;G.lbDone=
  if(!elig){el.innerHTML=`<div class="lbl">${head}<div class="small">Only Levels 2 to 11 post to the class board.</div></div>`;return}
  if(!lbJoined()){LB.pending=r;el.innerHTML=`<div class="lbl">${head}<div class="row" style="margin-top:6px"><button id="lbjp">Join the class board and post this</button></div></div>`;$('lbjp').onclick=()=>lbJoin(()=>{lbPost(LB.pending);LB.pending=null});return}
  lbPost(r)}
-function lbPost(r){const el=$('lbline');if(!r)return;r.name=getName();r.cls=lbCls();const s=lbScore(r),head=`<b>Board score ${s.score}</b> <span class="small">out of 100</span><div class="small">${esc(lbBreak(r,s))}</div>`;
+function lbPost(r){const el=$('lbline');if(!r)return;r.name=lbName();r.cls=lbCls();const s=lbScore(r),head=`<b>Board score ${s.score}</b> <span class="small">out of 100</span><div class="small">${esc(lbBreak(r,s))}</div>`;
  if(el)el.innerHTML=`<div class="lbl">${head}<div class="small" id="lbps">Posting to the ${esc(r.cls)} board…</div></div>`;
  const done=x=>{const m=$('lbps');if(!m)return;if(!x||!x.ok){m.innerHTML=`Not posted: ${esc(x&&x.msg||'the board did not answer')}. <button class="g" id="lbretry">Try again</button>`;$('lbretry').onclick=()=>lbPost(r);return}
   m.innerHTML=`Posted to ${esc(r.cls)}${x.score!==s.score?` (official score ${x.score})`:''}: you're <b>#${x.rank} of ${x.of}</b> on Level ${x.level}${x.best>x.score?`. Your best here is still ${x.best}`:x.newBest&&x.of>0?'. That\'s your best here':''}. <button class="g" id="lbsee">See the board</button>`;$('lbsee').onclick=()=>lbOpen(r.level)};
  lbCall('postRun',[r],done,e=>done({ok:false,msg:e&&e.message||'no connection'}))}
 /* join: name + class code, checked by the sheet */
-function lbJoin(cb){LB.joinCb=cb||null;$('jnm').value=getName();$('jcl').value=lbCls();$('jerr').textContent='';$('joindlg').hidden=false;setTimeout(()=>($('jnm').value?$('jcl'):$('jnm')).focus(),30)}
+function lbJoin(cb){LB.joinCb=cb||null;$('jnm').value=lbName();$('jcl').value=lbCls();$('jerr').textContent='';$('jgo').disabled=false;$('joindlg').hidden=false;setTimeout(()=>($('jnm').value?$('jcl'):$('jnm')).focus(),30)}
 function lbJoinGo(){const n=$('jnm').value.trim(),c=$('jcl').value.trim();if(!n){$('jerr').textContent='Type the name you want on the board.';$('jnm').focus();return}if(!c){$('jerr').textContent='Type the class code your instructor gave you.';$('jcl').focus();return}
- $('jgo').disabled=true;$('jerr').textContent='Checking…';lbCall('joinClass',[n,c],x=>{$('jgo').disabled=false;if(!x||!x.ok){$('jerr').textContent=x&&x.msg||'That didn\'t work. Try again.';return}
-  const was=getName();setName(x.name);lbSet('rb_lbclass',x.code);lbSet('rb_lbskip','');$('jerr').textContent='';$('joindlg').hidden=true;lbEv('join',was&&nkey(was)!==nkey(x.name)?`Changed name from ${was} to ${x.name}, class ${x.code}`:`Joined ${x.code} as ${x.name}`,true);lbWho();const cb=LB.joinCb;LB.joinCb=null;if(cb)cb()},
-  e=>{$('jgo').disabled=false;$('jerr').textContent='No connection to the board. Check your internet and try again.'})}
-function lbWho(){const w=$('lbwho');if(w)w.textContent=lbJoined()?`Playing as ${getName()} · ${lbCls()}`:'Not joined yet'}
+ pgJoin(n,c)}
+function lbJoinDone(x){const was=getName();setName(x.name);lbSet('rb_lbclass',x.code);lbSet('rb_lbskip','');$('jerr').textContent='';$('joindlg').hidden=true;lbEv('join',was&&nkey(was)!==nkey(x.name)?`Changed name from ${was} to ${x.name}, class ${x.code}`:`Joined ${x.code} as ${x.name}`,true);lbWho();pgLine();const cb=LB.joinCb;LB.joinCb=null;if(cb)cb()}
+function lbWho(){const w=$('lbwho');if(w)w.textContent=lbJoined()?`Playing as ${lbName()} · ${lbCls()}`:'Not joined yet'}
 /* ---------- the board ---------- */
 function lbOpen(tab){$('board').hidden=false;LB.tab=tab!=null?tab:LB.tab;if(!LB.cls)LB.cls=lbCls();lbWho();lbEv('board','',false);lbInstUI();lbLoad();clearInterval(LB.timer);LB.timer=setInterval(()=>{if($('board').hidden){clearInterval(LB.timer);return}lbLoad(true)},30000)}
 function lbLoad(quiet){const m=$('lbmsg');$('lbj2').hidden=!lbOnline();
@@ -2341,7 +2518,7 @@ function lbLoad(quiet){const m=$('lbmsg');$('lbj2').hidden=!lbOnline();
  if(!quiet)m.textContent='Loading the board…';
  lbCall('getBoard',[cls],b=>{if(!b||!b.ok){m.textContent=b&&b.msg||'The board did not load.';return}LB.b=b;if(b.par)PAR_MIN=Object.assign(PAR_MIN,b.par);if(b.rules)LBRULES=Object.assign(LBRULES,b.rules);m.textContent=`Class ${b.code} · updated ${new Date(b.updated).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`;lbDraw()},e=>{m.textContent='No connection to the board. Check your internet, then tap Refresh.'})}
 function lbTabs(){return`<button class="lbt" data-lbt="0" aria-selected="${LB.tab===0}">Overall</button>`+LBLV.map(l=>`<button class="lbt" data-lbt="${l}" aria-selected="${LB.tab===l}">L${l} ${esc(LBSHORT[l])}</button>`).join('')}
-function lbDraw(){$('lbtabs').innerHTML=lbTabs();const b=LB.b,me=nkey(getName()),inst=!!LB.info,mine=LB.cls===lbCls();
+function lbDraw(){$('lbtabs').innerHTML=lbTabs();const b=LB.b,me=nkey(lbName()),inst=!!LB.info,mine=LB.cls===lbCls();
  const sub=$('lbsub'),pod=$('lbpod'),tb=$('lbtbl'),my=$('lbmine');
  if(!b){sub.textContent='';pod.innerHTML='';tb.innerHTML='';my.hidden=true;return}
  const tag=(e)=>(mine&&e.key===me?'<span class="lbtag you">You</span>':'')+(e.mode==='Guided'?'<span class="lbtag">Guided</span>':'')+(e.crit?`<span class="lbtag cap" title="${esc(e.crit)}">Capped</span>`:'');
@@ -2352,7 +2529,7 @@ function lbDraw(){$('lbtabs').innerHTML=lbTabs();const b=LB.b,me=nkey(getName())
   pod.innerHTML=lbPod(L.slice(0,3).map(e=>[e.name,`${e.total} / ${LBLV.length*100} · ${clock(e.sec)}`]));
   tb.innerHTML=L.length?`<table class="lbtab"><thead><tr><th>Rank</th><th>Name</th><th>Total</th><th class="nar">Total time</th><th>Levels</th>${inst?'<th></th>':''}</tr></thead><tbody>${L.map((e,i)=>`<tr class="${mine&&e.key===me?'me':''}"><td class="rk">${i+1}</td><td>${esc(e.name)}${tag(e)}</td><td class="sc"><b>${e.total}</b>${bar(e.total,LBLV.length*100)}</td><td class="nar">${clock(e.sec)}</td><td>${e.n} of ${LBLV.length}</td>${x(e.key)}</tr>`).join('')}</tbody></table>`:'<p>No runs posted yet. Finish any level from 2 to 11 to get on the board.</p>';
   const mm=mine&&L.findIndex(e=>e.key===me);
-  if(mine&&me&&mm>=0){my.hidden=false;my.innerHTML=`<h3>${esc(getName())}: #${mm+1} overall</h3><div class="lbkv">${LBLV.map(l=>{const e=(b.levels[l]||[]).find(e=>e.key===me);return`<span>L${l} ${esc(LBSHORT[l])}</span><b>${e?e.score:'–'}</b>`}).join('')}<span class="tot">Total</span><b class="tot">${L[mm].total} / ${LBLV.length*100}</b></div>`}else my.hidden=true}
+  if(mine&&me&&mm>=0){my.hidden=false;my.innerHTML=`<h3>${esc(lbName())}: #${mm+1} overall</h3><div class="lbkv">${LBLV.map(l=>{const e=(b.levels[l]||[]).find(e=>e.key===me);return`<span>L${l} ${esc(LBSHORT[l])}</span><b>${e?e.score:'–'}</b>`}).join('')}<span class="tot">Total</span><b class="tot">${L[mm].total} / ${LBLV.length*100}</b></div>`}else my.hidden=true}
  else{const lv=LB.tab,L=b.levels[lv]||[],p=PAR_MIN[lv],pt=typeof p==='object'?Object.entries(p).map(([k,v])=>`${LBCOND[k]||k} ${v}:00`).join(', '):`${p}:00`;
   sub.textContent=`Level ${lv}: ${LEVELS[lv-1].t}. Par ${pt} job time. Best run per student.`;
   pod.innerHTML=lbPod(L.slice(0,3).map(e=>[e.name,`${e.score} · ${clock(e.sec)}`]));
@@ -2401,7 +2578,7 @@ $('jgo').onclick=lbJoinGo;$('jx').onclick=()=>{$('joindlg').hidden=true;LB.joinC
 $('lbb').hidden=!lbOnline();// v11.56: no sheet address, no board button
 if(lbOnline()){lbEv('open',`${innerWidth}×${innerHeight} ${/iPhone|Android.+Mobile/.test(navigator.userAgent)?'phone':/iPad|Android|Tablet/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'tablet':'computer'}${lbJoined()?'':' (not joined)'}`,true);if(!lbJoined()&&(prog()[1]||0)>0&&!(Date.now()-(+lbGet('rb_lbskip')||0)<864e5))setTimeout(()=>lbJoin(),400)}
 
-window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,get FR(){return FR}};
+window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,PG,pgNow,pgPut,pgMerge,pgSync,pgTouch,pgStamp,pgLine,saveProg,lbName,lbJoined,lbJoin,lbOpen,lvOpen,LS,LSset,progCode,progLoad,track,WHYQ,get FR(){return FR}};
 // v11.56: until level 1 is passed, every visit opens on one card with one main button, over the opening purge or the tour.
 // After that, Levels opens with Continue until every level is passed.
 {const P=prog(),any=LEVELS.some(L=>P[L.id]>0),left=LEVELS.some(L=>!(P[L.id]>0));
@@ -2411,6 +2588,7 @@ window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){r
  else{newJob();if(left){$('tagd').hidden=true;if(PHONE())drawer(false);lvOpen();const d=document.querySelector('#levels>div');if(d)d.scrollTop=0;const c=$('lvcont')||$('lvx');c.focus({preventScroll:true})}}
  LSset('rb24tour',1)}
 requestAnimationFrame(loop);
+pgStart();
 }
 </script>
 <div id="bust" hidden role="alertdialog" aria-modal="true" aria-labelledby="bsay" tabindex="-1">
