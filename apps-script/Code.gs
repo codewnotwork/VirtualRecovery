@@ -108,7 +108,7 @@ function doPost(e) {
 function doGet() {
   var ready = false;
   try { ready = !!ss_(); } catch (e) {}
-  return json_({ ok: true, service: 'Recovery Bench leaderboard', script: '11.59', savesProgress: true, sheet: ready ? 'connected' : 'not connected: run setup()',
+  return json_({ ok: true, service: 'Recovery Bench leaderboard', script: '11.60', savesProgress: true, sheet: ready ? 'connected' : 'not connected: run setup()',
     passcode: PropertiesService.getScriptProperties().getProperty('INSTRUCTOR_CODE') ? 'set' : 'not set' });
 }
 
@@ -152,6 +152,9 @@ function postRun(r) {
   if (/checkoff/i.test(String(r.mode))) return { ok: false, msg: 'Checkoff runs don\'t post to the board.' };
   var codes = classCodes_();
   if (codes.length && codes.indexOf(code) < 0) return { ok: false, msg: 'That class code isn\'t on the list.' };
+  // 11.60: a run played offline arrives later. ago = milliseconds since it was played (a count, so a wrong phone clock doesn't matter).
+  var ago = Number(r.ago), played = new Date(Date.now() - (ago > 0 && ago < 400 * 864e5 ? ago : 0));
+  if (played.getTime() < (Number(PropertiesService.getScriptProperties().getProperty('RESET_' + code)) || 0)) return { ok: false, msg: 'That run is from before this class was reset' };
   var run = {
     level: level, cond: String(r.cond || '').slice(0, 12),
     right: clampInt_(r.right, 0, 199), graded: clampInt_(r.graded, 1, 199),
@@ -161,10 +164,15 @@ function postRun(r) {
   };
   if (run.right > run.graded) run.right = run.graded;
   var s = score_(run), key = nameKey_(name);
-  var row = [new Date(), code, name, key, level, LEVEL_NAMES[level], run.guided ? 'Guided' : 'Practice', cleanText_(r.trainer, 80),
+  var row = [played, code, name, key, level, LEVEL_NAMES[level], run.guided ? 'Guided' : 'Practice', cleanText_(r.trainer, 80),
     s.score, s.acc, run.right, run.graded, run.crit ? cleanText_(run.crit, 200) : '', run.hints, run.undos, run.sec, clock_(run.sec),
     s.par, s.pen, cleanText_(r.dev, 16), cleanText_(r.sid, 16), cleanText_(r.ver, 8), ''];
-  withLock_(function () { sheet_('Runs').appendRow(row); });
+  // The game sends a run again when it never got the answer. The same run from the same visit is only saved once.
+  var same = ['Class', 'Name key', 'Level', 'Right', 'Graded', 'Hints', 'Undos', 'Time (s)', 'Device', 'Session'];
+  withLock_(function () {
+    var again = row[R['Session']] && rows_('Runs').some(function (o) { return same.every(function (h) { return String(o[R[h]]) === String(row[R[h]]); }); });
+    if (!again) sheet_('Runs').appendRow(row);
+  });
   CacheService.getScriptCache().remove('board:' + code);
   var b = board_(code), list = b.levels[level] || [], rank = 0, best = null;
   for (var i = 0; i < list.length; i++) if (list[i].key === key) { rank = i + 1; best = list[i]; break; }

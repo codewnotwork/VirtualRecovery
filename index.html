@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Bench v11.59</title>
+<title>Recovery Bench v11.60</title>
 <meta name="claude:search" content="Recovery Bench, a browser game for practicing refrigerant recovery on a virtual bench. Students hook up hoses, a manifold, a recovery machine and a cylinder, purge the hoses, recover the charge to 0 in. Hg and shut down, through 12 levels. A training simulator with drawn gauges, valves and trainer or A/C equipment.">
 <meta name="theme-color" content="#1C2023">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recovery">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -308,6 +311,8 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 .lbl>b{font-size:18px}
 .lbuse td{font-size:14px}
 @media(max-width:640px){.lbtab .nar{display:none}.lbbar{display:none}.pod{grid-template-columns:repeat(3,1fr)}}
+/* v11.60: Save for offline, in Levels */
+.offl{margin:8px 0;line-height:1.45}.offl button{margin:0 0 4px}.offl summary{cursor:pointer;font-weight:600;padding:8px 0}.offok{color:var(--ok)}.offbad{color:var(--bad)}
 /* v51: Debugging's v50 phone items */
 .tray .chip{white-space:nowrap}
 @media(max-width:440px) and (orientation:portrait){header h1{font-size:13px!important;line-height:1!important;white-space:normal!important;width:min-content}header h1 small{display:none}}
@@ -354,7 +359,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 </head>
 <body>
 <header>
-<h1>Recovery Bench<small>v11.59</small></h1>
+<h1>Recovery Bench<small>v11.60</small></h1>
 <span id="sum"></span>
 <button id="lvb">Levels</button><button id="lbb" class="g" aria-label="Class board"><span class="wl">Board</span><span class="sl">🏆</span></button><button id="tourb" class="g"><span class="wl">How to use</span><span class="sl">Help</span></button><button id="sgb" class="g"><span class="wl">Study guide</span><span class="sl">Guide</span></button>
 <button id="setb"><span class="wl">Job setup</span><span class="sl">Setup</span></button>
@@ -392,7 +397,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <label id="sal">Start at<select id="sa"><option value="beg">The beginning</option><option value="purge">Hooked up, ready to purge</option><option value="shut">Recovered to 0 in. Hg, ready to wait, watch and shut down</option><option value="n2">Recovered and shut down, ready to break the vacuum with nitrogen (leak job)</option></select></label>
 <label id="tcl">Tool checks<select id="tc"><option value="off">Off</option><option value="on">On: check your tools first (1 job in 4 has a bad tool)</option></select></label>
 <label>Mode<select id="md"><option value="guided">Guided (highlights each step, Undo, pauses on big mistakes)</option><option value="practice" selected>Practice (checklist, labels and readouts)</option><option value="checkoff">Checkoff (no help)</option></select></label>
-<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="59-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
+<div class="jcode"><label>Job code (the same code gives the same job on any device)<input id="jcin" type="text" autocomplete="off" spellcheck="false" placeholder="60-10000000-1A2B3C-XY"></label><div class="row"><button class="g" id="jcgo">Start the job in this code</button><button class="g" id="jcmk" hidden>Make a code from these settings</button></div><p class="small" id="jccur" style="margin:0"></p></div>
 <label>Your name (goes on the score report)<input id="nm" type="text" autocomplete="name"></label>
 <p id="sterr" class="small" style="margin:0;color:var(--bad)" aria-live="polite"></p>
 <div class="row"><button id="newb">Start new job</button><button id="setx" class="g">Close</button></div>
@@ -409,7 +414,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <p class="small" style="margin:0 0 6px">Pass a level to open the next. ★ pass, ★★ every item right, ★★★ also no Guided help, hints or undos.</p>
 <div class="row" style="align-items:end"><label class="small">Help on levels 1 to 11<select id="lvhelp"><option value="std">Guided on 1 to 5 and 9, Practice on the rest</option><option value="guided">Guided on every level</option><option value="practice">Practice on every level</option></select></label><label class="small">Your name<input id="lvnm" type="text" autocomplete="name"></label></div>
 <p id="lvmsg" class="small" style="margin:4px 0 0;color:var(--bad)" aria-live="polite"></p>
-<div id="lvstat"></div><p class="small" id="lvsave" style="margin:8px 0" aria-live="polite">Your progress is saved in this browser.</p><div id="lvgrid" class="lvgrid"></div></div></div>
+<div id="lvstat"></div><p class="small" id="lvsave" style="margin:8px 0" aria-live="polite">Your progress is saved in this browser.</p><p class="small" id="lvwait" style="margin:8px 0" aria-live="polite" hidden></p><div class="small offl" id="offl" aria-live="polite" hidden></div><div id="lvgrid" class="lvgrid"></div></div></div>
 
 <div class="dlg" id="ordd" hidden><div role="dialog" aria-label="Put the steps in order" class="sg" id="ordc"></div></div>
 <div class="ov" id="predov" hidden role="dialog" aria-label="Predict the wait-and-watch"></div><div class="dlg" id="tagd" hidden><div role="dialog" aria-label="Job tag" class="tagcard" id="tagcard"></div></div>
@@ -444,6 +449,7 @@ a.lbbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
 <li><b>Don't vent.</b> If your mistakes vent 10% of the system's charge (never less than 1 oz), the EPA shows up and the job ends BUSTED. Purging doesn't count. The scene can't be skipped. Then tap Try again, same job, right at the top of the debrief.</li>
 <li><b>Finish job</b> scores it. The debrief opens short: the result, the two things to fix first and the buttons. Show the full debrief opens the numbers, the graph and every item. Try again, same job gives you the exact same job again.</li>
 <li><b>Phones and tablets:</b> a phone works upright or sideways. A tablet shows the full desktop bench. Android phones have a full screen button (⛶) at the top. On an iPhone, use Share, then Add to Home Screen, and open the game from its icon. That copy keeps its own progress, so copy your code from My progress first and paste it in there.</li>
+<li id="offhow" hidden><b>Playing without internet:</b> on the Levels screen, tap Save for offline while you have internet. The game then opens without it. Scores and progress you earn offline are saved on your device, and they go to your class the next time you play with internet.</li>
 </ol>
 </div></div>
 
@@ -1498,7 +1504,7 @@ function showRes(){
  const gr=!R.drill&&!R.tour&&G.hist.length>1?`<div class="sec"><h3>The whole job <span class="small"><span style="color:#1f6fd1">━ System pressure</span> · <span style="color:#2e7d32">━ In the cylinder</span></span></h3><svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block">${graphSvg(600,170,true)}</svg></div>`:'';
  // v11.56: on the first four levels a pass shows the result and Next level, with the other buttons folded
  const FOLD=!!(R.lv&&R.lv.pass&&G.level<=4&&!G.retry);
- el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.59)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
+ el.innerHTML=`<h2>${V}${BST}${R.drill?'Hook-up drill':R.tour?'Bench tour':'Debrief'}: ${ok} / ${its.length} <span class="small">(Recovery Bench v11.60)</span></h2>${R.lv?`<div class="lvban"><b>Level ${G.level}: ${esc(LEVELS[G.level-1].t)}</b>${G.attempt?` <span class="small">Attempt ${G.attempt}</span>`:''} <span>${R.lv.pass?'Passed':R.tour?'Not finished':'Not passed yet'}</span> <span class="st" aria-label="${R.lv.stars} of 3 stars">${'★'.repeat(R.lv.stars)}${'☆'.repeat(3-R.lv.stars)}</span>${R.lv.stars>0&&R.lv.stars<3&&!R.tour?`<span class="small">${R.lv.stars===1?'Get every item right for 2 stars.':'Get every item right with no Guided help, hints or undos for 3 stars.'}</span>`:''}<span class="grow"></span>${R.lv.pass&&G.level<LEVELS.length?'<button id="lvnext">Next level</button>':''}${!R.lv.pass&&!BB?`<button id="lvtry">${R.tour?'Finish the tour':'Try again, same job'}</button>`:''}<button class="g" id="lvlist">Levels</button></div>`:''}<div id="lbline"></div>${BX}${R.drill||R.tour?body:BB?'':SUM+XL}${Q3B}${t2}${FOLD?'<details class="full"><summary>Try again, copy your score report, or rate this level</summary>':''}
  <div class="row" style="margin-top:12px"><label class="small">Your name<input id="who" type="text" autocomplete="name" placeholder="Your name"></label>${G.retry?'':'<button id="cp">Copy score report</button>'}<button class="g" id="same">Try again, same job</button>${RT?`<button class="g" id="rtry">${RT.l}</button>`:''}<button class="g" id="again">New job</button><button class="g" id="rback">Back to the bench</button><span id="cpm" class="small"></span></div>${FOLD?'':WHY}${G.level&&!R.tour?`<div class="fbk" id="fbk"><span class="small"><b>How was this level?</b></span>${[['easy','Too easy'],['ok','About right'],['hard','Too hard']].map(([k,t])=>`<button class="g${G.fb&&G.fb.r===k?' on':''}" data-fb="${k}">${t}</button>`).join('')}<input id="fbt" type="text" maxlength="200" placeholder="What confused you? (optional)" value="${esc(G.fb&&G.fb.t||'')}"><span class="small" id="fbm" aria-live="polite"></span></div>`:''}${FOLD?'</details>'+WHY:''}<details class="full"><summary>Show the full debrief: ${R.drill||R.tour?'':'job numbers, the graph and '}all ${its.length} items</summary>${R.drill||R.tour?'':body}${gr}${MGtop?'':MG0}${XR}${cats.map(([c,l])=>sec(c,l)).join('')}</details>`;el.scrollTop=0;
  $('who').value=$('nm').value.trim();try{lbAfter()}catch(e){console.error(e)}
  {const save=()=>{const L=LS('rb49fb',[]);G.fb.id=G.fb.id||Date.now();const e={lv:G.level,r:G.fb.r||'',t:G.fb.t||'',d:G.fb.id},i=L.findIndex(x=>x.d===e.d);if(i>=0)L[i]=e;else L.push(e);LSset('rb49fb',L.slice(-30))};
@@ -1509,7 +1515,7 @@ function showRes(){
  if(WQ)document.querySelectorAll('#why [data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;{const m=whyMem();m[WQ.k]=WQ.c[i][1]?'ok':'miss';LSset('rb46why',m);pgStamp('why:'+WQ.k);pgTouch()}document.querySelectorAll('#why [data-w]').forEach((x,j)=>{x.disabled=true;if(WQ.c[j][1])x.classList.add('wok');else if(j===i)x.classList.add('wno')});const e=$('whye');e.hidden=false;e.textContent=(WQ.c[i][1]?'Right. ':'Not quite. ')+WQ.e});
  if($('xrb'))$('xrb').onclick=()=>xrPlay($('xrv'));if($('xrb2'))$('xrb2').onclick=()=>xrPlay($('xrv2'));
  const rep=()=>{const who=$('who').value.trim()||'(no name)',miss=its.filter(i=>!i.ok&&!i.na).map(i=>i.h),na=its.filter(i=>i.na).map(i=>i.h);
-  const body=`Recovery Bench v11.59 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
+  const body=`Recovery Bench v11.60 score report\nStudent: ${who}\nDate: ${new Date().toLocaleDateString()}\nMode: ${modeName()} | ${jobName()}${G.level?`\nLevel: ${G.level} ${LEVELS[G.level-1].t} | Stars ${R.lv?R.lv.stars:0}/3${G.attempt?` | Attempt ${G.attempt}`:''}`:''}\nHelp used: ${G.mode==='guided'?'Guided, ':''}${G.hints} hint${G.hints===1?'':'s'}, ${G.undos} undo${G.undos===1?'':'s'}${G.mode==='practice'&&G.level>=10&&G.jt==='full'?`, ${G.peeks||0} checklist peek${G.peeks===1?'':'s'}`:''}\n${G.tc?`Tool checks: on${G.tf?' (bad tool '+(G.tfFixed?'found and fixed':'missed')+')':''}\n`:''}Stage: ${beg()?'Beginner':np()?'1 (no self-purge)':'2 (self-purge)'} | Port setup ${G.ps} | ${G.name}\nJob code: ${G.code}\nResult: ${R.pass?'PASS':'NOT YET'}${G.busted&&!R.drill&&!R.tour?`\nBUSTED: mistakes vented ${G.busted.oz} oz (${G.busted.pct}% of the charge; the line is ${G.busted.line} oz)`:''}\nScore: ${ok}/${its.length} (${cats.map(([c,l])=>`${c} ${l.filter(i=>i.ok).length}/${l.length}`).join(', ')})\n${R.drill?`Drill time ${clock(R.t)}`:`Recovered ${fmtC(Math.min(G.charge,Math.max(0,R.recov)))} of ${fmtC(G.charge)} | Vented ${r2(G.vent)} oz | Time ${clock(G.t)}`}\nMissed: ${miss.join('; ')||'none'}${na.length?`\nNot attempted: ${na.join('; ')}`:''}${G.fb&&(G.fb.r||G.fb.t)?`\nStudent rating: ${({easy:'too easy',ok:'about right',hard:'too hard'})[G.fb.r]||'none'}${G.fb.t?` | "${G.fb.t.replace(/\s+/g,' ')}"`:''}`:''}`;return body+'\nCode: '+vcode(body)};
  if($('cp'))$('cp').onclick=()=>navigator.clipboard.writeText(rep()).then(()=>$('cpm').textContent='Copied. Paste it wherever your instructor collects score reports.',()=>$('cpm').textContent='Copy blocked. Select the debrief text and copy it by hand.');
  if($('lvnext'))$('lvnext').onclick=()=>startLevel(G.level+1);if($('lvlist'))$('lvlist').onclick=lvOpen;if($('lvtry'))$('lvtry').onclick=()=>R.tour?startLevel(1):$('same').click();
  $('again').onclick=()=>{newJob(G.level?{sel:G.sel,level:G.level}:{});scrollTo({top:0,behavior:'smooth'})};$('same').onclick=()=>{newJob({seed:G.seed,sel:G.sel,level:G.level,same:true,prev:prevOf(R)});scrollTo({top:0,behavior:'smooth'})};if($('bsame')){$('bsame').onclick=()=>$('same').click();$('bnew').onclick=()=>$('again').click();if($('blv'))$('blv').onclick=()=>{const b=$('lvlist');if(b)b.click()};el.scrollTop=0;setTimeout(()=>{const b=$('bsame');if(b)b.focus()},30)}$('rback').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'})};el.scrollIntoView({behavior:'smooth'})}
@@ -1581,10 +1587,10 @@ function xrPlay(el){const X=G.xr;if(!X||!el)return;const fr=X.fr,n=fr.length,pic
  const A=el.querySelector('.xrA');A.innerHTML=xrFrame(L[0],560);xrPlay.iv=setInterval(()=>{i++;if(i>=L.length||!document.body.contains(A)){clearInterval(xrPlay.iv);return}A.innerHTML=xrFrame(L[i],560)},dt)}
 
 // v43: class job code = iteration number, settings and seed. The same code builds the same job on any device running this version.
-const CODEV='59',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
+const CODEV='60',CK={st:['beg','np','sp','rnd'],ps:['A','B','C','R'],sy:['trainer','ac','R'],jt:['full','drill','fault','tour'],sa:['beg','purge','shut','n2'],tc:['off','on'],cond:['rnd','dry','oil'],lk:['any','no','yes']};
 function jobCode(sel,seed){const d=Object.keys(CK).map(k=>Math.max(0,CK[k].indexOf(sel[k]??CK[k][0]))).join(''),body=d+'-'+(seed>>>0).toString(36).toUpperCase();return`${CODEV}-${body}-${vcode(body,'rb43code').slice(0,2)}`}
 function readCode(t){const m=String(t).trim().toUpperCase().replace(/\s+/g,'').match(/^(\d+)-(\d{8})-([0-9A-Z]+)-([0-9A-Z]{2})$/);
- if(!m)return{err:'That doesn\'t look like a job code. A code looks like 59-10000000-1A2B3C-XY.'};
+ if(!m)return{err:'That doesn\'t look like a job code. A code looks like 60-10000000-1A2B3C-XY.'};
  if(m[1]!==CODEV)return{err:`That code was made in build ${m[1]} of Recovery Bench, and this is build ${CODEV}. A code only works in the version that made it, so ask for a new one.`};
  const body=m[2]+'-'+m[3];if(vcode(body,'rb43code').slice(0,2)!==m[4])return{err:'That code has a typo in it. Check it and try again.'};
  const sel={};let bad=false;Object.keys(CK).forEach((k,i)=>{const v=CK[k][+m[2][i]];if(v===undefined)bad=true;sel[k]=v});if(bad)return{err:'That code has a typo in it. Check it and try again.'};
@@ -2235,7 +2241,7 @@ function flowMarks(){const hf=G.hf||{},now=G.t||0,dt=Math.max(1e-6,now-(G.hfT??n
 /* ---------- Debugging menu ---------- */
 const logHtml=()=>G.log.map(l=>`<div class="${l.c}"><span class="num" style="color:var(--mute)">${clock(l.at||0)}</span> ${esc(l.t)}</div>`).join('');
 function dbgState(){if(!G)return'No job.';const r=v=>typeof v==='number'?Math.round(v*1e4)/1e4:v,J=o=>{try{return JSON.stringify(o,(k,v)=>typeof v==='number'?r(v):v)}catch(e){return String(e)}};const m=G.mac,c=G.cyl,L=[];
- L.push(`Recovery Bench v11.59 debug | ${new Date().toLocaleString()}`);
+ L.push(`Recovery Bench v11.60 debug | ${new Date().toLocaleString()}`);
  L.push(`Screen ${innerWidth}x${innerHeight} @${devicePixelRatio} | reduced motion ${matchMedia('(prefers-reduced-motion: reduce)').matches} | ${navigator.userAgent}`);
  L.push(`JOB: ${jobName()} | ${modeName()} | setup ${G.ps} | ${G.sk} | type ${G.jt} | start ${G.sa} | cond ${G.cond} | level ${G.level||'-'} | seed ${G.seed} | charge ${r(G.charge*16)} oz | name ${G.name}`);
  L.push(`Time ${clock(G.t)} (${r(G.t)} s) | speed ${speed}${auto?' auto':''} | paused ${!!G.paused} | done ${!!G.done} | acts ${G.acts} | undos ${G.undos||0}`);
@@ -2425,7 +2431,6 @@ function pgCardRead(t){const m=String(t).trim().match(/^[^.]*\.([\w-]+)\.([0-9A-
 function pgAdopt([id,key,nm]){const prev=pgPrev();if(prev&&prev!==id)pgSwitch(id);pgSet('rb_pgid',id);pgSet('rb_pgkey',key);pgSet('rb_pgnm',nm);pgSet('rb_pgsig','');setName(nm);lbSet('rb_lbclass',id.split('|')[0]);PG.on=null;PG.fail=0;lbWho()}
 
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pgSync()});
-addEventListener('online',()=>{if(PG.fail)pgSync(true)});
 /* at the end of start-up: catch up with the Sheet. Joined before the script could save progress: start saving now, unless the name
    is taken (then the line in Levels has a button). Not joined: ask whether the script can save progress at all. */
 function pgStart(){pgLine();if(!lbOnline())return;const wait=Math.random()*2000;if(pgGet('rb_pgkey')){setTimeout(()=>pgSync(true),wait);return}
@@ -2467,8 +2472,11 @@ const lbJob=()=>!G?0:Math.round((G.fr&&FR&&FR.acc?FR.acc.t:0)+(G.t||0));
 function lbWhat(){if(!G)return'';return G.level?`Level ${G.level} ${LEVELS[G.level-1].t}`:`Own job: ${jobName().toLowerCase()}`}
 function lbWhere(){if(!G)return'';let a='';try{if(G.jt==='tour')a=`found ${G.tour.i} of ${G.tour.list.length} parts`;else if(G.jt==='fault')a=G.fr?`fault ${G.fr} of 3`:'fault job';else{const cl=steps(),d=cl.filter(c=>c[1]);a=d.length?`${d.length} of ${cl.length} checklist steps done (last: ${d[d.length-1][0]})`:'no checklist steps done yet'}}catch(e){}
  let nx='';try{if(!G.done){const c=coach();if(c&&c.txt)nx=c.txt}}catch(e){}return a+(nx?`. Next step was: ${nx}`:'')}
-function lbEv(ev,detail,now){if(!lbOnline())return;LB.q.push({t:Date.now(),sid:LB.sid,dev:LB.dev,name:lbName(),cls:lbCls(),ev,level:G&&G.level||'',mode:G&&ev!=='open'&&ev!=='join'&&ev!=='board'?lbMode():'',job:G&&ev!=='open'?lbJob():0,detail:String(detail||'').slice(0,400),ver:CODEV});if(LB.q.length>300)LB.q.splice(0,LB.q.length-300);if(now)lbFlush()}
-function lbFlush(){if(LB.busy||!LB.q.length||!lbOnline())return;const b=LB.q.splice(0,100);LB.busy=true;lbCall('logEvents',[b],()=>{LB.busy=false;if(LB.q.length)lbFlush()},()=>{LB.busy=false;LB.q=b.concat(LB.q).slice(-300)})}
+function lbEv(ev,detail,now){if(!lbOnline())return;LB.q.push({t:Date.now(),sid:LB.sid,dev:LB.dev,name:lbName(),cls:lbCls(),ev,level:G&&G.level||'',mode:G&&ev!=='open'&&ev!=='join'&&ev!=='board'?lbMode():'',job:G&&ev!=='open'?lbJob():0,detail:String(detail||'').slice(0,400),ver:CODEV});if(LB.q.length>300)LB.q.splice(0,LB.q.length-300);lbKeep();if(now)lbFlush()}
+/* v11.60: usage events from offline play wait in rb_lbev, so they aren't lost when the game is closed. Online, nothing is stored. */
+function lbKeep(){const off=LB.evBad||navigator.onLine===false,q=(LB.fly||[]).concat(LB.q);/* fly = the batch being sent now */if(off&&q.length)pgSet('rb_lbev',JSON.stringify(q.slice(-300)));else if(pgGet('rb_lbev'))pgSet('rb_lbev','')}
+function lbFlush(){if(LB.busy||!LB.q.length||!lbOnline()||navigator.onLine===false)return;const b=LB.q.splice(0,100);LB.busy=true;LB.fly=b;lbCall('logEvents',[b],()=>{LB.busy=false;LB.fly=null;LB.evBad=false;lbKeep();if(LB.q.length)lbFlush()},()=>{LB.busy=false;LB.fly=null;LB.evBad=true;LB.q=b.concat(LB.q).slice(-300);lbKeep()})}
+try{const q=JSON.parse(pgGet('rb_lbev')||'[]');if(Array.isArray(q))LB.q=q}catch(e){}
 setInterval(lbFlush,20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lbEv('left',G&&G.started&&!G.done?`Left the game during ${lbWhat()}: ${lbWhere()}`:'Left the game (no job in progress)',true)}else lbEv('back','',false)});
 /* called by act() on the first move of a job */
@@ -2499,16 +2507,38 @@ function lbAfter(){const el=$('lbline');if(!G||!G.res||G.lbDone)return;G.lbDone=
  if(!elig){el.innerHTML=`<div class="lbl">${head}<div class="small">Only Levels 2 to 11 post to the class board.</div></div>`;return}
  if(!lbJoined()){LB.pending=r;el.innerHTML=`<div class="lbl">${head}<div class="row" style="margin-top:6px"><button id="lbjp">Join the class board and post this</button></div></div>`;$('lbjp').onclick=()=>lbJoin(()=>{lbPost(LB.pending);LB.pending=null});return}
  lbPost(r)}
+/* v11.60: a finished run waits in rb_lbq, on this device, until the Sheet has it. No internet, a dropped connection or a closed
+   game can't lose it. It keeps the name and class it was earned under. */
+const LBQ={busy:false,fail:0,t:null,show:''};
+function lbqAll(){try{const q=JSON.parse(pgGet('rb_lbq')||'[]');return Array.isArray(q)?q.filter(r=>r&&r.id):[]}catch(e){return[]}}
+function lbqSet(q){pgSet('rb_lbq',JSON.stringify(q.slice(-200)));offLine()}
 function lbPost(r){const el=$('lbline');if(!r)return;r.name=lbName();r.cls=lbCls();const s=lbScore(r),head=`<b>Board score ${s.score}</b> <span class="small">out of 100</span><div class="small">${esc(lbBreak(r,s))}</div>`;
+ r.id=Math.random().toString(36).slice(2,12);r.at=Date.now();LBQ.show=r.id;
  if(el)el.innerHTML=`<div class="lbl">${head}<div class="small" id="lbps">Posting to the ${esc(r.cls)} board…</div></div>`;
- const done=x=>{const m=$('lbps');if(!m)return;if(!x||!x.ok){m.innerHTML=`Not posted: ${esc(x&&x.msg||'the board did not answer')}. <button class="g" id="lbretry">Try again</button>`;$('lbretry').onclick=()=>lbPost(r);return}
-  m.innerHTML=`Posted to ${esc(r.cls)}${x.score!==s.score?` (official score ${x.score})`:''}: you're <b>#${x.rank} of ${x.of}</b> on Level ${x.level}${x.best>x.score?`. Your best here is still ${x.best}`:x.newBest&&x.of>0?'. That\'s your best here':''}. <button class="g" id="lbsee">See the board</button>`;$('lbsee').onclick=()=>lbOpen(r.level)};
- lbCall('postRun',[r],done,e=>done({ok:false,msg:e&&e.message||'no connection'}))}
+ lbqSet(lbqAll().concat(r));lbqSend()}
+/* what the debrief says about the run it shows. Runs from earlier jobs post without a word. */
+function lbqSay(r,x){const m=$('lbps'),s=lbScore(r);if(!m||LBQ.show!==r.id)return;
+ if(!x){m.innerHTML=`Not posted yet. Your score is saved on this device, and it posts to the ${esc(r.cls)} board by itself when you have internet. <button class="g" id="lbretry">Try again</button>`;$('lbretry').onclick=()=>{m.textContent=`Posting to the ${r.cls} board…`;lbqSend()};return}
+ if(!x.ok){m.innerHTML=`Not posted: ${esc(x.msg||'the board did not answer')}. <button class="g" id="lbretry">Try again</button>`;$('lbretry').onclick=()=>lbPost(r);return}
+ m.innerHTML=`Posted to ${esc(r.cls)}${x.score!==s.score?` (official score ${x.score})`:''}: you're <b>#${x.rank} of ${x.of}</b> on Level ${x.level}${x.best>x.score?`. Your best here is still ${x.best}`:x.newBest&&x.of>0?'. That\'s your best here':''}. <button class="g" id="lbsee">See the board</button>`;$('lbsee').onclick=()=>lbOpen(r.level)}
+/* Sends waiting runs one at a time, the one on screen first. Only one tab sends at once, where the browser can tell. */
+function lbqSend(){clearTimeout(LBQ.t);if(LBQ.busy||!lbOnline()||!lbqAll().length)return;LBQ.busy=true;
+ const go=lock=>new Promise(done=>{if(!lock){done('wait');return}
+  const next=()=>{const q=lbqAll(),r=q.find(r=>r.id===LBQ.show)||q[0];if(!r){done('');return}
+   // ago, not a date: a phone with the wrong time still gets the right day
+   lbCall('postRun',[Object.assign({},r,{ago:Math.max(0,Date.now()-r.at)})],x=>{if(!x){lbqSay(r);done('bad');return}LBQ.fail=0;lbqSet(lbqAll().filter(o=>o.id!==r.id));lbqSay(r,x);next()},
+    ()=>{lbqSay(r);const q=lbqAll();if(q.some(o=>o.id===r.id))lbqSet(q.filter(o=>o.id!==r.id).concat(r));/* to the back, so one bad run can't block the rest */done('bad')})};
+  next()});
+ (navigator.locks?navigator.locks.request('rb_lbq',{ifAvailable:true},go):go(true)).catch(()=>'bad').then(end=>{LBQ.busy=false;if(end==='bad')LBQ.fail++;
+  if(lbqAll().length)LBQ.t=setTimeout(lbqSend,end?Math.min(300000,10000*2**LBQ.fail)*(.8+Math.random()*.4):0)})}
+/* back online, or back in the game: send everything that waited */
+function lbBack(){if(navigator.onLine===false)return;LBQ.fail=0;lbqSend();lbFlush();if(PG.fail)pgSync(true)}
+addEventListener('online',lbBack);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lbBack()});
 /* join: name + class code, checked by the sheet */
 function lbJoin(cb){LB.joinCb=cb||null;$('jnm').value=lbName();$('jcl').value=lbCls();$('jerr').textContent='';$('jgo').disabled=false;$('joindlg').hidden=false;setTimeout(()=>($('jnm').value?$('jcl'):$('jnm')).focus(),30)}
 function lbJoinGo(){const n=$('jnm').value.trim(),c=$('jcl').value.trim();if(!n){$('jerr').textContent='Type the name you want on the board.';$('jnm').focus();return}if(!c){$('jerr').textContent='Type the class code your instructor gave you.';$('jcl').focus();return}
  pgJoin(n,c)}
-function lbJoinDone(x){const was=getName();setName(x.name);lbSet('rb_lbclass',x.code);lbSet('rb_lbskip','');$('jerr').textContent='';$('joindlg').hidden=true;lbEv('join',was&&nkey(was)!==nkey(x.name)?`Changed name from ${was} to ${x.name}, class ${x.code}`:`Joined ${x.code} as ${x.name}`,true);lbWho();pgLine();const cb=LB.joinCb;LB.joinCb=null;if(cb)cb()}
+function lbJoinDone(x){const was=getName();setName(x.name);lbSet('rb_lbclass',x.code);lbSet('rb_lbskip','');$('jerr').textContent='';$('joindlg').hidden=true;lbEv('join',was&&nkey(was)!==nkey(x.name)?`Changed name from ${was} to ${x.name}, class ${x.code}`:`Joined ${x.code} as ${x.name}`,true);lbWho();pgLine();offLine();const cb=LB.joinCb;LB.joinCb=null;if(cb)cb()}
 function lbWho(){const w=$('lbwho');if(w)w.textContent=lbJoined()?`Playing as ${lbName()} · ${lbCls()}`:'Not joined yet'}
 /* ---------- the board ---------- */
 function lbOpen(tab){$('board').hidden=false;LB.tab=tab!=null?tab:LB.tab;if(!LB.cls)LB.cls=lbCls();lbWho();lbEv('board','',false);lbInstUI();lbLoad();clearInterval(LB.timer);LB.timer=setInterval(()=>{if($('board').hidden){clearInterval(LB.timer);return}lbLoad(true)},30000)}
@@ -2576,9 +2606,35 @@ function lbUsage(){const box=$('iusage'),sel=$('iuse');if(!box)return;const c=se
 $('lbb').onclick=()=>lbOpen();$('lbx').onclick=()=>{$('board').hidden=true;clearInterval(LB.timer)};$('lbrf').onclick=()=>lbLoad();$('lbj2').onclick=()=>lbJoin(()=>{LB.cls=lbCls();lbLoad()});
 $('jgo').onclick=lbJoinGo;$('jx').onclick=()=>{$('joindlg').hidden=true;LB.joinCb=null;lbSet('rb_lbskip',String(Date.now()))};['jnm','jcl'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')lbJoinGo()});
 $('lbb').hidden=!lbOnline();// v11.56: no sheet address, no board button
-if(lbOnline()){lbEv('open',`${innerWidth}×${innerHeight} ${/iPhone|Android.+Mobile/.test(navigator.userAgent)?'phone':/iPad|Android|Tablet/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'tablet':'computer'}${lbJoined()?'':' (not joined)'}`,true);if(!lbJoined()&&(prog()[1]||0)>0&&!(Date.now()-(+lbGet('rb_lbskip')||0)<864e5))setTimeout(()=>lbJoin(),400)}
-
-window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,PG,pgNow,pgPut,pgMerge,pgSync,pgTouch,pgStamp,pgLine,saveProg,lbName,lbJoined,lbJoin,lbOpen,lvOpen,LS,LSset,progCode,progLoad,track,WHYQ,get FR(){return FR}};
+if(lbOnline()){lbEv('open',`${innerWidth}×${innerHeight} ${/iPhone|Android.+Mobile/.test(navigator.userAgent)?'phone':/iPad|Android|Tablet/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'tablet':'computer'}${lbJoined()?'':' (not joined)'}`,true);if(!lbJoined()&&navigator.onLine!==false&&(prog()[1]||0)>0&&!(Date.now()-(+lbGet('rb_lbskip')||0)<864e5))setTimeout(()=>lbJoin(),400)}
+if(lbqAll().length)setTimeout(lbqSend,Math.random()*2000);
+/* ================= v11.60: Save for offline =================
+   Only the class link can do this: build.js --site adds the manifest link there and puts sw.js beside the game. Every other copy
+   (this file on its own, a claude.ai artifact) has no manifest link, so nothing below shows or runs.
+   An iPhone Home Screen icon keeps its own storage, apart from Safari's. A copy saved in Safari doesn't reach the icon, so the
+   game saves itself whenever it's opened from an icon. */
+const OFF={st:''}; // '' not saved, 'busy', 'ok' saved, 'bad' the save failed
+const offCan=()=>!!document.querySelector('link[rel=manifest]')&&'serviceWorker'in navigator&&'caches'in window;
+const offIcon=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+const offIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+async function offHas(){const r=await navigator.serviceWorker.getRegistration();return!!(r&&r.active&&await(await caches.open('recovery-offline-1')).match(r.scope))}
+/* the worker saves the game while it installs, so once it's active the copy is there */
+function offReady(r){const w=r.installing||r.waiting;if(!w)return r.active?Promise.resolve():Promise.reject(new Error('no worker'));
+ return new Promise((ok,bad)=>{const f=()=>{if(w.state==='activated')ok();else if(w.state==='redundant')bad(new Error('install failed'))};w.addEventListener('statechange',f);f()})}
+async function offSave(asked){if(OFF.st==='busy')return;OFF.st='busy';offLine();
+ // asks the browser not to clear this site when the device runs low on space
+ if(asked&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ try{await offReady(await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}));OFF.st=await offHas()?'ok':'bad'}catch(e){OFF.st=asked?'bad':''}offLine()}
+function offLine(){const n=lbqAll().length,w=$('lvwait');w.hidden=!n;w.textContent=n?`${n===1?'1 score is':`${n} scores are`} waiting to post to your class board. ${n===1?'It posts by itself':'They post by themselves'} the next time you play with internet.`:'';
+ const e=$('offl');if(!offCan())return;e.hidden=$('offhow').hidden=false;
+ const join=lbOnline()&&!lbJoined()?' Join your class before you go offline, so your scores can post to the class board.':'';
+ const h=(OFF.st==='ok'?`<b class="offok">✓ Saved for offline.</b> The game opens without internet, from this same link${offIcon()?' or your Home Screen icon':''}. It updates itself the next time you open it with internet.${join}`:
+  OFF.st==='busy'?'Saving the game on this device…':
+  `<button class="g" id="offgo">Save for offline</button><div>${OFF.st==='bad'?'<b class="offbad">The game didn\'t save. Check your internet and try again.</b>':'This keeps a copy of the game on this device, so you can play without internet.'}</div>`)+
+  (offIos()&&!offIcon()?'<details><summary>On an iPhone or iPad, use a Home Screen copy</summary>A Home Screen copy lasts longer, because Safari can erase saved games after a week without a visit. Tap Share, then Add to Home Screen, and open the game from its icon while you have internet. That copy saves itself. It keeps its own progress, so bring your progress code from My progress.</details>':'');
+ if(e._h===h)return;e._h=h;e.innerHTML=h;if($('offgo'))$('offgo').onclick=()=>offSave(true)}
+async function offStart(){offLine();if(!offCan())return;try{if(await offHas()){OFF.st='ok';offLine()}else if(offIcon())offSave(false)}catch(e){}}
+window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){return GD},jobCode,readCode,dbgState,dbgText,menuItems,openMenu,makeCall,coach,startLevel,lvRender,levelResult,undo,tourHit,finishTour,LEVELS,TOUR,prog,tcRes,get SNAP(){return SNAP},tagShow,graphSvg,effSpeed,waiting,get auto(){return auto},set auto(v){auto=v},drawer,PHONE,TINGS,ting,get G(){return G},act,finish,tick,Pg,gross,newJob,hoseAir,checklist,dirty,drillItems,mathNow,cylSafe,introShow,LB,lbScore,parSec,lbRunData,lbAfter,lbElig,getName,setName,PG,pgNow,pgPut,pgMerge,pgSync,pgTouch,pgStamp,pgLine,saveProg,lbName,lbJoined,lbJoin,lbOpen,lvOpen,lbqAll,lbqSend,lbPost,OFF,offSave,LS,LSset,progCode,progLoad,track,WHYQ,get FR(){return FR}};
 // v11.56: until level 1 is passed, every visit opens on one card with one main button, over the opening purge or the tour.
 // After that, Levels opens with Continue until every level is passed.
 {const P=prog(),any=LEVELS.some(L=>P[L.id]>0),left=LEVELS.some(L=>!(P[L.id]>0));
@@ -2589,6 +2645,7 @@ window.__T={scn:()=>SCN,card,log,flash,finishTour,get Q3(){return Q3},get GD(){r
  LSset('rb24tour',1)}
 requestAnimationFrame(loop);
 pgStart();
+offStart();
 }
 </script>
 <div id="bust" hidden role="alertdialog" aria-modal="true" aria-labelledby="bsay" tabindex="-1">
