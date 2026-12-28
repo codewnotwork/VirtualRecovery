@@ -91,7 +91,7 @@ var API = {
   saveProgress: function (a) { return saveProgress(a[0]); }
 };
 
-/** The game calls this. Body: {"fn": "getBoard", "args": ["HVA111"]}. Reply: {"result": ...} or {"error": "..."}. */
+/** The game calls this. Body: {"fn": "getBoard", "args": ["CLASS1"]}. Reply: {"result": ...} or {"error": "..."}. */
 function doPost(e) {
   var out;
   try {
