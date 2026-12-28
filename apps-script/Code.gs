@@ -54,7 +54,7 @@ var MAX_TIME_PENALTY = 10;  // most points a slow run can lose
 var LEVEL_NAMES = {
   2: 'Hook-up drill', 3: 'Pick a cylinder and do the math', 4: 'Purge and zero', 5: 'Beginner recovery',
   6: 'Stage 1 job', 7: 'Stage 2: self-purge machine', 8: 'Wait, watch and shut down',
-  9: 'Break the vacuum with nitrogen', 10: 'Find the fault', 11: 'Full job'
+  9: 'Put in a nitrogen holding charge', 10: 'Find the fault', 11: 'Full job'
 };
 var BOARD_LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
